@@ -90,10 +90,10 @@ f"""<section class="band section"><div class="wrap grid2">
 <div class="grid3" style="margin-top:16px">{top_cards()}</div>
 <p style="margin-top:20px"><a href="/research/">All research →</a></p></div></section>
 <section class="section"><div class="wrap grid2" style="align-items:start">
-<div><div class="kicker">Ask a question</div><h2>Have a question you want answered?</h2></div>
-<div><p>Bring us a story you want explored or a question about your workplace, your industry or your community. We design the methods to fit your question, your goals and the nature of what you're asking, and we report what we find.</p>
-<p class="muted">We don't make recommendations. We answer questions, so you can make your own decisions with a fuller understanding of working conditions and the people involved.</p>
-<p><a class="btn" href="/contact/">Ask a question</a></p></div></div></section>
+<div><div class="kicker">Ask a question</div><h2>What are you curious about?</h2></div>
+<div><p>Send us a question about work, health or history that you'd like answered, or a story you think deserves a closer look. Reader questions help decide what we investigate next.</p>
+<p><a class="btn" href="/contact/">Ask a question</a></p>
+<p class="muted" style="font-size:15px;margin-top:18px">Have a more serious inquiry about your organization or workforce? <a href="/contact/#organizations">See research for organizations</a>.</p></div></div></section>
 {newsletter()}
 """, "/")
 
@@ -109,8 +109,8 @@ page("/tools/", "Tools · Ox Research", "Tools from Ox Research for turning beha
 """<section class="section"><div class="wrap"><div class="kicker">Tools</div><h1>Ox tools</h1>
 <p class="muted prose">Software that puts behavioral science and research methods to work.</p>
 <div class="grid3" style="margin-top:24px">
-<div class="card"><h3>OxAction</h3><div class="muted">In development</div><p>A goal-tracking app grounded in behavioral science. It connects life domains to initiatives, actions and the patterns in what you actually do.</p><a href="https://oxaction.com">oxaction.com →</a></div>
-<div class="card"><h3>Ox Surveys</h3><div class="muted">Prototype</div><p>A survey builder for organizing projects and drafting questionnaires. Data is stored only in your browser.</p><a href="/surveys/">Try the prototype →</a></div>
+<div class="card"><h3>OxAction</h3><div class="soon">Coming soon</div><p>A goal-tracking app grounded in behavioral science. It connects life domains to initiatives, actions and the patterns in what you actually do.</p></div>
+<div class="card"><h3>Ox Surveys</h3><div class="soon">Coming soon</div><p>A survey builder for designing, organizing and running questionnaires.</p></div>
 </div></div></section>""", "/tools/")
 
 # ---------- ABOUT ----------
@@ -122,30 +122,24 @@ f"""<section class="section"><div class="wrap prose"><div class="kicker">About</
 <p><b>Sources first.</b> Every story lists its sources and methods. Estimates are labeled as estimates.</p>
 <p><b>Uncertainty stated plainly.</b> Where the record is thin or definitions change, we say so on the page.</p>
 <p><b>Corrections.</b> If we get something wrong, we fix it and note the change. Send corrections to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
-<h2 style="margin-top:40px">Research on request</h2>
-<p>Have a story you want explored or a question you want answered? We design methods matched to the question, your goals and the nature of what you're asking. We don't make recommendations. We report what we find, and we trust you to make the best decisions with a fuller understanding of working conditions and the people involved.</p>
-<p><a class="btn" href="/contact/">Ask a question</a></p></div></section>""", "/about/")
+<p class="muted" style="margin-top:40px">Have a more serious inquiry about your organization or workforce? We also conduct research on request. <a href="/contact/#organizations">Learn more</a>.</p></div></section>""", "/about/")
 
 # ---------- CONTACT / ASK ----------
-page("/contact/", "Ask a question · Ox Research", "Ask Ox Research a research question, suggest a story, or send a correction or press request.",
+page("/contact/", "Ask a question · Ox Research", "Ask Ox Research a question, suggest a story, or send a correction or press request.",
 f"""<section class="section"><div class="wrap grid2" style="align-items:start">
 <div><div class="kicker">Ask a question</div><h1>What do you want to know?</h1>
-<p>Tell us about a story you want explored or a question you want answered, about your organization, an industry, a community or a piece of history.</p>
-<h3 style="margin-top:28px">How it works</h3>
-<div class="steps" style="grid-template-columns:minmax(0,1fr)">
-<div><b>1 · The question</b><p class="muted">We clarify what you want to know and why, and what you already have.</p></div>
-<div><b>2 · The method</b><p class="muted">We design an approach that fits the question: records and data analysis, surveys, interviews or a mix.</p></div>
-<div><b>3 · The answer</b><p class="muted">We report what we find, with methods and limits stated plainly. We don't make recommendations. The decisions are yours.</p></div></div>
-<p class="muted" style="margin-top:20px">We read every message. Scope and cost depend on the question, and we'll tell you up front if a question is outside what we can answer well.</p></div>
+<p>Ask a question about work, health or history, suggest a story, or send a tip or correction. We read everything, and reader questions shape what we investigate next.</p></div>
 <div><form class="f" action="{FORM}" method="POST">
 <label>Name<input name="name" required autocomplete="name"></label>
 <label>Email<input type="email" name="email" required autocomplete="email"></label>
-<label>Organization (optional)<input name="organization" autocomplete="organization"></label>
-<label>This is about<select name="topic"><option>A research question</option><option>A story idea or tip</option><option>A correction</option><option>Press or media</option><option>Something else</option></select></label>
-<label>Your question<textarea name="message" rows="7" required></textarea></label>
-<button class="btn solid" type="submit">Send</button></form>
-<p class="muted" style="margin-top:16px">Or write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div>
-</div></section>""", "/contact/")
+<label>This is<select name="topic"><option>A question I'm curious about</option><option>A story idea or tip</option><option>A correction</option><option>Press or media</option><option>Something else</option></select></label>
+<label>Your message<textarea name="message" rows="7" required></textarea></label>
+<button class="btn solid" type="submit">Send</button></form></div>
+</div></section>
+<section class="section tint" id="organizations"><div class="wrap"><div class="prose">
+<div class="kicker">For organizations</div><h3>Have a more serious inquiry about your organization or workforce?</h3>
+<p class="muted">We also conduct research on request. We design methods to fit your question, your goals and the nature of what you're asking, then report what we find. We don't make recommendations. The decisions stay with you, made with a fuller understanding of working conditions and people.</p>
+<p class="muted">Write to <a href="mailto:{EMAIL}?subject=Research%20inquiry">{EMAIL}</a>.</p></div></div></section>""", "/contact/")
 
 # ---------- REDIRECT STUBS for old URLs ----------
 OLD = {"work/index.html": "/contact/", "services.html": "/contact/", "products.html": "/contact/", "courses.html": "/", "research.html": "/research/",

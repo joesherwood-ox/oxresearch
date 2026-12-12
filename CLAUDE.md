@@ -17,7 +17,8 @@ Static site for Ox Research: an independent research publication of data-driven 
 ## Copy rules
 - Site speaks as "we" (Ox Research), anonymous: no personal name or bio. Never use the title "psychologist" (protected in Washington).
 - Scope is human labor over time: who did the work, working conditions, and psychological and health inputs and outcomes. Slavery is one part of that history, not the frame.
-- Stories lead. The research pitch is "Ask a question": we design methods to fit the question and report findings; we don't make recommendations. No prices or service menus.
+- Stories lead. "Ask a question" is for readers (questions, story ideas, tips, corrections). Research for organizations is a quiet section (/contact/#organizations): we design methods to fit the question and report findings; we don't make recommendations. No prices or service menus.
+- Tools (OxAction, Ox Surveys) are both "Coming soon", with no links until they launch.
 - Home "Top stories" shows up to three cards: published stories first (excluding the featured one), then UPCOMING items labeled "In development". Remove UPCOMING items as real stories replace them.
 - Each story page carries a "Contact the author" link.
 - No LLC name in the footer until the trade-name registration under DuBois Works LLC is confirmed.
