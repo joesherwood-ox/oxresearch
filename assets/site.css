@@ -1,0 +1,61 @@
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1120);--ink:light-dark(#14152b,#eceaf6);--muted:light-dark(#555872,#a9abc4);
+  --line:light-dark(#e3e4ee,#262a45);--tint:light-dark(#f1f2fa,#171a30);
+  --brand:#161759;--brand2:#23257d;--accent:#f0a43a;--accent-ink:light-dark(#a8620c,#f0a43a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:650;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:21px}
+p{margin:0 0 1em}a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid currentColor}
+.btn.solid{background:var(--accent);color:#1b1205;border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header.site{background:var(--brand);color:#fff}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;flex-wrap:wrap;padding-block:10px}
+header.site img{height:34px;width:auto;display:block}
+header.site nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+header.site nav a{text-decoration:none;opacity:.85;padding:10px 0}
+header.site nav a:hover,header.site nav a[aria-current]{opacity:1;box-shadow:inset 0 -2px var(--accent)}
+
+footer.site{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;font-size:14px;color:var(--muted)}
+footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer.site a{text-decoration:none}
+
+.band{background:var(--brand);color:#fff}
+.section{padding:64px 0}
+.kicker{font-size:14px;font-weight:600;color:var(--accent-ink);margin-bottom:8px}
+.band .kicker{color:var(--accent)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+
+.feature{display:block;text-decoration:none;color:#fff;background:#0e1013;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.feature img{display:block;width:100%;height:auto}
+img{max-width:100%;height:auto}
+.feature .cap{padding:16px 18px 18px}
+.feature .cap b{font-family:"Source Serif 4",Georgia,serif;font-size:22px;display:block;margin-bottom:4px}
+.feature .cap span{color:#c9cbd6;font-size:15px}
+
+.card{border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.card .price{font-weight:700;color:var(--accent-ink)}
+.card ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:15.5px}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center;border-top:1px solid var(--line);padding:28px 0;text-decoration:none}
+.story img{width:100%;height:auto;border-radius:10px;display:block}
+@media(max-width:760px){.story{grid-template-columns:minmax(0,1fr)}}
+.tint{background:var(--tint)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.steps div{border-top:4px solid var(--accent);padding-top:10px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+form.f{display:grid;gap:14px;max-width:640px}
+form.f label{display:grid;gap:6px;font-weight:600;font-size:15px}
+form.f input,form.f textarea,form.f select{font:inherit;font-size:16px;padding:11px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+form.f button{justify-self:start;cursor:pointer}
+.inline{display:flex;flex-wrap:wrap;gap:10px;max-width:560px}
+.inline input{flex:1 1 220px;font:inherit;font-size:16px;padding:11px 12px;border-radius:8px;border:0}
+.prose{max-width:720px}

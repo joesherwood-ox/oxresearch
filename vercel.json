@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/services.html", "destination": "/work/", "permanent": true },
+    { "source": "/products.html", "destination": "/work/", "permanent": true },
+    { "source": "/courses.html", "destination": "/", "permanent": true },
+    { "source": "/research.html", "destination": "/research/", "permanent": true },
+    { "source": "/surveys.html", "destination": "/tools/", "permanent": true },
+    { "source": "/about.html", "destination": "/about/", "permanent": true },
+    { "source": "/contact.html", "destination": "/contact/", "permanent": true }
+  ]
+}
