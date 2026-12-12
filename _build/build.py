@@ -6,7 +6,14 @@ FORM = "https://formspree.io/f/mrbaeekj"
 EMAIL = "contact@oxresearch.org"
 YEAR = 2026
 
-NAV = [("Research", "/research/"), ("Tools", "/tools/"), ("About", "/about/")]
+NAV = [("Research", "/research/"), ("Ask a question", "/contact/"), ("Tools", "/tools/"), ("About", "/about/")]
+
+# Shown on the home page under "Top stories" until enough published stories exist.
+UPCOMING = [
+  {"title": "Who does the dangerous work", "dek": "A century of workplace injury and death data, and how the risk has been distributed across workers."},
+  {"title": "Burnout before it had a name", "dek": "How work stress was described, measured and blamed, from factory fatigue studies to today's surveys."},
+  {"title": "The night shift", "dek": "Who has worked through the night, and what research shows about the toll on sleep, health and family life."},
+]
 
 STORIES = [
   {"slug": "black-new-york", "title": "Black New York, 1626 to today",
@@ -39,7 +46,7 @@ def page(path, title, desc, body, current=None):
 <main>
 {body}
 </main>
-<footer class="site"><div class="wrap"><span>© {YEAR} Ox Research · Research and business inquiries: <a href="mailto:{EMAIL}">{EMAIL}</a></span><span>{" · ".join(f'<a href="{h}">{t}</a>' for t,h in NAV+[("Contact","/contact/")])}</span></div></footer>
+<footer class="site"><div class="wrap"><span>© {YEAR} Ox Research · Questions and inquiries: <a href="mailto:{EMAIL}">{EMAIL}</a></span><span>{" · ".join(f'<a href="{h}">{t}</a>' for t,h in NAV)}</span></div></footer>
 </body>
 </html>
 """
@@ -64,22 +71,29 @@ def facts(s):
 
 # ---------- HOME ----------
 f = STORIES[0]
+def top_cards():
+    pub = [f'''<a class="card top" href="/research/{s['slug']}/"><img src="/research/{s['slug']}/thumb.jpg" alt="" loading="lazy" width="1200" height="956"><div class="kicker">{s['tags']}</div><h3>{s['title']}</h3><p class="muted">{s['dek']}</p></a>''' for s in STORIES[1:4]]
+    up = [f'''<div class="card top"><div class="soon">In development</div><h3>{u['title']}</h3><p class="muted">{u['dek']}</p></div>''' for u in UPCOMING]
+    return "".join((pub+up)[:3]) if len(pub)<3 else "".join(pub)
 page("/", "Ox Research · Stories from the data on work, health and history",
-     "Ox Research turns public records, census data and published research into visual stories about work, health and the history behind them.",
+     "Ox Research turns public records, census data and published research into visual stories about human labor over time: working conditions, health and the history behind them.",
 f"""<section class="band section"><div class="wrap grid2">
-<div><div class="kicker">Ox Research</div><h1>The stories behind the numbers.</h1>
-<p style="font-size:19px;opacity:.9">We turn public records, census data and published research into visual stories about work, health, place and the history that shaped them.</p>
-<p><a class="btn solid" href="/research/{f['slug']}/">Explore the latest story</a></p></div>
-<a class="feature" href="/research/{f['slug']}/"><img src="/research/{f['slug']}/thumb.jpg" alt="Animated map of Black New York neighborhoods and migration flows, 1960" width="1200" height="956"><div class="cap"><b>{f['title']}</b><span>{f['dek']}</span></div></a>
+<div><div class="kicker">Featured story · {f['tags']}</div><h1>{f['title']}</h1>
+<p style="font-size:19px;opacity:.9">{f['dek']}</p>
+<p><a class="btn solid" href="/research/{f['slug']}/">Explore the map</a></p></div>
+<a class="feature" href="/research/{f['slug']}/" aria-label="Open {f['title']}"><img src="/research/{f['slug']}/thumb.jpg" alt="Animated map of Black New York neighborhoods and migration flows, 1960" width="1200" height="956"></a>
 </div></section>
-<section class="section"><div class="wrap"><div class="kicker">From the latest story</div><h2>{f['title']}</h2>
-<div class="grid3" style="margin-top:16px">{facts(f)}</div></div></section>
-<section class="section tint"><div class="wrap"><div class="kicker">What we cover</div><h2>Three beats</h2>
-<div class="grid3" style="margin-top:16px">
-<div class="card"><h3>The history of work</h3><p class="muted">Who did the work, under what terms, and who profited, from slavery and indenture to gig platforms.</p></div>
-<div class="card"><h3>Health on the job</h3><p class="muted">Injury, burnout and exposure: what workplace health data shows, and what it leaves out.</p></div>
-<div class="card"><h3>Place and opportunity</h3><p class="muted">How land, housing and policy shaped who could build wealth, and where.</p></div>
-</div><p style="margin-top:20px"><a href="/research/">All research →</a></p></div></section>
+<section class="section"><div class="wrap"><div class="kicker">From the featured story</div>
+<div class="grid3">{facts(f)}</div></div></section>
+<section class="section tint"><div class="wrap"><div class="kicker">Top stories</div><h2>More from Ox Research</h2>
+<p class="muted prose">Human labor over time: who did the work, under what conditions, and what it did to people's health and lives.</p>
+<div class="grid3" style="margin-top:16px">{top_cards()}</div>
+<p style="margin-top:20px"><a href="/research/">All research →</a></p></div></section>
+<section class="section"><div class="wrap grid2" style="align-items:start">
+<div><div class="kicker">Ask a question</div><h2>Have a question you want answered?</h2></div>
+<div><p>Bring us a story you want explored or a question about your workplace, your industry or your community. We design the methods to fit your question, your goals and the nature of what you're asking, and we report what we find.</p>
+<p class="muted">We don't make recommendations. We answer questions, so you can make your own decisions with a fuller understanding of working conditions and the people involved.</p>
+<p><a class="btn" href="/contact/">Ask a question</a></p></div></div></section>
 {newsletter()}
 """, "/")
 
@@ -100,27 +114,38 @@ page("/tools/", "Tools · Ox Research", "Tools from Ox Research for turning beha
 </div></div></section>""", "/tools/")
 
 # ---------- ABOUT ----------
-page("/about/", "About · Ox Research", "About Ox Research: an independent research publication.",
+page("/about/", "About · Ox Research", "About Ox Research: an independent research publication on human labor over time.",
 f"""<section class="section"><div class="wrap prose"><div class="kicker">About</div><h1>About Ox Research</h1>
-<p>Ox Research is an independent research publication. We dig into public records, census data and published studies to surface the patterns, histories and decisions that shape how people work and live, and we show what we find in maps and charts anyone can explore.</p>
-<p>Our work draws on training in social science research, industrial-organizational psychology and occupational health psychology, with fieldwork in English and Spanish.</p>
+<p>Ox Research is an independent research publication about human labor over time: who did the work, the conditions they worked under, and the psychological and health effects on workers. We dig into public records, census data and published studies, and we show what we find in maps and charts anyone can explore.</p>
+<p>Our work draws on social science research methods, industrial-organizational psychology and occupational health psychology, with fieldwork in English and Spanish.</p>
 <h2 style="margin-top:40px">How we work</h2>
 <p><b>Sources first.</b> Every story lists its sources and methods. Estimates are labeled as estimates.</p>
 <p><b>Uncertainty stated plainly.</b> Where the record is thin or definitions change, we say so on the page.</p>
 <p><b>Corrections.</b> If we get something wrong, we fix it and note the change. Send corrections to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
-<h2 style="margin-top:40px">Inquiries</h2>
-<p class="muted">We also take on a limited number of commissioned studies on workplaces and workforces. Direct research and business inquiries to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div></section>""", "/about/")
+<h2 style="margin-top:40px">Research on request</h2>
+<p>Have a story you want explored or a question you want answered? We design methods matched to the question, your goals and the nature of what you're asking. We don't make recommendations. We report what we find, and we trust you to make the best decisions with a fuller understanding of working conditions and the people involved.</p>
+<p><a class="btn" href="/contact/">Ask a question</a></p></div></section>""", "/about/")
 
-# ---------- CONTACT ----------
-page("/contact/", "Contact · Ox Research", "Contact Ox Research with story tips, corrections, press or research inquiries.",
-f"""<section class="section"><div class="wrap"><div class="kicker">Contact</div><h1>Contact us</h1>
-<p class="muted prose">Story tips, corrections, press requests and research or business inquiries. You can also write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
-<form class="f" action="{FORM}" method="POST">
+# ---------- CONTACT / ASK ----------
+page("/contact/", "Ask a question · Ox Research", "Ask Ox Research a research question, suggest a story, or send a correction or press request.",
+f"""<section class="section"><div class="wrap grid2" style="align-items:start">
+<div><div class="kicker">Ask a question</div><h1>What do you want to know?</h1>
+<p>Tell us about a story you want explored or a question you want answered, about your organization, an industry, a community or a piece of history.</p>
+<h3 style="margin-top:28px">How it works</h3>
+<div class="steps" style="grid-template-columns:minmax(0,1fr)">
+<div><b>1 · The question</b><p class="muted">We clarify what you want to know and why, and what you already have.</p></div>
+<div><b>2 · The method</b><p class="muted">We design an approach that fits the question: records and data analysis, surveys, interviews or a mix.</p></div>
+<div><b>3 · The answer</b><p class="muted">We report what we find, with methods and limits stated plainly. We don't make recommendations. The decisions are yours.</p></div></div>
+<p class="muted" style="margin-top:20px">We read every message. Scope and cost depend on the question, and we'll tell you up front if a question is outside what we can answer well.</p></div>
+<div><form class="f" action="{FORM}" method="POST">
 <label>Name<input name="name" required autocomplete="name"></label>
 <label>Email<input type="email" name="email" required autocomplete="email"></label>
-<label>Topic<select name="topic"><option>Story tip</option><option>Correction</option><option>Press or media</option><option>Research or business inquiry</option><option>Something else</option></select></label>
-<label>Message<textarea name="message" rows="6" required></textarea></label>
-<button class="btn solid" type="submit">Send</button></form></div></section>""", "/contact/")
+<label>Organization (optional)<input name="organization" autocomplete="organization"></label>
+<label>This is about<select name="topic"><option>A research question</option><option>A story idea or tip</option><option>A correction</option><option>Press or media</option><option>Something else</option></select></label>
+<label>Your question<textarea name="message" rows="7" required></textarea></label>
+<button class="btn solid" type="submit">Send</button></form>
+<p class="muted" style="margin-top:16px">Or write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div>
+</div></section>""", "/contact/")
 
 # ---------- REDIRECT STUBS for old URLs ----------
 OLD = {"work/index.html": "/contact/", "services.html": "/contact/", "products.html": "/contact/", "courses.html": "/", "research.html": "/research/",

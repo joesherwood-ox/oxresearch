@@ -3,7 +3,7 @@
 Static site for Ox Research: an independent research publication of data-driven visual stories.
 
 ## Structure
-- `_build/build.py` generates every page. Edit content there (STORIES, OFFERS, page bodies), then run `python3 _build/build.py` from the repo root. Do not hand-edit generated `index.html` files.
+- `_build/build.py` generates every page. Edit content there (STORIES, UPCOMING, page bodies), then run `python3 _build/build.py` from the repo root. Do not hand-edit generated `index.html` files.
 - `_build/stories/<slug>.html` holds each standalone story page; the build copies it to `research/<slug>/index.html` with a back bar. Each story needs `research/<slug>/thumb.jpg` (~1200px wide) and an entry in STORIES.
 - `assets/site.css` is the shared stylesheet. Brand: indigo #161759, accent amber #f0a43a, Source Serif 4 headlines, Inter body.
 - `surveys/` is a built Vite/React prototype (Ox Surveys). Leave as is.
@@ -16,6 +16,8 @@ Static site for Ox Research: an independent research publication of data-driven 
 
 ## Copy rules
 - Site speaks as "we" (Ox Research), anonymous: no personal name or bio. Never use the title "psychologist" (protected in Washington).
-- Stories lead; consulting stays low-key (one inquiry line in the footer, About and Contact; no prices or offer pitches).
+- Scope is human labor over time: who did the work, working conditions, and psychological and health inputs and outcomes. Slavery is one part of that history, not the frame.
+- Stories lead. The research pitch is "Ask a question": we design methods to fit the question and report findings; we don't make recommendations. No prices or service menus.
+- Home "Top stories" shows up to three cards: published stories first (excluding the featured one), then UPCOMING items labeled "In development". Remove UPCOMING items as real stories replace them.
 - Each story page carries a "Contact the author" link.
 - No LLC name in the footer until the trade-name registration under DuBois Works LLC is confirmed.
