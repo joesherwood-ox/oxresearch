@@ -6,21 +6,15 @@ FORM = "https://formspree.io/f/mrbaeekj"
 EMAIL = "contact@oxresearch.org"
 YEAR = 2026
 
-NAV = [("Research", "/research/"), ("Work with me", "/work/"), ("Tools", "/tools/"), ("About", "/about/"), ("Contact", "/contact/")]
+NAV = [("Research", "/research/"), ("Tools", "/tools/"), ("About", "/about/")]
 
 STORIES = [
   {"slug": "black-new-york", "title": "Black New York, 1626 to today",
    "dek": "An animated map of four centuries of Black migration across the five boroughs, tracing how slavery and its aftermath shaped where people lived, what they owned and what was taken.",
-   "tags": "History · Housing · Migration", "date": "December 2026"},
-]
-
-OFFERS = [
-  {"name": "Retention & Turnover Diagnostic", "time": "4–8 weeks", "price": "$6k–$12k",
-   "items": ["HR and exit data review, plus manager and employee interviews", "Who is leaving, where, and why: risk segments and root causes", "A retention playbook with measures to track"]},
-  {"name": "Change Readiness Assessment", "time": "4–8 weeks", "price": "$4k–$10k",
-   "items": ["Readiness survey and stakeholder interviews", "Stakeholder heatmap of support, capacity and risk", "Risk and mitigation plan for the rollout"]},
-  {"name": "Engagement Pulse → Action Plan", "time": "2–4 weeks", "price": "$3.5k–$7.5k",
-   "items": ["Short validated pulse survey, optional interviews", "Driver analysis showing where to act first", "A 90-day action plan for leaders"]},
+   "tags": "History · Housing · Migration", "date": "December 2026",
+   "facts": [("42%", "of New York City households held enslaved people in 1703"),
+             ("$125", "bought Andrew Williams three lots in Seneca Village in 1825, 32 years before the city razed it for Central Park"),
+             ("~200,000", "fewer Black residents lived in New York City in 2020 than in 2000")]},
 ]
 
 def page(path, title, desc, body, current=None):
@@ -45,7 +39,7 @@ def page(path, title, desc, body, current=None):
 <main>
 {body}
 </main>
-<footer class="site"><div class="wrap"><span>© {YEAR} Ox Research · <a href="mailto:{EMAIL}">{EMAIL}</a></span><span>{" · ".join(f'<a href="{h}">{t}</a>' for t,h in NAV)}</span></div></footer>
+<footer class="site"><div class="wrap"><span>© {YEAR} Ox Research · Research and business inquiries: <a href="mailto:{EMAIL}">{EMAIL}</a></span><span>{" · ".join(f'<a href="{h}">{t}</a>' for t,h in NAV+[("Contact","/contact/")])}</span></div></footer>
 </body>
 </html>
 """
@@ -65,50 +59,36 @@ def story_row(s):
     return f"""<a class="story" href="/research/{s['slug']}/"><img src="/research/{s['slug']}/thumb.jpg" alt="Preview of {s['title']}" loading="lazy" width="1200" height="956">
 <div><div class="kicker">{s['tags']} · {s['date']}</div><h2>{s['title']}</h2><p class="muted">{s['dek']}</p><span class="btn">Explore the story →</span></div></a>"""
 
-def offer_cards():
-    return "".join(f"""<div class="card"><h3>{o['name']}</h3><div class="muted">{o['time']}</div><div class="price">{o['price']}</div><ul>{''.join(f'<li>{i}</li>' for i in o['items'])}</ul></div>""" for o in OFFERS)
+def facts(s):
+    return "".join(f'<a class="card fact" href="/research/{s["slug"]}/"><b>{n}</b><span class="muted">{t}</span></a>' for n,t in s["facts"])
 
 # ---------- HOME ----------
 f = STORIES[0]
-page("/", "Ox Research · Data-driven investigations into work, health and history",
-     "Ox Research publishes data-driven investigations into work, health and the hidden history behind them, and helps organizations act on evidence about their people.",
+page("/", "Ox Research · Stories from the data on work, health and history",
+     "Ox Research turns public records, census data and published research into visual stories about work, health and the history behind them.",
 f"""<section class="band section"><div class="wrap grid2">
-<div><div class="kicker">Ox Research</div><h1>Investigating work, health and the history behind them.</h1>
-<p style="font-size:19px;opacity:.9">Data-driven stories that uncover the patterns behind how people live and work, from the research practice of Joseph Sherwood, PhD, an industrial-organizational and occupational health psychology researcher.</p>
-<p><a class="btn solid" href="/research/{f['slug']}/">Read the latest story</a> <a class="btn" href="/work/" style="color:#fff">Work with me</a></p></div>
+<div><div class="kicker">Ox Research</div><h1>The stories behind the numbers.</h1>
+<p style="font-size:19px;opacity:.9">We turn public records, census data and published research into visual stories about work, health, place and the history that shaped them.</p>
+<p><a class="btn solid" href="/research/{f['slug']}/">Explore the latest story</a></p></div>
 <a class="feature" href="/research/{f['slug']}/"><img src="/research/{f['slug']}/thumb.jpg" alt="Animated map of Black New York neighborhoods and migration flows, 1960" width="1200" height="956"><div class="cap"><b>{f['title']}</b><span>{f['dek']}</span></div></a>
 </div></section>
-<section class="section"><div class="wrap"><div class="kicker">What I investigate</div><h2>Three beats</h2>
+<section class="section"><div class="wrap"><div class="kicker">From the latest story</div><h2>{f['title']}</h2>
+<div class="grid3" style="margin-top:16px">{facts(f)}</div></div></section>
+<section class="section tint"><div class="wrap"><div class="kicker">What we cover</div><h2>Three beats</h2>
 <div class="grid3" style="margin-top:16px">
 <div class="card"><h3>The history of work</h3><p class="muted">Who did the work, under what terms, and who profited, from slavery and indenture to gig platforms.</p></div>
 <div class="card"><h3>Health on the job</h3><p class="muted">Injury, burnout and exposure: what workplace health data shows, and what it leaves out.</p></div>
 <div class="card"><h3>Place and opportunity</h3><p class="muted">How land, housing and policy shaped who could build wealth, and where.</p></div>
 </div><p style="margin-top:20px"><a href="/research/">All research →</a></p></div></section>
-<section class="section tint"><div class="wrap"><div class="kicker">Work with me</div><h2>Research your organization can act on</h2>
-<p class="muted prose">The same rigor behind these stories, applied to your workforce. Each engagement is fixed in scope, with a set timeline, a price range and a decision-ready readout.</p>
-<div class="grid3" style="margin-top:20px">{offer_cards()}</div><p style="margin-top:20px"><a class="btn" href="/contact/">Start with a scoping call</a></p></div></section>
 {newsletter()}
 """, "/")
 
 # ---------- RESEARCH INDEX ----------
 page("/research/", "Research · Ox Research", "Data-driven investigations and visual stories from Ox Research.",
 f"""<section class="section"><div class="wrap"><div class="kicker">Research</div><h1>Stories from the data</h1>
-<p class="muted prose">Investigations that use public records, census data and peer-reviewed research to answer questions about work, health, place and power. Every story lists its sources and methods, and every figure can be traced to them.</p>
+<p class="muted prose">Investigations built on public records, census data and peer-reviewed research. Every story lists its sources and methods, and every figure can be traced to them.</p>
 {''.join(story_row(s) for s in STORIES)}</div></section>
 {newsletter(False)}""", "/research/")
-
-# ---------- WORK ----------
-page("/work/", "Work with me · Ox Research", "Fixed-scope workforce research engagements: retention, change readiness and engagement.",
-f"""<section class="section"><div class="wrap"><div class="kicker">Work with me</div><h1>Evidence for decisions about your people</h1>
-<p class="muted prose">I help leaders find out what is really driving turnover, readiness and engagement, then turn the findings into a plan. Each engagement has a set scope, timeline and price range.</p>
-<div class="grid3" style="margin-top:24px">{offer_cards()}</div>
-<h2 style="margin-top:56px">How an engagement runs</h2>
-<div class="steps"><div><b>1 · Align and design</b><p class="muted">1–2 weeks. Agree on the decision the research must inform, then design the instruments and sample.</p></div>
-<div><b>2 · Collect and analyze</b><p class="muted">2–4 weeks. Surveys, interviews and your existing data, analyzed with methods suited to the question.</p></div>
-<div><b>3 · Read out and plan</b><p class="muted">1–2 weeks. A clear readout with priorities, a plan, and the measures to track it.</p></div></div>
-<h2 style="margin-top:56px">Add-ons</h2>
-<p class="muted prose">English and Spanish facilitation and analysis · Interactive leadership workshop readout · Lightweight dashboards for tracking progress.</p>
-<p style="margin-top:24px"><a class="btn solid" href="/contact/">Request a scope</a></p></div></section>""", "/work/")
 
 # ---------- TOOLS ----------
 page("/tools/", "Tools · Ox Research", "Tools from Ox Research for turning behavioral science into action.",
@@ -120,42 +100,42 @@ page("/tools/", "Tools · Ox Research", "Tools from Ox Research for turning beha
 </div></div></section>""", "/tools/")
 
 # ---------- ABOUT ----------
-page("/about/", "About · Ox Research", "About Joseph Sherwood, PhD, and the mission of Ox Research.",
-"""<section class="section"><div class="wrap prose"><div class="kicker">About</div><h1>Joseph Sherwood, PhD</h1>
-<p>I'm a social science researcher trained in industrial-organizational psychology and occupational health psychology (PhD, Portland State University). My work covers evaluation, workforce strategy, organizational performance and change management across federal, nonprofit, higher-education and private-sector organizations, in English and Spanish.</p>
-<p>Ox Research is where I publish investigations into the less visible forces that shape work, health and place, and where I help organizations act on rigorous evidence about their people.</p>
-<h2 style="margin-top:40px">What guides the work</h2>
-<p><b>Rigor and transparency.</b> Methods matter, sources are cited, and uncertainty is stated plainly.</p>
-<p><b>Fairness and dignity.</b> People deserve respectful systems and clear expectations. I don't provide information intended to justify terminations.</p>
-<p><b>Confidentiality.</b> Honest interviews and surveys require psychological safety, so individual responses stay protected.</p>
-<p><b>Community and stewardship.</b> Work should strengthen communities and serve long-term well-being.</p>
-<p style="margin-top:28px"><a class="btn" href="/contact/">Get in touch</a></p></div></section>""", "/about/")
+page("/about/", "About · Ox Research", "About Ox Research: an independent research publication.",
+f"""<section class="section"><div class="wrap prose"><div class="kicker">About</div><h1>About Ox Research</h1>
+<p>Ox Research is an independent research publication. We dig into public records, census data and published studies to surface the patterns, histories and decisions that shape how people work and live, and we show what we find in maps and charts anyone can explore.</p>
+<p>Our work draws on training in social science research, industrial-organizational psychology and occupational health psychology, with fieldwork in English and Spanish.</p>
+<h2 style="margin-top:40px">How we work</h2>
+<p><b>Sources first.</b> Every story lists its sources and methods. Estimates are labeled as estimates.</p>
+<p><b>Uncertainty stated plainly.</b> Where the record is thin or definitions change, we say so on the page.</p>
+<p><b>Corrections.</b> If we get something wrong, we fix it and note the change. Send corrections to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<h2 style="margin-top:40px">Inquiries</h2>
+<p class="muted">We also take on a limited number of commissioned studies on workplaces and workforces. Direct research and business inquiries to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div></section>""", "/about/")
 
 # ---------- CONTACT ----------
-page("/contact/", "Contact · Ox Research", "Contact Ox Research about research engagements, speaking or stories.",
-f"""<section class="section"><div class="wrap"><div class="kicker">Contact</div><h1>Let's talk</h1>
-<p class="muted prose">Tell me about the decision you're facing, a story tip, or a speaking request. I reply within two business days.</p>
+page("/contact/", "Contact · Ox Research", "Contact Ox Research with story tips, corrections, press or research inquiries.",
+f"""<section class="section"><div class="wrap"><div class="kicker">Contact</div><h1>Contact us</h1>
+<p class="muted prose">Story tips, corrections, press requests and research or business inquiries. You can also write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <form class="f" action="{FORM}" method="POST">
 <label>Name<input name="name" required autocomplete="name"></label>
-<label>Organization<input name="organization" autocomplete="organization"></label>
 <label>Email<input type="email" name="email" required autocomplete="email"></label>
-<label>What's this about?<select name="topic"><option>Retention & turnover</option><option>Change readiness</option><option>Engagement</option><option>Story tip or media</option><option>Speaking</option><option>Something else</option></select></label>
+<label>Topic<select name="topic"><option>Story tip</option><option>Correction</option><option>Press or media</option><option>Research or business inquiry</option><option>Something else</option></select></label>
 <label>Message<textarea name="message" rows="6" required></textarea></label>
-<button class="btn solid" type="submit">Send</button></form>
-<p class="muted" style="margin-top:20px">Prefer email? <a href="mailto:{EMAIL}">{EMAIL}</a>. Your information is used only to reply.</p></div></section>""", "/contact/")
+<button class="btn solid" type="submit">Send</button></form></div></section>""", "/contact/")
 
 # ---------- REDIRECT STUBS for old URLs ----------
-OLD = {"services.html": "/work/", "products.html": "/work/", "courses.html": "/", "research.html": "/research/",
+OLD = {"work/index.html": "/contact/", "services.html": "/contact/", "products.html": "/contact/", "courses.html": "/", "research.html": "/research/",
        "surveys.html": "/tools/", "about.html": "/about/", "contact.html": "/contact/"}
 for old, new in OLD.items():
+    (ROOT / old).parent.mkdir(parents=True, exist_ok=True)
     (ROOT / old).write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{new}"><meta http-equiv="refresh" content="0; url={new}"></head><body><a href="{new}">This page has moved.</a></body></html>\n')
 
 # ---------- STORY: wrap the standalone map with a back bar ----------
 src = ROOT / "_build" / "stories" / "black-new-york.html"
 if src.exists():
     h = src.read_text()
-    bar = ('<div style="background:#161759;padding:8px 22px;font:600 14px/1.4 Inter,system-ui,sans-serif">'
-           '<a href="/research/" style="color:#fff;text-decoration:none">← Ox Research</a></div>')
+    bar = ('<div style="background:#161759;padding:8px 22px;font:600 14px/1.4 Inter,system-ui,sans-serif;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">'
+           '<a href="/research/" style="color:#fff;text-decoration:none">← Ox Research</a>'
+           f'<a href="mailto:{EMAIL}?subject=Black%20New%20York%20story" style="color:#f0a43a;text-decoration:none">Contact the author</a></div>')
     h = h.replace("<body>", "<body>\n" + bar, 1)
     h = h.replace("<title>", '<link rel="icon" href="/assets/brand/icon-64.png">\n<title>', 1)
     (ROOT / "research" / "black-new-york" / "index.html").write_text(h)

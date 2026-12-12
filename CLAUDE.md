@@ -1,6 +1,6 @@
 # oxresearch.org
 
-Static site for Ox Research: research stories with data visualizations first, consulting offers second.
+Static site for Ox Research: an independent research publication of data-driven visual stories.
 
 ## Structure
 - `_build/build.py` generates every page. Edit content there (STORIES, OFFERS, page bodies), then run `python3 _build/build.py` from the repo root. Do not hand-edit generated `index.html` files.
@@ -15,5 +15,7 @@ Static site for Ox Research: research stories with data visualizations first, co
 - Pushing to `main` publishes the live site.
 
 ## Copy rules
-- Site speaks as Joe in the first person. Do not use the title "psychologist" (protected in Washington); use "I-O and occupational health psychology researcher."
+- Site speaks as "we" (Ox Research), anonymous: no personal name or bio. Never use the title "psychologist" (protected in Washington).
+- Stories lead; consulting stays low-key (one inquiry line in the footer, About and Contact; no prices or offer pitches).
+- Each story page carries a "Contact the author" link.
 - No LLC name in the footer until the trade-name registration under DuBois Works LLC is confirmed.
