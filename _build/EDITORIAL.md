@@ -97,6 +97,19 @@ Every story gets a one-week review window. Silence means it publishes on schedul
 - contact@oxresearch.org forwards to Joe's Gmail; Formspree submissions arrive there too.
 - Monday desk check (needs the Gmail connector): summarize new messages, flag organization inquiries as OxAction actions for Joe, add strong reader questions to the calendar as Planned ideas, draft replies. Claude never sends email.
 
-## Social (after Buffer is connected)
+## Social
 
-Per story: one carousel (1080×1350, 6–8 slides), three single-stat images, one 30–60 s map video (1080×1920), captions with source and link. Scheduled 2–3 posts per week through Buffer across connected channels.
+Each story's social kit is built with the story and reviewed in the same one-week window. Posts go out automatically through Buffer after the story publishes.
+
+| Piece | Spec |
+|---|---|
+| Carousel | 6–8 slides, 1080×1350: hook figure, key visual frames, finding, source line, "Read the story at oxresearch.org" |
+| Single stats | 3 images, 1080×1350, one key finding each |
+| Video | 30–60 s, 1080×1920, MP4 (H.264): the visualization animating with captions |
+| Captions | One per post per platform: finding, source, link to the story; plain and factual, 3–5 relevant hashtags max |
+
+- Built by the production run into `social/<slug>/` on the story branch, with `social/<slug>/plan.md` listing each post, its channel, caption and planned date. The Vercel preview shows the kit at `/social/<slug>/` so Joe reviews it with the story.
+- Joe's feedback in the review action note can cover the social kit too.
+- After the story publishes, the daily desk schedules the plan through Buffer using the public media URLs on oxresearch.org: day 0 carousel on all channels, day 2 single stat, day 4 video, day 7 single stat, day 10 single stat. Paused or killed stories get no posts.
+- Channels: whatever is connected in Buffer (Instagram, LinkedIn page, Threads first; YouTube Shorts and TikTok for video when added).
+- Buffer's free plan allows 3 channels and 10 scheduled posts per channel; at three stories a month this fits until more channels are added.
