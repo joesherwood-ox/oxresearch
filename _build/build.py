@@ -20,8 +20,8 @@ UPCOMING = [
 ]
 
 STORIES = [
-  {"slug": "black-new-york", "title": "Black New York, 1626 to today",
-   "dek": "An animated map of four centuries of Black migration across the five boroughs, tracing how slavery and its aftermath shaped where people lived, what they owned and what was taken.",
+  {"slug": "black-new-york", "title": "Black New York, 1613 to today",
+   "dek": "An animated map of four centuries of Black migration across the five boroughs, from the first non-Native resident in 1613 through slavery, the Great Migration and today, tracing where people lived, what they owned and what was taken.",
    "tags": "History · Housing · Migration", "date": "December 2026",
    "facts": [("42%", "of New York City households held enslaved people in 1703"),
              ("$125", "bought Andrew Williams three lots in Seneca Village in 1825, 32 years before the city razed it for Central Park"),
