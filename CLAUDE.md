@@ -21,5 +21,6 @@ Static site for Ox Research: an independent research publication of data-driven 
 - Tools (OxAction, Ox Surveys) are both "Coming soon", with no links until they launch.
 - Home "Top stories" shows up to three cards: published stories first (excluding the featured one), then UPCOMING items labeled "In development". Remove UPCOMING items as real stories replace them.
 - Each story page carries a "Contact the author" link.
+- Formats: Brief, Feature, Deep dive; optional documented human story. See `_build/EDITORIAL.md`.
 - No LLC name in the footer until the trade-name registration under DuBois Works LLC is confirmed.
 - Editorial calendar, data-request process and publishing rules: `_build/EDITORIAL.md`. Story data lives in `_data/<slug>/`.
