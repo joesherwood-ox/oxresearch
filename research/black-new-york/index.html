@@ -893,7 +893,7 @@ function render(force){
   if(force || y!==lastDrawnYear){ drawCanvas(); drawOverlay(); updateText(); lastDrawnYear=y; }
   updateCursors();
 }
-function setYear(y){ year=Math.max(Y0,Math.min(Y1,y)); render(); }
+function setYear(y){ year=Math.max(Y0,Math.min(Y1,y)); render(); if(!playing) setPlayLabel(); }
 function rate(y){ return (y<1800?4.5:y<1900?2.6:1.7)*speed; } // years per second
 function tick(t){
   if(!playing){ lastT=null; return; }
@@ -907,8 +907,9 @@ function tick(t){
   lastT=t; render(); requestAnimationFrame(tick);
 }
 const playBtn=document.getElementById('play');
-function play(){ if(year>=Y1) year=Y0; playing=true; playBtn.textContent='❚❚ Pause'; requestAnimationFrame(tick); }
-function pause(){ playing=false; playBtn.textContent='▶ Play'; }
+function play(){ if(year>=Y1){ year=Y0; holdUntil=0; render(true); } playing=true; setPlayLabel(); requestAnimationFrame(tick); }
+function pause(){ playing=false; setPlayLabel(); }
+function setPlayLabel(){ if(playing){ playBtn.textContent='❚❚ Pause'; playBtn.setAttribute('aria-label','Pause'); } else if(year>=Y1){ playBtn.textContent='↻ Replay'; playBtn.setAttribute('aria-label','Replay from 1613'); } else { playBtn.textContent='▶ Play'; playBtn.setAttribute('aria-label','Play'); } }
 playBtn.onclick=()=>playing?pause():play();
 document.getElementById('back').onclick=()=>{pause(); setYear(Math.floor(year)-10);};
 document.getElementById('fwd').onclick=()=>{pause(); setYear(Math.floor(year)+10);};
