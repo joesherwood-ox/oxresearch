@@ -14,21 +14,29 @@ SITE = "https://oxresearch.org"
 
 # Shown on the home page under "Top stories" until enough published stories exist.
 UPCOMING = [
-  {"title": "Who does the dangerous work", "dek": "A century of workplace injury and death data, and how the risk has been distributed across workers."},
   {"title": "Burnout before it had a name", "dek": "How work stress was described, measured and blamed, from factory fatigue studies to today's surveys."},
   {"title": "The night shift", "dek": "Who has worked through the night, and what research shows about the toll on sleep, health and family life."},
 ]
 
 STORIES = [
+  {"slug": "dangerous-work", "title": "Who does the dangerous work",
+   "dek": "A century of U.S. workplace death data: how far the risk of dying on the job has fallen, which jobs still carry it, and which workers hold those jobs.",
+   "tags": "Work safety · History · Labor", "date": "January 2027", "cta": "Explore the story",
+   "alt": "Line chart of the U.S. workplace fatality rate falling from 61 per 100,000 workers in 1913 to 3.3 in 2024",
+   "facts": [("61 → 3.3", "deaths per 100,000 workers, 1913 estimate vs. 2024"),
+             ("33×", "the all-worker rate: logging workers died at 110.4 per 100,000 in 2024"),
+             ("24%", "of 2024 workplace deaths were Hispanic or Latino workers, up from 9% in 1992")]},
   {"slug": "black-new-york", "title": "Black New York, 1613 to today",
    "dek": "An animated map of four centuries of Black migration across the five boroughs, from the first non-Native resident in 1613 through slavery, the Great Migration and today, tracing where people lived, what they owned and what was taken.",
-   "tags": "History · Housing · Migration", "date": "December 2026",
+   "tags": "History · Housing · Migration", "date": "December 2026", "cta": "Explore the map",
+   "alt": "Animated map of Black New York neighborhoods and migration flows, 1960",
    "facts": [("42%", "of New York City households held enslaved people in 1703"),
              ("$125", "bought Andrew Williams three lots in Seneca Village in 1825, 32 years before the city razed it for Central Park"),
              ("~200,000", "fewer Black residents lived in New York City in 2020 than in 2000")]},
 ]
 
-def page(path, title, desc, body, current=None, image="/research/black-new-york/thumb.jpg"):
+def page(path, title, desc, body, current=None, image=None):
+    image = image or f"/research/{STORIES[0]['slug']}/thumb.jpg"
     live = [(n, u) for n, u in SOCIAL if u]
     follow = ('<span>Follow: ' + " · ".join(f'<a href="{u}" rel="me noopener">{n}</a>' for n, u in live) + '</span>') if live else ''
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h==current else ""}>{t}</a>' for t, h in NAV)
@@ -92,8 +100,8 @@ page("/", "Ox Research · Stories from the data on work, health and history",
 f"""<section class="band section"><div class="wrap grid2">
 <div><div class="kicker">Featured story · {f['tags']}</div><h1>{f['title']}</h1>
 <p style="font-size:19px;opacity:.9">{f['dek']}</p>
-<p><a class="btn solid" href="/research/{f['slug']}/">Explore the map</a></p></div>
-<a class="feature" href="/research/{f['slug']}/" aria-label="Open {f['title']}"><img src="/research/{f['slug']}/thumb.jpg" alt="Animated map of Black New York neighborhoods and migration flows, 1960" width="1200" height="956"></a>
+<p><a class="btn solid" href="/research/{f['slug']}/">{f['cta']}</a></p></div>
+<a class="feature" href="/research/{f['slug']}/" aria-label="Open {f['title']}"><img src="/research/{f['slug']}/thumb.jpg" alt="{f['alt']}" width="1200" height="956"></a>
 </div></section>
 <section class="section"><div class="wrap"><div class="kicker">From the featured story</div>
 <div class="grid3">{facts(f)}</div></div></section>
@@ -160,21 +168,26 @@ for old, new in OLD.items():
     (ROOT / old).parent.mkdir(parents=True, exist_ok=True)
     (ROOT / old).write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{new}"><meta http-equiv="refresh" content="0; url={new}"></head><body><a href="{new}">This page has moved.</a></body></html>\n')
 
-# ---------- STORY: wrap the standalone map with a back bar ----------
-src = ROOT / "_build" / "stories" / "black-new-york.html"
-if src.exists():
+# ---------- STORIES: wrap each standalone page with a back bar and share tags ----------
+for st in STORIES:
+    src = ROOT / "_build" / "stories" / f"{st['slug']}.html"
+    if not src.exists():
+        continue
     h = src.read_text()
+    subj = st["title"].replace(" ", "%20")
     bar = ('<div style="background:#161759;padding:8px 22px;font:600 14px/1.4 Inter,system-ui,sans-serif;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">'
            '<a href="/research/" style="color:#fff;text-decoration:none">← Ox Research</a>'
-           f'<a href="mailto:{EMAIL}?subject=Black%20New%20York%20story" style="color:#f0a43a;text-decoration:none">Contact the author</a></div>')
+           f'<a href="mailto:{EMAIL}?subject={subj}%20story" style="color:#f0a43a;text-decoration:none">Contact the author</a></div>')
     h = h.replace("<body>", "<body>\n" + bar, 1)
     og = ('<link rel="icon" href="/assets/brand/icon-64.png">\n'
-          f'<meta property="og:title" content="{STORIES[0]["title"]} · Ox Research">\n'
-          f'<meta property="og:description" content="{STORIES[0]["dek"]}">\n'
+          f'<meta property="og:title" content="{st["title"]} · Ox Research">\n'
+          f'<meta property="og:description" content="{st["dek"]}">\n'
           '<meta property="og:type" content="article">\n'
-          f'<meta property="og:url" content="{SITE}/research/black-new-york/">\n'
-          f'<meta property="og:image" content="{SITE}/research/black-new-york/thumb.jpg">\n'
+          f'<meta property="og:url" content="{SITE}/research/{st["slug"]}/">\n'
+          f'<meta property="og:image" content="{SITE}/research/{st["slug"]}/thumb.jpg">\n'
           '<meta name="twitter:card" content="summary_large_image">\n')
     h = h.replace("<title>", og + '<title>', 1)
-    (ROOT / "research" / "black-new-york" / "index.html").write_text(h)
+    out = ROOT / "research" / st["slug"] / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(h)
 print("built")

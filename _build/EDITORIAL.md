@@ -22,7 +22,7 @@ Three stories a month. Each story is drafted 8 days before it publishes, giving 
 | Publish | Slug | Working title | Format | Human story (candidate) | Status | Data Joe must supply |
 |---|---|---|---|---|---|---|
 | 2026-12-29 | burnout-before-burnout | Burnout before it had a name | Feature | Herbert Freudenberger and the 1970s free-clinic staff whose exhaustion gave "burnout" its clinical name | Planned | None expected (published literature and history) |
-| 2027-01-09 | dangerous-work | Who does the dangerous work | Deep dive | A documented workplace disaster, e.g. the Hawk's Nest Tunnel silicosis deaths (1930s) | Waiting on data | BLS CFOI files (below) |
+| 2027-01-09 | dangerous-work | Who does the dangerous work | Deep dive | Hawk's Nest Tunnel (1930–31), Dewey Flack | Drafted (in review) | Built from published BLS/MSHA/CDC pages; the 2024 hours-based rate XLSX would add White and foreign-born rates (optional) |
 | 2027-01-19 | night-shift | The night shift | Brief | None | Planned | Decide at research stage; request by 2027-01-04 if needed |
 | 2027-01-29 | trust-in-expertise | "Getting bleach into the body": the erosion of public trust in science-based expertise | Feature | The April 2020 White House briefing remark about disinfectants and the documented public and professional response | Planned | Likely none (Pew, Gallup and poison-center reports are published online); confirm at research stage |
 

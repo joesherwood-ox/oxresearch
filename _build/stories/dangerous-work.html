@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who does the dangerous work · Ox Research</title>
+<meta name="description" content="A century of U.S. workplace death data: how far the risk of dying on the job has fallen, which jobs still carry it, and which workers hold those jobs.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --bg:#ffffff;--ink:#14152b;--muted:#555872;--faint:#8a8ca0;--line:#e3e4ee;--grid:#eef0f6;--tint:#f4f5fb;
+  --brand:#161759;--accent:#f0a43a;--accent-ink:#a8620c;
+  --hi:#b86e0c;--hi-soft:rgba(184,110,12,.14);--base:#8a8ca0;--s1:#257de0;--s2:#f47230;--bar:#c9cad8}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;
+  --bg:#0f1120;--ink:#eceaf6;--muted:#a9abc4;--faint:#7c7f99;--line:#262a45;--grid:#1c2038;--tint:#161a30;
+  --accent-ink:#f0a43a;--hi:#f0a43a;--hi-soft:rgba(240,164,58,.16);--base:#7c7f99;--s1:#338ced;--s2:#e76624;--bar:#3a3f63}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:18px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:650;line-height:1.12;margin:0 0 .45em}
+h1{font-size:clamp(38px,6vw,62px);letter-spacing:-.5px}
+h2{font-size:clamp(27px,3.4vw,36px);margin-top:1.6em}
+h3{font-size:20px}
+p{margin:0 0 1.05em}
+a{color:inherit}
+.col{max-width:700px;margin:0 auto;padding:0 20px}
+.wide{max-width:1060px;margin:0 auto;padding:0 20px}
+.kicker{font-size:14px;font-weight:600;color:var(--accent-ink);letter-spacing:.2px;margin-bottom:10px}
+.hero{background:var(--brand);color:#fff;padding:64px 0 54px}
+.hero .kicker{color:var(--accent)}
+.hero .dek{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(20px,2.4vw,24px);line-height:1.45;opacity:.92;max-width:760px}
+.hero .by{font-size:14px;opacity:.75;margin-top:18px}
+.findings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:-30px auto 0;position:relative}
+.finding{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:18px 20px;box-shadow:0 10px 30px rgba(10,12,40,.10)}
+.finding b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:38px;line-height:1.05;font-variant-numeric:tabular-nums;margin-bottom:6px}
+.finding span{font-size:15px;color:var(--muted);line-height:1.45;display:block}
+@media(max-width:820px){.findings{grid-template-columns:1fr;margin-top:24px}}
+article{padding:40px 0 20px}
+.lede::first-letter{font-family:"Source Serif 4",Georgia,serif;float:left;font-size:64px;line-height:.9;padding:6px 8px 0 0;color:var(--accent-ink)}
+.pull{font-family:"Source Serif 4",Georgia,serif;font-size:24px;line-height:1.4;border-left:4px solid var(--accent);padding:4px 0 4px 18px;margin:28px 0}
+.fig{margin:34px auto 38px}
+.fig .t{font-family:"Source Serif 4",Georgia,serif;font-size:22px;font-weight:650;margin:0 0 4px}
+.fig .s{font-size:15px;color:var(--muted);margin:0 0 12px}
+.fig .src{font-size:13px;color:var(--faint);margin-top:8px;line-height:1.5}
+.plot{position:relative;width:100%}
+.plot svg{display:block;width:100%;height:auto;overflow:visible}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);padding:8px 14px;cursor:pointer;min-height:40px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--brand);color:#fff}
+@media (prefers-color-scheme:dark){.seg button[aria-pressed=true]{background:#2b2e7a}}
+.play{font:inherit;font-size:14px;font-weight:600;min-height:40px;min-width:92px;border-radius:8px;border:0;background:var(--accent);color:#1b1205;cursor:pointer;padding:0 14px}
+input[type=range]{flex:1 1 260px;accent-color:var(--accent);min-height:40px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.yearbox{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:baseline;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:12px;min-height:96px;background:var(--tint)}
+.yearbox .y{font-family:"Source Serif 4",Georgia,serif;font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.yearbox .v{font-size:15px;color:var(--muted)}
+.yearbox .v b{color:var(--ink);font-size:20px}
+.yearbox .e{grid-column:1/-1;font-size:15px;line-height:1.5}
+.yearbox .e strong{color:var(--accent-ink)}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;box-shadow:0 8px 24px rgba(10,12,40,.18);opacity:0;transition:opacity .1s;z-index:5;max-width:250px}
+.tip b{font-variant-numeric:tabular-nums}
+.tip .k{color:var(--muted)}
+details.data{margin-top:10px;font-size:14px}
+details.data summary{cursor:pointer;color:var(--muted)}
+details.data .tw{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:8px}
+details.data table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+details.data th,details.data td{padding:5px 10px;border-bottom:1px solid var(--line);text-align:right}
+details.data th:first-child,details.data td:first-child{text-align:left}
+details.data th{position:sticky;top:0;background:var(--tint)}
+.story-box{background:var(--tint);border-radius:14px;padding:30px 34px;margin:40px auto}
+.story-box .kicker{margin-bottom:4px}
+.stat-row{display:flex;flex-wrap:wrap;gap:12px 28px;margin:18px 0 6px}
+.stat-row div{min-width:140px}
+.stat-row b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:32px;line-height:1.1}
+.stat-row span{font-size:14px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin-bottom:8px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.methods{font-size:15.5px;color:var(--muted)}
+.methods h2{color:var(--ink)}
+.methods li{margin-bottom:.5em}
+.note{font-size:14px;color:var(--faint)}
+svg text{font-family:"Inter",system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:600px){body{font-size:17px}.story-box{padding:22px 20px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wide">
+    <div class="kicker">Deep dive · Work safety · History</div>
+    <h1>Who does the dangerous work</h1>
+    <p class="dek">Over a century, the risk of dying on an American job fell by more than nine-tenths. The risk that remains has not spread evenly. It sits in a short list of jobs, and the workers who hold those jobs have changed.</p>
+    <p class="by">Ox Research · January 2027</p>
+  </div>
+</header>
+
+<div class="wide">
+  <div class="findings" role="list">
+    <div class="finding" role="listitem"><b>61 → 3.3</b><span>Deaths per 100,000 workers, 1913 estimate vs. 2024. The methods differ, but the scale of the drop is not in doubt.</span></div>
+    <div class="finding" role="listitem"><b>33×</b><span>Logging workers died at 110.4 per 100,000 in 2024, about 33 times the rate for all workers.</span></div>
+    <div class="finding" role="listitem"><b>24%</b><span>Share of 2024 workplace deaths that were Hispanic or Latino workers, up from 9% in 1992. Two-thirds of them were born abroad.</span></div>
+  </div>
+</div>
+
+<article>
+<div class="col">
+<p class="lede">Between July 1906 and June 1907, investigators working for the Pittsburgh Survey counted every work-accident death in a single county. Allegheny County, Pennsylvania, the heart of American steel, lost 526 workers that year, 195 of them in the steel industry. The lawyer who wrote up the findings, Crystal Eastman, found that 58 percent of the dead men were 30 or younger, and that 57.5 percent were born outside the United States.</p>
+<p>That one county's toll is about a tenth of the deaths now recorded each year across the entire country. In 2024, the Bureau of Labor Statistics counted 5,070 fatal work injuries nationwide, one every 104 minutes.</p>
+<p>The century in between is mostly a story of risk falling. But the question Eastman's survey answered, <em>who</em> was dying, never went away. This story follows both: how far the danger fell, and whom it still finds.</p>
+
+<h2>A century of falling risk</h2>
+<p>No single agency has counted workplace deaths the same way for a hundred years. The chart below joins the best available series end to end: a 1913 Bureau of Labor Statistics estimate, National Safety Council estimates from the 1930s through 1990, and since 1992, the Bureau's Census of Fatal Occupational Injuries, a case-by-case count built from death certificates, workers' compensation records and other documents.</p>
+<p>Press play, or drag the slider, to move through the years. Switch to coal mining for the one industry with an unbroken federal count since 1900.</p>
+</div>
+
+<div class="wide fig" id="century">
+  <p class="t">The risk of dying at work, 1900–2025</p>
+  <p class="s" id="cs-sub">Fatal work injuries per 100,000 workers, all U.S. workers</p>
+  <div class="ctrls">
+    <div class="seg" role="group" aria-label="Choose series">
+      <button type="button" data-ser="all" aria-pressed="true">All workers</button>
+      <button type="button" data-ser="coal" aria-pressed="false">Coal miners</button>
+    </div>
+    <button type="button" class="play" id="cplay" aria-label="Play the timeline">▶ Play</button>
+    <input type="range" id="cyear" min="1900" max="2025" step="1" value="2025" aria-label="Year">
+  </div>
+  <div class="plot" id="cplot"></div>
+  <div class="yearbox" aria-live="polite"><div class="y" id="cy">2024</div><div class="v" id="cv"></div><div class="e" id="ce"></div></div>
+  <p class="src">Sources: 1913, U.S. Bureau of Labor Statistics estimate as reported by CDC (MMWR 48:22, 1999); 1933, National Safety Council via CDC; 1970–1990, National Safety Council via BLS <em>Monthly Labor Review</em> (2015); 1992–2024, BLS Census of Fatal Occupational Injuries (employment-based rates through 2005, hours-based from 2006). Coal: Mine Safety and Health Administration, coal fatalities and miners, 1900–2025; rate computed by Ox Research. Dashed segments join estimates from different systems.</p>
+  <details class="data"><summary>View the data table</summary><div class="tw"><table id="ctable"></table></div></details>
+</div>
+
+<div class="col">
+<p>In 1913, the Bureau of Labor Statistics documented about 23,000 industrial deaths among a workforce of 38 million, a rate of 61 deaths per 100,000 workers. By 1933, the National Safety Council's estimate was 37. By 2024 the Census rate was 3.3. These are not identical measures, and the early figures are estimates, so the precise ratio should not be leaned on. The direction and the scale are not in question: a worker today faces a small fraction of the risk his great-grandparents faced.</p>
+<p>Coal mining shows the change most starkly, because its count never broke. In 1907, the worst year on record, 3,242 coal miners died, about 476 for every 100,000 miners. That December, a single explosion at Monongah, West Virginia, killed a reported 362 men and boys. In 2024, ten coal miners died, a rate near 15 per 100,000. Federal health officials credit the change to better ventilation and dust suppression, safer equipment, safer work practices and better training. Coal mining fatality rates fell about half between the late 1960s and early 1970s, the years around the 1969 federal coal mine safety law.</p>
+<p>But a falling average describes everyone and no one. The risk did not fall evenly, and it did not fall for every kind of harm.</p>
+</div>
+
+<div class="wide">
+<section class="story-box" aria-labelledby="hn">
+  <div class="kicker">A documented case</div>
+  <h2 id="hn" style="margin-top:0">The tunnel at Hawk's Nest</h2>
+  <p>In the spring of 1930, Union Carbide began boring a three-mile tunnel through Gauley Mountain near Gauley Bridge, West Virginia, to carry water from the New River to a hydroelectric plant. The contractor, Rinehart &amp; Dennis, drew men desperate for work in the first years of the Depression. Of roughly 5,000 men on the project, an estimated 2,900 worked inside the tunnel, according to the National Park Service. At least two-thirds of the workforce was African American, much of it men who had come north from the South looking for work.</p>
+  <p>The rock was nearly pure sandstone. Drilling and blasting it filled the tunnel with silica dust. Crews worked shifts of 10 to 15 hours, and a tunnel projected to take four years was finished in about 18 months. In 1936 testimony before Congress, Black workers said they were denied breaks in clean air.</p>
+  <p>Dewey Flack was 17 or 18, a Black teenager from North Carolina with five younger siblings. He died on May 20, 1931, two weeks after his last shift. His death certificate lists pneumonia. Company doctors often misdiagnosed the deaths, according to the historian Martin Cherniack, whose 1986 book is the standard account. Flack is believed to be buried in a mass grave of about 40 men at what is now Whippoorwill Cemetery in Summersville; the undertaker was paid $50 a body. His family, according to his niece, had been told he ran away.</p>
+  <div class="stat-row">
+    <div><b>≈2,900</b><span>men worked inside the tunnel</span></div>
+    <div><b>764+</b><span>died of silicosis, by Cherniack's estimate</span></div>
+    <div><b>⅔+</b><span>of the workforce was African American</span></div>
+  </div>
+  <p style="margin-top:14px">The House Committee on Labor concluded the tunnel had been built with "grave and inhuman disregard" for the workers. Estimates of the dead have ranged widely; testimony at the time put the number at up to 300, and Cherniack's estimate of at least 764 is the one the Park Service now cites. A majority of the dead were Black.</p>
+  <p style="margin-bottom:0"><strong>Where this sits in the data:</strong> Hawk's Nest is invisible in the chart above. Silicosis is a disease, and the national fatality counts, then and now, are counts of injuries. The Census of Fatal Occupational Injuries still excludes deaths from occupational illness. The deaths that defined the worst industrial disaster in the country's history would not appear in today's headline number.</p>
+</section>
+</div>
+
+<div class="col">
+<h2>Where the risk sits now</h2>
+<p>The all-worker rate of 3.3 per 100,000 averages over registered nurses (0.4) and loggers (110.4). Sorted by rate, the jobs with the highest risk are outdoor, physical and often solitary: felling trees, fishing at sea, working on roofs and steel frames, collecting refuse, flying small aircraft. Sorted by number of deaths, one occupation dwarfs the rest. Truck drivers and driver/sales workers accounted for 950 deaths in 2024, nearly one in five of all workplace deaths.</p>
+</div>
+
+<div class="wide fig" id="occ">
+  <p class="t">Fatal injury rates by occupation, 2024</p>
+  <p class="s">Selected occupations published by BLS. The dashed line marks the rate for all workers, 3.3.</p>
+  <div class="ctrls">
+    <div class="seg" role="group" aria-label="Sort by">
+      <button type="button" data-sort="rate" aria-pressed="true">Rate per 100,000</button>
+      <button type="button" data-sort="deaths" aria-pressed="false">Number of deaths</button>
+    </div>
+  </div>
+  <div class="plot" id="oplot"></div>
+  <p class="src">Source: BLS, Census of Fatal Occupational Injuries, "Rate and number of fatal work injuries in selected occupations, 2024." Rates are per 100,000 full-time equivalent workers. Police officers are omitted because BLS did not publish 2024 figures for them in this chart.</p>
+  <details class="data"><summary>View the data table</summary><div class="tw"><table id="otable"></table></div></details>
+</div>
+
+<div class="col">
+<p>This is the first answer to who does the dangerous work: whoever holds these jobs. The industries they belong to have stayed remarkably stable. In the 1980s and early 1990s, the highest-risk industries were mining, agriculture, forestry and fishing, construction, and transportation. In 2024, agriculture, forestry, fishing and hunting had a rate of 20.9 per 100,000, more than six times the all-worker rate.</p>
+<p>The second answer is about the workers themselves.</p>
+
+<h2>Who holds those jobs</h2>
+<p>When the Census of Fatal Occupational Injuries began in 1992, Hispanic or Latino workers accounted for 533 of 6,217 deaths, about 9 percent. By 2024 they accounted for 1,229 of 5,070, about 24 percent. Over the same span, total deaths fell by nearly a fifth while deaths among Hispanic or Latino workers more than doubled. Most of that growth came among workers born outside the United States: foreign-born Hispanic workers accounted for 275 deaths in 1992 and 842 in 2024.</p>
+</div>
+
+<div class="wide fig" id="share">
+  <p class="t">Hispanic or Latino workers' share of U.S. workplace deaths</p>
+  <p class="s">Percent of all fatal work injuries, years with published counts</p>
+  <div class="plot" id="splot"></div>
+  <p class="src">Sources: BLS Census of Fatal Occupational Injuries: 1992–2008 chart book (2010); news releases for 2018–2024; "Fatal work injuries to Hispanic or Latino workers" and "Number of fatal work injuries by race or ethnic origin" charts. Share computed by Ox Research from published counts. Points are joined only to show direction; years without a marker were not used.</p>
+  <details class="data"><summary>View the data table</summary><div class="tw"><table id="stable"></table></div></details>
+</div>
+
+<div class="col">
+<p>Part of that rise reflects a Hispanic workforce that has grown faster than the workforce as a whole. Their death rate is also higher. In 2024 their rate was 4.3 per 100,000, the highest of any group and the eighth year in a row it led, according to the National Safety Council. Black workers' rate rose from 3.2 in 2017 to 4.2 in 2022 and has been above the all-worker rate every year since 2018; it was 3.4 in 2024.</p>
+</div>
+
+<div class="wide fig" id="groups">
+  <p class="t">Fatal injury rates by race and ethnicity, 2019–2024</p>
+  <p class="s">Fatal work injuries per 100,000 full-time equivalent workers</p>
+  <div class="legend"><span><i style="background:var(--s2)"></i>Hispanic or Latino</span><span><i style="background:var(--s1)"></i>Black, non-Hispanic</span><span><i style="background:var(--base)"></i>All workers</span></div>
+  <div class="plot" id="gplot"></div>
+  <p class="src">Source: BLS Census of Fatal Occupational Injuries news releases, 2019–2024 data (released December 2020 through February 2026) and BLS <em>The Economics Daily</em>. BLS rates for White, non-Hispanic workers are published only in its downloadable rate tables and are not shown here.</p>
+  <details class="data"><summary>View the data table</summary><div class="tw"><table id="gtable"></table></div></details>
+</div>
+
+<div class="col">
+<p>Age changes the picture too. Workers 65 and older died at 9.1 per 100,000 in 2024, nearly three times the all-worker rate. They are a growing share of the dead: 467 of the 6,217 deaths in 1992, or 7.5 percent, and 824 of the 5,070 in 2024, or 16 percent. Working for yourself carries its own risk. In 2016, the latest year in a BLS series that splits the two, self-employed workers died at 13.1 per 100,000, against 3.0 for people working for wages.</p>
+</div>
+
+<div class="wide fig" id="age">
+  <p class="t">Fatal injury rate by age, 2024</p>
+  <p class="s">Fatal work injuries per 100,000 full-time equivalent workers. All workers: 3.3.</p>
+  <div class="plot" id="aplot"></div>
+  <p class="src">Source: BLS, "Rate of fatal work injuries per 100,000 full-time equivalent workers by age group," 2024.</p>
+</div>
+
+<div class="col">
+<p>And the dead are overwhelmingly men. Women were 413 of the 5,070 people killed on the job in 2024, 8.1 percent, though they were 15.3 percent of the victims of workplace homicide.</p>
+<p class="pull">The jobs that kill have barely changed in a century: the woods, the water, the mines, the roofs, the road. The people doing them have.</p>
+<p>In Allegheny County in 1907, more than half of the dead were immigrants, many of them Slavic and Mediterranean newcomers who did the heaviest work in the mills. At Hawk's Nest, most of the dead were Black migrants from the South. In 2024, more than two-thirds of the Hispanic workers who died on the job were born abroad, and workers past retirement age died at nearly three times the average rate.</p>
+
+<h2>What the count leaves out</h2>
+<p>The national fatality census is the most complete count of workplace injury deaths the country has ever kept. It is still a count of injuries. It excludes deaths from occupational disease, the category that includes silicosis, black lung, asbestos-related cancers and most deaths from long-term chemical exposure. Those deaths are far harder to tie to a job, and no federal system counts them case by case. The AFL-CIO, drawing on published research, estimates about 135,000 occupational disease deaths a year; the figure is an estimate, and it is more than 25 times the injury total.</p>
+<p>These data show where the risk sits and who is in its way. They do not show why particular workers end up in particular jobs. That question runs through pay, immigration, discrimination, training, language, local labor markets and individual choice, and a count of deaths cannot settle it.</p>
+</div>
+
+<div class="col methods">
+<h2>Methods and sources</h2>
+<ul>
+<li><b>Long-run rate.</b> No single consistent series spans 1913–2024. We join four: a 1913 BLS estimate (about 23,000 deaths, 38 million workers, 61 per 100,000) and a 1933 National Safety Council estimate (37 per 100,000), both as reported in CDC, "Improvements in Workplace Safety — United States, 1900–1999," <em>MMWR</em> 48(22), 1999; NSC rates for 1970–1990 as published in BLS, <em>Monthly Labor Review</em>, 2015 (Boone, figure 5); and the BLS Census of Fatal Occupational Injuries (CFOI) for 1992–2024. CFOI rates are employment-based through 2005 and hours-based (per 100,000 full-time equivalent workers) from 2006. Systems differ in scope: for 1980, NIOSH's death-certificate system recorded 7.5 deaths per 100,000 workers, while the NSC estimate was 13. Treat the pre-1992 points as estimates.</li>
+<li><b>Coal mining.</b> Mine Safety and Health Administration, "Coal Fatalities for 1900 Through 2025." Rates are fatalities divided by miners, per 100,000, computed by Ox Research. MSHA counts include office workers from 1973 and only deaths on mine property.</li>
+<li><b>Occupations, groups and age.</b> BLS CFOI charts and news releases for 2019–2024 data, including USDL-26-0230 (February 19, 2026). The 2023 occupation rates and the 2008 chart book were used for comparison.</li>
+<li><b>Hispanic or Latino share.</b> Counts from the BLS CFOI 1992–2008 chart book, news releases and charts; shares computed by Ox Research. The 2006 count (990) is the series high reported in the 2008 chart book.</li>
+<li><b>Allegheny County.</b> Crystal Eastman, <em>Work-Accidents and the Law</em> (Russell Sage Foundation, 1910), as excerpted by ExplorePAHistory.com, and CDC, <em>MMWR</em> 1999.</li>
+<li><b>Hawk's Nest.</b> National Park Service, "The Hawk's Nest Tunnel Disaster" and "Hawks Nest Workers Memorial and Grave Site"; Adelina Lancianese, "Before Black Lung, The Hawks Nest Tunnel Disaster Killed Hundreds," NPR, January 20, 2019; Martin Cherniack, <em>The Hawk's Nest Incident</em> (Yale University Press, 1986).</li>
+<li><b>Disease deaths.</b> AFL-CIO, <em>Death on the Job: The Toll of Neglect</em>, 35th edition, April 2026. Industry rates for 1980–1995: CDC, <em>MMWR</em> 1999. 2024 industry rate: BLS CFOI chart, "Number and rate of fatal work injuries, by selected private industries."</li>
+<li><b>Not yet included.</b> BLS publishes 2024 rates for White, non-Hispanic workers and for foreign-born workers only in downloadable spreadsheets. We will add them when those files are incorporated.</li>
+</ul>
+<p class="note">Corrections: contact@oxresearch.org.</p>
+</div>
+</article>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(()=>{
+const NS="http://www.w3.org/2000/svg";
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const fmt=(v,d=1)=>v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const tip=document.getElementById("tip");
+function showTip(host,html,x,y){tip.innerHTML=html;tip.style.opacity=1;const r=host.getBoundingClientRect();let L=r.left+window.scrollX+x+14,T=r.top+window.scrollY+y-10;const w=tip.offsetWidth;if(L+w>window.scrollX+document.documentElement.clientWidth-8)L=r.left+window.scrollX+x-w-14;tip.style.left=L+"px";tip.style.top=T+"px"}
+function hideTip(){tip.style.opacity=0}
+function nice(max){const p=Math.pow(10,Math.floor(Math.log10(max)));for(const m of[1,1.2,1.5,2,2.5,3,4,5,6,8,10])if(m*p>=max-1e-9)return m*p;return 10*p}
+function ticks(max,n=5){const step=nice(max/n);const out=[];for(let v=0;v<=max+1e-9;v+=step)out.push(+v.toFixed(6));return out}
+function table(id,head,rows){const t=document.getElementById(id);t.innerHTML="<thead><tr>"+head.map(h=>`<th scope="col">${h}</th>`).join("")+"</tr></thead><tbody>"+rows.map(r=>"<tr>"+r.map(c=>`<td>${c}</td>`).join("")+"</tr>").join("")+"</tbody>"}
+
+/* ---------- DATA ---------- */
+// All workers: [year, rate, deaths|null, source]
+const ALL=[[1913,61,23000,"BLS estimate"],[1933,37,14500,"National Safety Council"],[1970,18,null,"National Safety Council"],[1975,15,null,"National Safety Council"],[1980,13,null,"National Safety Council"],[1985,11,null,"National Safety Council"],[1990,9,null,"National Safety Council"]];
+const cfoiN={1992:6217,1993:6331,1994:6632,1995:6275,1996:6202,1997:6238,1998:6055,1999:6054,2000:5920,2001:5915,2002:5534,2003:5575,2004:5764,2005:5734,2006:5840,2007:5657,2008:5214,2009:4551,2010:4690,2011:4693,2012:4628,2013:4585,2014:4821,2015:4836,2016:5190,2017:5147,2018:5250,2019:5333,2020:4764,2021:5190,2022:5486,2023:5283,2024:5070};
+const cfoiR={1992:5.2,1993:5.2,1994:5.3,1995:4.9,1996:4.8,1997:4.8,1998:4.5,1999:4.5,2000:4.3,2001:4.3,2002:4.0,2003:4.0,2004:4.1,2005:4.0,2006:4.2,2007:4.0,2008:3.7,2009:3.5,2010:3.6,2011:3.5,2012:3.4,2013:3.3,2014:3.4,2015:3.4,2016:3.6,2017:3.5,2018:3.5,2019:3.5,2020:3.4,2021:3.6,2022:3.7,2023:3.5,2024:3.3};
+for(let y=1992;y<=2024;y++)ALL.push([y,cfoiR[y],cfoiN[y],y<2006?"Census of Fatal Occupational Injuries (employment-based)":"Census of Fatal Occupational Injuries (hours-based)"]);
+const COALRAW=`1900,448581,1489;1901,485544,1574;1902,518197,1724;1903,566260,1926;1904,593693,1995;1905,626045,2232;1906,640780,2138;1907,680492,3242;1908,690438,2445;1909,666552,2642;1910,725030,2821;1911,728348,2656;1912,722662,2419;1913,747644,2785;1914,763185,2454;1915,734008,2269;1916,720971,2226;1917,757317,2696;1918,762426,2580;1919,776569,2323;1920,784621,2272;1921,823253,1995;1922,844807,1984;1923,862536,2462;1924,779613,2402;1925,748805,2518;1926,759033,2234;1927,759177,2231;1928,682831,2176;1929,654494,2187;1930,644006,2063;1931,589705,1463;1932,527623,1207;1933,523182,1064;1934,566426,1226;1935,565202,1242;1936,584582,1342;1937,589856,1413;1938,541528,1105;1939,539375,1078;1940,533267,1388;1941,546692,1266;1942,530861,1471;1943,486516,1451;1944,453937,1298;1945,437921,1068;1946,463079,968;1947,490356,1158;1948,507333,999;1949,485306,585;1950,483239,643;1951,441905,785;1952,401329,548;1953,351126,461;1954,283705,396;1955,260089,420;1956,260285,448;1957,254725,478;1958,224890,358;1959,203597,293;1960,189679,325;1961,167568,294;1962,161286,289;1963,157126,284;1964,150761,242;1965,148734,259;1966,145244,233;1967,139312,222;1968,134467,311;1969,133302,203;1970,144480,260;1971,142108,181;1972,162207,156;1973,151892,132;1974,182274,133;1975,224412,155;1976,221255,141;1977,237506,139;1978,255588,106;1979,260429,144;1980,253007,133;1981,249738,153;1982,241454,122;1983,200199,70;1984,208160,125;1985,197049,68;1986,185167,89;1987,172780,63;1988,166278,53;1989,164929,68;1990,168625,66;1991,158677,61;1992,153128,55;1993,141183,47;1994,143645,45;1995,132111,47;1996,126451,39;1997,126429,30;1998,122083,29;1999,114489,35;2000,108098,38;2001,114458,42;2002,110966,28;2003,104824,30;2004,108734,28;2005,116436,23;2006,122975,47;2007,122936,34;2008,133828,30;2009,134089,18;2010,135500,48;2011,143437,20;2012,137650,20;2013,123259,20;2014,116010,16;2015,102804,12;2016,81485,8;2017,82843,15;2018,82699,12;2019,81361,12;2020,63612,5;2021,61402,11;2022,66172,11;2023,68631,9;2024,66794,10;2025,62246,8`;
+const COAL=COALRAW.split(";").map(s=>{const[y,m,f]=s.split(",").map(Number);return[y,f/m*1e5,f,m]});
+
+const EVENTS={
+ all:[[1906,"<strong>1906–07 · Pittsburgh Survey.</strong> Investigators count 526 work-accident deaths in one year in Allegheny County, Pa. More than half of the dead were born abroad."],
+      [1913,"<strong>1913 · First national estimate.</strong> BLS documents about 23,000 industrial deaths among 38 million workers: 61 per 100,000."],
+      [1930,"<strong>1930–31 · Hawk's Nest.</strong> Silica dust in a West Virginia tunnel kills at least 764 workers by one historian's estimate. As disease deaths, they appear in no injury count."],
+      [1933,"<strong>1933 · 37 per 100,000.</strong> The National Safety Council estimates 14,500 workplace deaths among 39 million workers."],
+      [1970,"<strong>1970 · OSH Act.</strong> The Occupational Safety and Health Act sets national recordkeeping standards for workplace injuries. The NSC rate is 18 per 100,000."],
+      [1992,"<strong>1992 · A real census begins.</strong> BLS starts counting every fatal work injury from death certificates and other records: 6,217 deaths, 5.2 per 100,000."],
+      [2006,"<strong>2006 · New yardstick.</strong> BLS begins measuring rates per hours worked rather than per employed person."],
+      [2024,"<strong>2024 · 3.3 per 100,000.</strong> 5,070 workers die from injuries on the job, one every 104 minutes."]],
+ coal:[[1907,"<strong>1907 · Deadliest year.</strong> 3,242 coal miners die. The Monongah explosion on Dec. 6 kills a reported 362 men and boys."],
+      [1930,"<strong>1930s · Depression.</strong> Coal employment and deaths fall together; the rate stays high."],
+      [1969,"<strong>1969 · Federal coal mine safety law.</strong> Coal fatality rates fall about half between 1966–70 and 1971–75."],
+      [2010,"<strong>2010 · A deadly exception.</strong> 48 coal miners die, the most in any year since 1992."],
+      [2024,"<strong>2024 · 10 deaths.</strong> About 15 per 100,000 miners, roughly one-thirtieth of the 1907 rate."]]
+};
+
+/* ---------- CENTURY CHART ---------- */
+let ser="all",year=2025,playing=null;
+const cplot=document.getElementById("cplot");
+function cdata(){return ser==="all"?ALL:COAL}
+function drawCentury(){
+  const W=Math.max(320,cplot.clientWidth),H=Math.round(Math.min(440,Math.max(280,W*0.46)));
+  const m={l:46,r:18,t:16,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  cplot.innerHTML="";const s=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":ser==="all"?"Line chart: fatal work injury rate for all U.S. workers fell from 61 per 100,000 in 1913 to 3.3 in 2024.":"Line chart: coal mining fatality rate fell from about 476 per 100,000 miners in 1907 to about 15 in 2024."},cplot);
+  const D=cdata(),max=ser==="all"?70:500;
+  const x=y=>m.l+(y-1900)/(2025-1900)*iw, yy=v=>m.t+ih-v/max*ih;
+  const g=el("g",{},s);
+  for(const t of (ser==="all"?[0,10,20,30,40,50,60,70]:[0,100,200,300,400,500])){el("line",{x1:m.l,x2:W-m.r,y1:yy(t),y2:yy(t),stroke:css("--grid"),"stroke-width":1},g);const tx=el("text",{x:m.l-8,y:yy(t)+4,"text-anchor":"end","font-size":12,fill:css("--muted")},g);tx.textContent=t}
+  for(let yr=1900;yr<=2020;yr+=W<560?40:20){const tx=el("text",{x:x(yr),y:H-8,"text-anchor":"middle","font-size":12,fill:css("--muted")},g);tx.textContent=yr}
+  el("line",{x1:m.l,x2:W-m.r,y1:yy(0),y2:yy(0),stroke:css("--faint"),"stroke-width":1},g);
+  // event ticks
+  for(const[ey]of EVENTS[ser]){el("line",{x1:x(ey),x2:x(ey),y1:m.t,y2:m.t+ih,stroke:css("--line"),"stroke-dasharray":"2 4"},g)}
+  const vis=D.filter(d=>d[0]<=year);
+  // area under visible
+  if(ser==="coal"&&vis.length>1){el("path",{d:"M"+vis.map(d=>x(d[0])+","+yy(d[1])).join("L")+`L${x(vis[vis.length-1][0])},${yy(0)}L${x(vis[0][0])},${yy(0)}Z`,fill:css("--hi-soft")},g)}
+  // lines: solid within a system, dashed across systems
+  for(let i=1;i<vis.length;i++){const a=vis[i-1],b=vis[i];const cross=ser==="all"&&(b[0]-a[0]>1);el("line",{x1:x(a[0]),y1:yy(a[1]),x2:x(b[0]),y2:yy(b[1]),stroke:css("--hi"),"stroke-width":cross?1.5:2,"stroke-dasharray":cross?"4 4":"none","stroke-linecap":"round"},g)}
+  if(ser==="all")for(const d of vis.filter(d=>d[0]<1992))el("circle",{cx:x(d[0]),cy:yy(d[1]),r:4.5,fill:css("--hi"),stroke:css("--bg"),"stroke-width":2},g);
+  if(ser==="coal"&&year>=1907){const pk=COAL.find(d=>d[0]===1907);const t=el("text",{x:x(1907)+8,y:yy(pk[1])+4,"font-size":12.5,fill:css("--muted")},g);t.textContent="1907: 476"}
+  // current marker
+  const cur=vis[vis.length-1];
+  if(cur){el("circle",{cx:x(cur[0]),cy:yy(cur[1]),r:6,fill:css("--hi"),stroke:css("--bg"),"stroke-width":2},g);
+    const lab=el("text",{x:x(cur[0])+(x(cur[0])>W-90?-10:10),y:yy(cur[1])-10,"text-anchor":x(cur[0])>W-90?"end":"start","font-size":13,"font-weight":700,fill:css("--ink")},g);lab.textContent=fmt(cur[1],cur[1]<20?1:0)}
+  // hover layer
+  const hit=el("rect",{x:m.l,y:m.t,width:iw,height:ih,fill:"transparent"},s);
+  const cross=el("line",{y1:m.t,y2:m.t+ih,stroke:css("--faint"),"stroke-width":1,opacity:0},s);
+  hit.addEventListener("pointermove",ev=>{const r=s.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width;let best=null,bd=1e9;for(const d of D){const dd=Math.abs(x(d[0])-px);if(dd<bd){bd=dd;best=d}}if(!best||bd>40){hideTip();cross.setAttribute("opacity",0);return}
+    cross.setAttribute("x1",x(best[0]));cross.setAttribute("x2",x(best[0]));cross.setAttribute("opacity",1);
+    const sx=x(best[0])*r.width/W,sy=yy(best[1])*r.height/H;
+    showTip(cplot,ser==="all"?`<b>${best[0]}</b><br>${fmt(best[1],best[1]<20?1:0)} <span class="k">per 100,000 workers</span>${best[2]?`<br>${best[2].toLocaleString()} <span class="k">deaths${best[0]<1992?" (est.)":""}</span>`:""}<br><span class="k">${best[3]}</span>`:`<b>${best[0]}</b><br>${fmt(best[1],0)} <span class="k">per 100,000 miners</span><br>${best[2].toLocaleString()} <span class="k">deaths among</span> ${best[3].toLocaleString()} <span class="k">miners</span>`,sx,sy)});
+  hit.addEventListener("pointerleave",()=>{hideTip();cross.setAttribute("opacity",0)});
+  // yearbox
+  document.getElementById("cy").textContent=cur?cur[0]:year;
+  document.getElementById("cv").innerHTML=cur?(ser==="all"?`<b>${fmt(cur[1],cur[1]<20?1:0)}</b> deaths per 100,000 workers${cur[2]?` · ${cur[2].toLocaleString()} deaths${cur[0]<1992?" (estimate)":""}`:""}`:`<b>${fmt(cur[1],0)}</b> deaths per 100,000 miners · ${cur[2].toLocaleString()} deaths`):"";
+  let ev=null;for(const e of EVENTS[ser])if(e[0]<=year)ev=e;
+  document.getElementById("ce").innerHTML=ev?ev[1]:"";
+}
+function setYear(y){year=y;document.getElementById("cyear").value=y;drawCentury()}
+document.getElementById("cyear").addEventListener("input",e=>{stop();setYear(+e.target.value)});
+function stop(){if(playing){clearTimeout(playing);playing=null;const b=document.getElementById("cplay");b.textContent="▶ Play";b.setAttribute("aria-label","Play the timeline")}}
+document.getElementById("cplay").addEventListener("click",()=>{
+  if(playing){stop();return}
+  const b=document.getElementById("cplay");b.textContent="❚❚ Pause";b.setAttribute("aria-label","Pause the timeline");
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let y=year>=2025?1899:year;
+  const tick=()=>{if(!playing)return;y+=1;if(y>2025){stop();setYear(2025);return}
+    setYear(y);const isEvent=EVENTS[ser].some(e=>e[0]===y);
+    playing=setTimeout(tick,isEvent&&!reduce?1800:(reduce?5:70))};
+  playing=setTimeout(tick,0)});
+document.querySelectorAll("[data-ser]").forEach(b=>b.addEventListener("click",()=>{stop();ser=b.dataset.ser;document.querySelectorAll("[data-ser]").forEach(o=>o.setAttribute("aria-pressed",o===b));
+  document.getElementById("cs-sub").textContent=ser==="all"?"Fatal work injuries per 100,000 workers, all U.S. workers":"Coal mining deaths per 100,000 miners (Mine Safety and Health Administration)";
+  setYear(2025);fillCTable()}));
+function fillCTable(){if(ser==="all")table("ctable",["Year","Rate per 100,000","Deaths","Source"],ALL.map(d=>[d[0],fmt(d[1],d[1]<20?1:0),d[2]?d[2].toLocaleString()+(d[0]<1992?" (est.)":""):"—",d[3]]));
+  else table("ctable",["Year","Miners","Deaths","Rate per 100,000"],COAL.map(d=>[d[0],d[3].toLocaleString(),d[2].toLocaleString(),fmt(d[1],0)]))}
+fillCTable();
+
+/* ---------- OCCUPATIONS ---------- */
+const OCC=[["Logging workers",110.4,51],["Fishing and hunting workers",88.8,24],["Roofers",48.7,104],["Structural iron and steel workers",37.8,14],["Refuse and recyclable material collectors",37.4,36],["Aircraft pilots and flight engineers",36.7,73],["Helpers, construction trades",35.8,18],["Underground mining machine operators",35.6,12],["Driver/sales workers and truck drivers",25.7,950],["Grounds maintenance workers",20.9,239],["Farmers, ranchers and other agricultural managers",19.4,175],["Miscellaneous agricultural workers",19.0,147],["Construction laborers",15.8,334],["Electrical power-line installers and repairers",13.8,21],["Supervisors of mechanics, installers and repairers",13.1,38],["Supervisors of construction and extraction workers",12.8,105],["Supervisors of landscaping and groundskeeping workers",12.3,33],["Construction equipment operators",11.7,49],["Telecommunications line installers and repairers",11.5,15],["Maintenance and repair workers, general",10.8,76],["Bus and truck mechanics and diesel engine specialists",8.6,29],["Security guards and gambling surveillance officers",7.7,64],["Carpenters",7.5,89],["Industrial machinery installation, repair and maintenance workers",7.0,33],["Pipelayers, plumbers, pipefitters and steamfitters",6.9,47],["Welding, soldering and brazing workers",6.9,42],["HVAC mechanics and installers",6.7,33],["Painters and paperhangers",6.6,32],["Automotive service technicians and mechanics",6.3,57],["Laborers and freight, stock and material movers, hand",5.4,110],["Electricians",5.3,53],["Industrial truck and tractor operators",5.0,30],["Firefighters",4.0,26],["Athletes, coaches, umpires and related workers",3.5,11],["Emergency medical technicians and paramedics",3.3,11],["Cashiers",3.1,54],["Supervisors of food preparation and serving workers",2.9,28],["Retail salespersons",2.4,53],["Property, real estate and community association managers",2.0,14],["Supervisors of production and operating workers",1.9,15],["Food service managers",1.4,17],["Supervisors of retail sales workers",1.4,42],["Construction managers",1.2,15],["Supervisors of non-retail sales workers",0.6,7],["Registered nurses",0.4,13]];
+let osort="rate";const oplot=document.getElementById("oplot");
+function drawOcc(){
+  const W=Math.max(320,oplot.clientWidth),narrow=W<640;
+  const rows=[...OCC].sort((a,b)=>osort==="rate"?b[1]-a[1]:b[2]-a[2]);
+  const rh=narrow?40:22,lab=narrow?0:330,m={l:narrow?8:lab+10,r:54,t:24,b:8};
+  const H=m.t+rows.length*rh+m.b,iw=W-m.l-m.r;
+  const key=osort==="rate"?1:2,max=nice(Math.max(...rows.map(r=>r[key])));
+  const x=v=>m.l+v/max*iw;
+  oplot.innerHTML="";const s=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":`Bar chart of 2024 fatal injury ${osort==="rate"?"rates":"counts"} for ${rows.length} occupations. Highest: ${rows[0][0]}.`},oplot);
+  for(const t of ticks(max,narrow?3:5)){el("line",{x1:x(t),x2:x(t),y1:m.t-4,y2:H-m.b,stroke:css("--grid")},s);const tx=el("text",{x:x(t),y:14,"text-anchor":"middle","font-size":12,fill:css("--muted")},s);tx.textContent=t.toLocaleString()}
+  rows.forEach((r,i)=>{const y0=m.t+i*rh,bh=narrow?14:14,by=narrow?y0+20:y0+(rh-bh)/2;
+    const top=osort==="rate"?r[1]>=25:r[2]>=200;
+    if(narrow){const tx=el("text",{x:m.l,y:y0+14,"font-size":12.5,fill:css("--ink")},s);tx.textContent=r[0]}
+    else{const tx=el("text",{x:lab,y:by+bh-3,"text-anchor":"end","font-size":13,fill:css("--ink")},s);tx.textContent=r[0]}
+    const w=Math.max(2,x(r[key])-m.l);
+    const rr=Math.min(4,w/2);el("path",{d:`M${m.l},${by}h${w-rr}a${rr},${rr} 0 0 1 ${rr},${rr}v${bh-2*rr}a${rr},${rr} 0 0 1 -${rr},${rr}h-${w-rr}z`,fill:top?css("--hi"):css("--bar")},s);
+    const v=el("text",{x:m.l+w+6,y:by+bh-3,"font-size":12.5,"font-weight":top?700:400,fill:css("--ink")},s);v.textContent=osort==="rate"?fmt(r[1],1):r[2].toLocaleString();
+    const hit=el("rect",{x:0,y:y0,width:W,height:rh,fill:"transparent"},s);
+    hit.addEventListener("pointermove",ev=>{const R=s.getBoundingClientRect();showTip(oplot,`<b>${r[0]}</b><br>${fmt(r[1],1)} <span class="k">per 100,000 FTE workers</span><br>${r[2].toLocaleString()} <span class="k">deaths in 2024</span><br><span class="k">${fmt(r[1]/3.3,1)}× the all-worker rate</span>`,(ev.clientX-R.left),(ev.clientY-R.top))});
+    hit.addEventListener("pointerleave",hideTip)});
+  if(osort==="rate"){el("line",{x1:x(3.3),x2:x(3.3),y1:m.t-4,y2:H-m.b,stroke:css("--faint"),"stroke-width":1,"stroke-dasharray":"3 3"},s);if(!narrow){const t=el("text",{x:x(3.3)+4,y:m.t-8,"font-size":11.5,fill:css("--muted")},s);t.textContent="All workers 3.3"}}
+}
+document.querySelectorAll("[data-sort]").forEach(b=>b.addEventListener("click",()=>{osort=b.dataset.sort;document.querySelectorAll("[data-sort]").forEach(o=>o.setAttribute("aria-pressed",o===b));drawOcc()}));
+table("otable",["Occupation","Rate per 100,000","Deaths, 2024"],OCC.map(r=>[r[0],fmt(r[1],1),r[2].toLocaleString()]));
+
+/* ---------- GENERIC LINE (few points) ---------- */
+function lineChart(host,series,opts){const{yMax,ySuffix="",xMin,xMax,xTicks,dec=1,labelLast=true,aria}=opts;
+  const W=Math.max(320,host.clientWidth),H=Math.round(Math.min(340,Math.max(240,W*0.38)));
+  const m={l:40,r:W<560?96:150,t:16,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const x=v=>m.l+(v-xMin)/(xMax-xMin)*iw,y=v=>m.t+ih-v/yMax*ih;
+  host.innerHTML="";const s=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":aria},host);
+  for(const t of (opts.yTicks||ticks(yMax,4))){el("line",{x1:m.l,x2:W-m.r,y1:y(t),y2:y(t),stroke:css("--grid")},s);const tx=el("text",{x:m.l-8,y:y(t)+4,"text-anchor":"end","font-size":12,fill:css("--muted")},s);tx.textContent=t+ySuffix}
+  el("line",{x1:m.l,x2:W-m.r,y1:y(0),y2:y(0),stroke:css("--faint")},s);
+  for(const t of xTicks){const tx=el("text",{x:x(t),y:H-8,"text-anchor":"middle","font-size":12,fill:css("--muted")},s);tx.textContent=t}
+  const labs=[];
+  for(const se of series){const c=css(se.color);
+    el("path",{d:"M"+se.pts.map(p=>x(p[0])+","+y(p[1])).join("L"),fill:"none",stroke:c,"stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"},s);
+    for(const p of se.pts)el("circle",{cx:x(p[0]),cy:y(p[1]),r:4.5,fill:c,stroke:css("--bg"),"stroke-width":2},s);
+    const L=se.pts[se.pts.length-1];if(labelLast)labs.push({y:y(L[1]),x:x(L[0]),t:(se.name?se.name+" ":"")+fmt(L[1],dec)+ySuffix});
+  }
+  labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<16)labs[i].y=labs[i-1].y+16;
+  for(const l of labs){const tx=el("text",{x:l.x+10,y:l.y+4,"font-size":12.5,"font-weight":600,fill:css("--ink")},s);tx.textContent=l.t}
+  // hover
+  const all=[];series.forEach(se=>se.pts.forEach(p=>all.push([se,p])));
+  const hit=el("rect",{x:m.l,y:m.t,width:iw,height:ih,fill:"transparent"},s);
+  hit.addEventListener("pointermove",ev=>{const R=s.getBoundingClientRect(),px=(ev.clientX-R.left)*W/R.width;let yr=null,bd=1e9;for(const[,p]of all){const d=Math.abs(x(p[0])-px);if(d<bd){bd=d;yr=p[0]}}
+    const lines=series.map(se=>{const p=se.pts.find(q=>q[0]===yr);return p?`${se.name?`<span class="k">${se.name}:</span> `:""}<b>${fmt(p[1],dec)}${ySuffix}</b>`:null}).filter(Boolean);
+    showTip(host,`<b>${yr}</b><br>`+lines.join("<br>"),x(yr)*R.width/W,(ev.clientY-R.top))});
+  hit.addEventListener("pointerleave",hideTip);
+}
+const SHARE=[[1992,533,6217],[2001,895,5915],[2006,990,5840],[2008,804,5214],[2018,961,5250],[2019,1088,5333],[2020,1072,4764],[2021,1130,5190],[2022,1248,5486],[2023,1250,5283],[2024,1229,5070]];
+const drawShare=()=>lineChart(document.getElementById("splot"),[{name:"",color:"--hi",pts:SHARE.map(d=>[d[0],d[1]/d[2]*100])}],{yMax:30,yTicks:[0,10,20,30],ySuffix:"%",xMin:1990,xMax:2025,xTicks:[1992,2000,2008,2016,2024],aria:"Line chart: Hispanic or Latino workers' share of workplace deaths rose from 8.6% in 1992 to 24.2% in 2024."});
+table("stable",["Year","Hispanic or Latino deaths","All deaths","Share"],SHARE.map(d=>[d[0],d[1].toLocaleString(),d[2].toLocaleString(),fmt(d[1]/d[2]*100,1)+"%"]));
+const G={yrs:[2019,2020,2021,2022,2023,2024],his:[4.2,4.5,4.5,4.6,4.4,4.3],blk:[3.6,3.5,4.0,4.2,3.6,3.4],all:[3.5,3.4,3.6,3.7,3.5,3.3]};
+const drawGroups=()=>lineChart(document.getElementById("gplot"),[
+  {name:"Hispanic",color:"--s2",pts:G.yrs.map((y,i)=>[y,G.his[i]])},
+  {name:"Black",color:"--s1",pts:G.yrs.map((y,i)=>[y,G.blk[i]])},
+  {name:"All",color:"--base",pts:G.yrs.map((y,i)=>[y,G.all[i]])}],{yMax:5,yTicks:[0,1,2,3,4,5],xMin:2019,xMax:2024,xTicks:G.yrs,aria:"Line chart: fatal injury rates 2019–2024. Hispanic or Latino workers highest every year (4.3 in 2024); Black workers peaked at 4.2 in 2022; all workers 3.3 in 2024."});
+table("gtable",["Year","Hispanic or Latino","Black, non-Hispanic","All workers"],G.yrs.map((y,i)=>[y,fmt(G.his[i]),fmt(G.blk[i]),fmt(G.all[i])]));
+
+/* ---------- AGE BARS ---------- */
+const AGE=[["16–17",2.7],["18–19",2.6],["20–24",2.5],["25–34",2.5],["35–44",2.8],["45–54",3.1],["55–64",4.1],["65+",9.1]];
+function drawAge(){const host=document.getElementById("aplot");const W=Math.max(320,host.clientWidth),H=260,m={l:34,r:10,t:22,b:28},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  host.innerHTML="";const s=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Bar chart: 2024 fatal injury rate by age. Ages 16 to 54 range from 2.5 to 3.1; 55–64 is 4.1; 65 and older is 9.1."},host);
+  const max=10,y=v=>m.t+ih-v/max*ih,bw=iw/AGE.length,gap=Math.max(6,bw*.28);
+  for(const t of[0,2,4,6,8,10]){el("line",{x1:m.l,x2:W-m.r,y1:y(t),y2:y(t),stroke:css("--grid")},s);const tx=el("text",{x:m.l-8,y:y(t)+4,"text-anchor":"end","font-size":12,fill:css("--muted")},s);tx.textContent=t}
+  AGE.forEach((a,i)=>{const x0=m.l+i*bw+gap/2,w=bw-gap,h=y(0)-y(a[1]);const hi=a[0]==="65+";
+    el("path",{d:`M${x0},${y(0)}v-${h-4}a4,4 0 0 1 4,-4h${w-8}a4,4 0 0 1 4,4v${h-4}z`,fill:hi?css("--hi"):css("--bar")},s);
+    const v=el("text",{x:x0+w/2,y:y(a[1])-6,"text-anchor":"middle","font-size":12.5,"font-weight":hi?700:400,fill:css("--ink")},s);v.textContent=fmt(a[1]);
+    const l=el("text",{x:x0+w/2,y:H-8,"text-anchor":"middle","font-size":12,fill:css("--muted")},s);l.textContent=a[0]});
+}
+
+function drawAll(){drawCentury();drawOcc();drawShare();drawGroups();drawAge()}
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(drawAll,120)});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",drawAll);
+document.fonts&&document.fonts.ready.then(drawAll);
+drawAll();
+})();
+</script>
+</body>
+</html>
