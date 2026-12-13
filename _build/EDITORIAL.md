@@ -4,20 +4,30 @@ Operating manual for scheduled Claude runs. Joe owns the publication; Claude res
 
 ## Schedule
 
-| Cadence | Task | Output |
+Three stories a month. Each story is drafted 8 days before it publishes, giving Joe a one-week review window.
+
+| Draft day (production run) | Publish day (desk run) |
+|---|---|
+| 1st | 9th |
+| 11th | 19th |
+| 21st | 29th (28th in February) |
+
+| Scheduled task | When | Job |
 |---|---|---|
-| Monthly, 1st | Produce the next story in the calendar | Branch `story/<slug>`, Vercel preview, OxAction review action for Joe |
-| Daily | Desk check | Publish approved stories; Mondays: inquiry triage; social queue once Buffer is connected |
+| Ox Research: produce story | 1st, 11th, 21st, 10:14 PT | Research, build and write the next ready story on branch `story/<slug>`; open the review window; keep the backlog and data requests ahead of schedule |
+| Ox Research: daily desk | Daily, 12:37 PT | Apply review feedback; publish stories whose publish day has arrived and are not paused; Mondays: inquiry triage; social queue once Buffer is connected |
 
 ## Calendar
 
-| Slot | Slug | Working title | Status | Data Joe must supply |
+| Publish | Slug | Working title | Status | Data Joe must supply |
 |---|---|---|---|---|
-| Jan 2027 | dangerous-work | Who does the dangerous work | Waiting on data | BLS CFOI files (below) |
-| Feb 2027 | burnout-before-burnout | Burnout before it had a name | Planned | None expected (published literature and history) |
-| Mar 2027 | night-shift | The night shift | Planned | Possibly BLS work-schedule tables; decide at research stage |
+| 2026-12-29 | burnout-before-burnout | Burnout before it had a name | Planned | None expected (published literature and history) |
+| 2027-01-09 | dangerous-work | Who does the dangerous work | Waiting on data | BLS CFOI files (below) |
+| 2027-01-19 | night-shift | The night shift | Planned | Decide at research stage; request by 2027-01-04 if needed |
 
-Statuses: Planned · Waiting on data · Researching · In review · Published.
+Statuses: Idea · Planned · Waiting on data · Drafted (in review) · Paused · Published · Killed.
+If the next story's data has not arrived by its draft day, the production run drafts the next ready story instead and shifts the calendar.
+Keep at least six Planned stories ahead; file data requests at least two weeks before a story's draft day.
 
 ## Data requests
 
@@ -40,15 +50,25 @@ Source page: https://www.bls.gov/iif/fatal-injuries-tables.htm
 - Scope: human labor over time — who did the work, working conditions, psychological and health inputs and outcomes.
 - Every figure traceable to a cited source; estimates labeled; methods and limits stated on the page.
 - Before review, a separate check verifies every number and quote against its source.
-- One interactive visualization per story, built as a standalone page in `_build/stories/<slug>.html`, plus `research/<slug>/thumb.jpg` and a STORIES entry in `_build/build.py`. Move the story out of UPCOMING when it publishes.
+- Each story centers on a compelling interactive data visualization (animated map, scrollytelling chart, explorable timeline or similar), with a clear headline finding, short narrative text, sources and methods. One visualization per story, built as a standalone page in `_build/stories/<slug>.html`, plus `research/<slug>/thumb.jpg` and a STORIES entry in `_build/build.py`. Move the story out of UPCOMING when it publishes.
 - Voice: "we", anonymous, no recommendations.
 
 ## Review and publishing
 
-- Each story goes to branch `story/<slug>`; Vercel builds a preview automatically.
-- Claude creates an OxAction action `Review story: <title>` with the preview link and the GitHub compare link in the note, due 3 days out.
-- Joe approves by marking that action complete in OxAction, or by merging the branch himself. The daily desk check merges approved branches into `main`, which publishes.
-- Changes requested: Joe writes them in the action note and leaves it open; the next desk check applies them to the branch.
+Every story gets a one-week review window. Silence means it publishes on schedule.
+
+- The production run builds the story on branch `story/<slug>` (Vercel builds a preview automatically) and creates an OxAction action for Joe: `Review story: <title> (publishes YYYY-MM-DD)`, due on the publish date, with the preview link and GitHub compare link in the note.
+- Joe controls the story from that action in OxAction:
+
+| What Joe does to the review action | Result |
+|---|---|
+| Nothing | Publishes on the publish date |
+| Adds feedback to the note | The next desk run applies it to the branch, appends `[Applied YYYY-MM-DD]`, and the story still publishes on schedule |
+| Marks it complete | Approved; publishes on the publish date |
+| Sets it to paused | Held. Does not publish until Joe sets it back to active; then publishes at the next desk run on or after the publish date |
+| Deletes or archives it | Story killed; branch kept, calendar status Killed |
+
+- On publish, the desk run merges `story/<slug>` into `main`, moves the story into STORIES (newest first, becomes the featured story), removes it from UPCOMING, rebuilds, pushes, confirms the production deployment, and marks the review action completed.
 
 ## Inquiries
 
