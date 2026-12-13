@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burnout before it had a name · Ox Research</title>
+<meta name="description" content="How Americans have named, measured and assigned blame for being worn down by work, from neurasthenia in 1869 to burnout in today's surveys.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+{{CSS}}
+:root{--s3:#00a383;--s1:#257de0}
+@media (prefers-color-scheme:dark){:root{--s3:#00a888;--s1:#338ced;--hi:#d28e05}}
+.chip{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;min-height:40px;cursor:pointer}
+.chip i{display:inline-block;width:14px;height:3px;border-radius:2px}
+.chip[aria-pressed=false]{opacity:.45}
+.mile{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.mile button{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;min-height:38px;cursor:pointer}
+.mile button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wide">
+    <div class="kicker">Feature · Work stress · History</div>
+    <h1>Burnout before it had a name</h1>
+    <p class="dek">For 150 years, Americans have had a word for being worn down by work. The word keeps changing, and so does the answer to who is at fault: the worker's nerves, the hours, or the job itself.</p>
+    <p class="by">Ox Research · December 2026</p>
+  </div>
+</header>
+
+<div class="wide">
+  <div class="findings" role="list">
+    <div class="finding" role="listitem"><b>1907</b><span>The year "neurasthenia," the Gilded Age word for nervous exhaustion, peaked in English-language books. By the 1960s it had nearly vanished.</span></div>
+    <div class="finding" role="listitem"><b>1974</b><span>A New York clinician published "Staff Burn-Out," generally credited as the term's debut in professional literature. By 2022, "burnout" appeared in books nearly twice as often as "neurasthenia" did at its height.</span></div>
+    <div class="finding" role="listitem"><b>45.2%</b><span>Share of U.S. physicians reporting at least one symptom of burnout in 2023–24, down from 62.8% in 2021.</span></div>
+  </div>
+</div>
+
+<article>
+<div class="col">
+<p class="lede">In the early 1970s, Herbert Freudenberger kept two jobs. By day he saw patients in a private practice on Park Avenue. Around 6 p.m. he went downtown to the St. Mark's Free Clinic in the East Village, where he counseled young drug users as a volunteer. In 1971, after a year of 16-hour days, he could not get out of bed.</p>
+<p>He had a word for what happened to him and to the clinic's other volunteers. He had picked it up from the clinic's patients, for whom "burnout" was slang for what years of heavy drug use did to a person. In 1974 he published "Staff Burn-Out" in the <em>Journal of Social Issues</em>, describing the physical signs and behaviors he saw in dedicated clinic workers. He defined burning out as coming "to fail, wear out, or become exhausted" from excessive demands on one's energy and resources.</p>
+<p>The word stuck. But the experience it named was old, and Americans had been naming it, measuring it and arguing about whose fault it was for more than a century.</p>
+
+<h2>The words for it</h2>
+<p>The chart traces three terms across English-language books, as a share of all words published each year. Each rose as a way of naming exhaustion, and each carried a theory of its cause. Select a milestone to see where it falls.</p>
+</div>
+
+<div class="wide fig" id="words">
+  <p class="t">How often three names for exhaustion appeared in books, 1860–2022</p>
+  <p class="s">Occurrences per million words in Google Books' English corpus, three-year average</p>
+  <div class="ctrls">
+    <button type="button" class="chip" data-k="neurasthenia" aria-pressed="true"><i style="background:var(--s1)"></i>Neurasthenia</button>
+    <button type="button" class="chip" data-k="nervous breakdown" aria-pressed="true"><i style="background:var(--s3)"></i>Nervous breakdown</button>
+    <button type="button" class="chip" data-k="burnout" aria-pressed="true"><i style="background:var(--hi)"></i>Burnout</button>
+    <button type="button" class="play" id="wplay" aria-label="Play the timeline">▶ Play</button>
+  </div>
+  <div class="plot" id="wplot"></div>
+  <div class="mile" id="miles" role="group" aria-label="Milestones"></div>
+  <div class="yearbox" aria-live="polite"><div class="y" id="wy">2022</div><div class="v" id="wv"></div><div class="e" id="we"></div></div>
+  <p class="src">Source: Google Books Ngram Viewer, English corpus, 1860–2022, smoothing of 3 years; values multiplied by one million. Ngram counts a word in every sense: before the 1970s, "burnout" often named the moment a jet or rocket engine stops (Merriam-Webster dates that sense to 1940). Milestones: see Methods.</p>
+  <details class="data"><summary>View the data table</summary><div class="tw"><table id="wtable"></table></div></details>
+</div>
+
+<div class="col">
+<h3>Neurasthenia: the nerves of a modern people</h3>
+<p>In 1869 the New York neurologist George Miller Beard named "neurasthenia," or nervous exhaustion. In <em>American Nervousness</em> (1881) he blamed the condition on modern civilization itself, and physicians who followed him tied it to the strains of urbanization and an increasingly competitive business world. Patients were said to have run down a limited store of nerve force. The cause lay in the age; the cure lay with the individual. The word's use in books peaked in 1907 and then fell steadily.</p>
+
+<h3>Fatigue: the hours</h3>
+<p>Reformers in the same years pointed somewhere else. In 1908 Josephine Goldmark of the National Consumers League compiled the evidence behind the brief that persuaded the Supreme Court, in <em>Muller v. Oregon</em>, to uphold a ten-hour limit on women's work in factories and laundries. Her 1912 book <em>Fatigue and Efficiency</em> studied how long hours damaged workers' health and output. Here exhaustion was a product of the workday, and the remedy was a law.</p>
+
+<h3>Burnout: the helpers</h3>
+<p>Freudenberger's burnout began among people who chose demanding, idealistic work: free-clinic volunteers and the counselors and care workers around them. He traced it to unmet expectations as much as to long hours. Christina Maslach, a social psychology researcher in California, developed the Maslach Burnout Inventory in 1981, and it became the main research instrument for measuring the condition. In books, the word's first wave in the exhaustion sense crested in 1985. Its second rise, starting in the late 1990s, has carried it to the highest level of any term on the chart.</p>
+</div>
+
+<div class="col">
+<h2>Measured</h2>
+<p>A word that can be measured can be tracked. Since 2011, researchers from Stanford Medicine, the Mayo Clinic and the American Medical Association have surveyed U.S. physicians every few years using the Maslach inventory, counting a physician as burned out with a high score for emotional exhaustion, depersonalization, or both. Their latest round, fielded from October 2023 to March 2024 with 7,643 respondents, found that physicians had about 82 percent higher odds of burnout than other U.S. workers, after adjusting for age, gender, relationship status and hours.</p>
+</div>
+
+<div class="wide fig" id="docs">
+  <p class="t">U.S. physicians reporting at least one symptom of burnout</p>
+  <p class="s">Percent of surveyed physicians, Maslach Burnout Inventory</p>
+  <div class="plot" id="dplot"></div>
+  <p class="src">Source: Shanafelt et al., <em>Mayo Clinic Proceedings</em> (2025), as reported by the American Medical Association and Stanford Medicine. The 2021 survey was an off-cycle round during the COVID-19 pandemic. The 2023 round was fielded October 2023 to March 2024.</p>
+  <details class="data"><summary>View the data table</summary><div class="tw"><table id="dtable"></table></div></details>
+</div>
+
+<div class="col">
+<h2>Blamed</h2>
+<p>Each name has carried a theory of fault. Beard located the problem in a fragile nervous system strained by modern life. Goldmark located it in the length of the workday. Freudenberger's early writing focused on the dedicated individual who gave too much.</p>
+<p>The most recent official definition moves the cause into the workplace. In 2019 the World Health Organization described burn-out in ICD-11 as a syndrome "resulting from chronic workplace stress that has not been successfully managed." The WHO classifies it as an occupational phenomenon rather than a medical condition and says the term should not be applied to experiences outside work. Its three dimensions are exhaustion, mental distance or cynicism toward one's job, and reduced professional efficacy.</p>
+<p>The physician surveys follow the same line. Asked what drives the rates, the study's lead author, Tait Shanafelt, pointed to administrative and regulatory burdens and to the flood of patient messages through electronic health records. The AMA's own materials quote Christine Sinsky, MD: "While burnout manifests in individuals, it originates in systems."</p>
+<p>What has not changed in 150 years is where the measurement happens. Neurasthenia was diagnosed in a patient. Burnout is still scored one worker at a time, on a questionnaire about that worker's own exhaustion, even as the definitions point to the job.</p>
+</div>
+
+<div class="col methods">
+<h2>Methods and sources</h2>
+<ul>
+<li><b>Word frequencies.</b> Google Books Ngram Viewer, English corpus (en), 1860–2022, case-sensitive, smoothing 3, retrieved December 2026. Values are the share of all words in each year's books, multiplied by one million. Ngram does not separate word senses; the 1950s–60s bump in "burnout" reflects its use for jet and rocket engines (Merriam-Webster). Books are not a sample of speech, and the corpus mix changes over time.</li>
+<li><b>Freudenberger.</b> Bench Ansfield, article first published in <em>Jewish Currents</em> and reprinted by History News Network, January 3, 2022 (historynewsnetwork.org/article/184698) (St. Mark's Free Clinic, Park Avenue practice, 1971 collapse, origin of the term, 1981 Maslach Burnout Inventory); H. J. Freudenberger, "Staff Burn-Out," <em>Journal of Social Issues</em> 30(1):159–165, 1974; definition as quoted in the <em>Canadian Journal of Counselling</em> literature review of burnout, 1974–1986.</li>
+<li><b>Neurasthenia.</b> U.S. National Library of Medicine, exhibition materials on Beard; <em>JAMA</em> history article on neurasthenia; Beard, <em>American Nervousness</em> (1881).</li>
+<li><b>Goldmark.</b> Federal Reserve Bank of St. Louis FRASER author profile; Josephine Goldmark, <em>Fatigue and Efficiency</em> (Charities Publication Committee, 1912).</li>
+<li><b>Physician burnout.</b> T. D. Shanafelt et al., "Changes in Burnout and Satisfaction With Work-Life Integration in Physicians and the General US Working Population Between 2011 and 2023," <em>Mayo Clinic Proceedings</em> 100(7), 2025; AMA national physician burnout survey page; Stanford Medicine news, April 9, 2025.</li>
+<li><b>WHO.</b> World Health Organization, "Burn-out an 'occupational phenomenon': International Classification of Diseases," May 28, 2019.</li>
+</ul>
+<p class="note">Corrections: contact@oxresearch.org.</p>
+</div>
+</article>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(()=>{
+{{HELPERS}}
+const NG={{NGRAM}};
+const START=NG.start, KEYS=["neurasthenia","nervous breakdown","burnout"], COL={"neurasthenia":"--s1","nervous breakdown":"--s3","burnout":"--hi"}, LAB={"neurasthenia":"Neurasthenia","nervous breakdown":"Nervous breakdown","burnout":"Burnout"};
+const N=NG.series.burnout.length, END=START+N-1;
+const MILES=[[1869,"<strong>1869 · Neurasthenia named.</strong> George Miller Beard describes nervous exhaustion and later blames it on modern civilization."],
+ [1907,"<strong>1907 · Peak neurasthenia.</strong> The word reaches its highest frequency in English-language books, then declines for decades."],
+ [1912,"<strong>1912 · Fatigue and Efficiency.</strong> Josephine Goldmark ties exhaustion to long hours, building on her 1908 brief in Muller v. Oregon."],
+ [1974,"<strong>1974 · \"Staff Burn-Out.\"</strong> Herbert Freudenberger describes burnout among free-clinic volunteers in the Journal of Social Issues."],
+ [1981,"<strong>1981 · A way to measure it.</strong> The Maslach Burnout Inventory gives researchers a standard questionnaire."],
+ [1985,"<strong>1985 · First crest.</strong> \"Burnout\" reaches a local peak in books before dipping through the mid-1990s."],
+ [2019,"<strong>2019 · WHO definition.</strong> ICD-11 defines burn-out as resulting from chronic workplace stress that has not been successfully managed."],
+ [2022,"<strong>2022 · Highest on record.</strong> \"Burnout\" appears about 2.1 times per million words, its highest level in the series."]];
+let on={"neurasthenia":true,"nervous breakdown":true,"burnout":true}, yr=END, timer=null;
+const wplot=document.getElementById("wplot");
+function drawWords(){
+  const W=Math.max(320,wplot.clientWidth),H=Math.round(Math.min(420,Math.max(270,W*0.44)));
+  const m={l:40,r:W<560?16:120,t:14,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b,max=2.4;
+  const x=y=>m.l+(y-START)/(END-START)*iw, y=v=>m.t+ih-v/max*ih;
+  wplot.innerHTML="";const s=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Line chart: neurasthenia peaks in 1907 near 1.1 per million words and fades; nervous breakdown rises in the early 1900s and holds at about 0.15 to 0.4; burnout rises after 1974 to about 2.1 per million words in 2022."},wplot);
+  for(const t of[0,0.5,1,1.5,2]){el("line",{x1:m.l,x2:W-m.r,y1:y(t),y2:y(t),stroke:css("--grid")},s);const tx=el("text",{x:m.l-8,y:y(t)+4,"text-anchor":"end","font-size":12,fill:css("--muted")},s);tx.textContent=t}
+  el("line",{x1:m.l,x2:W-m.r,y1:y(0),y2:y(0),stroke:css("--faint")},s);
+  for(let t=1860;t<=2020;t+=W<560?40:20){const tx=el("text",{x:x(t),y:H-8,"text-anchor":"middle","font-size":12,fill:css("--muted")},s);tx.textContent=t}
+  for(const[my]of MILES){el("line",{x1:x(my),x2:x(my),y1:m.t,y2:m.t+ih,stroke:my===yr?css("--accent"):css("--line"),"stroke-dasharray":my===yr?"none":"2 4","stroke-width":my===yr?1.5:1},s)}
+  const n=yr-START+1,labs=[];
+  for(const k of KEYS){if(!on[k])continue;const v=NG.series[k].slice(0,n);
+    el("path",{d:"M"+v.map((d,i)=>x(START+i)+","+y(d)).join("L"),fill:"none",stroke:css(COL[k]),"stroke-width":k==="burnout"?2.5:2,"stroke-linejoin":"round"},s);
+    const L=v[v.length-1];el("circle",{cx:x(yr),cy:y(L),r:4.5,fill:css(COL[k]),stroke:css("--bg"),"stroke-width":2},s);
+    if(W>=560)labs.push({y:y(L),t:LAB[k]+" "+fmt(L,2)});}
+  labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<16)labs[i].y=labs[i-1].y+16;
+  for(const l of labs){const tx=el("text",{x:Math.min(x(yr)+10,W-m.r+8),y:l.y+4,"font-size":12.5,"font-weight":600,fill:css("--ink")},s);tx.textContent=l.t}
+  const hit=el("rect",{x:m.l,y:m.t,width:iw,height:ih,fill:"transparent"},s);
+  hit.addEventListener("pointermove",ev=>{const R=s.getBoundingClientRect(),px=(ev.clientX-R.left)*W/R.width;let yy=Math.round(START+(px-m.l)/iw*(END-START));yy=Math.max(START,Math.min(yr,yy));const i=yy-START;
+    showTip(wplot,`<b>${yy}</b>`+KEYS.filter(k=>on[k]).map(k=>`<br><span class="k">${LAB[k]}:</span> <b>${fmt(NG.series[k][i],3)}</b>`).join(""),x(yy)*R.width/W,ev.clientY-R.top)});
+  hit.addEventListener("pointerleave",hideTip);
+  document.getElementById("wy").textContent=yr;
+  document.getElementById("wv").innerHTML=KEYS.filter(k=>on[k]).map(k=>`${LAB[k]} <b>${fmt(NG.series[k][yr-START],2)}</b>`).join(" · ")+" <span>per million words</span>";
+  let ev=null;for(const e of MILES)if(e[0]<=yr)ev=e;document.getElementById("we").innerHTML=ev?ev[1]:"<strong>Before 1869.</strong> None of the three terms is in common use.";
+  document.querySelectorAll("#miles button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.y===yr));
+}
+const miles=document.getElementById("miles");
+for(const[my]of MILES){const b=document.createElement("button");b.type="button";b.dataset.y=my;b.textContent=my;b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>{stop();yr=my;drawWords()});miles.appendChild(b)}
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.k;on[k]=!on[k];if(!KEYS.some(q=>on[q]))on[k]=true;b.setAttribute("aria-pressed",on[k]);drawWords()}));
+function stop(){if(timer){clearTimeout(timer);timer=null;const b=document.getElementById("wplay");b.textContent="▶ Play";b.setAttribute("aria-label","Play the timeline")}}
+document.getElementById("wplay").addEventListener("click",()=>{if(timer){stop();return}
+  const b=document.getElementById("wplay");b.textContent="❚❚ Pause";b.setAttribute("aria-label","Pause the timeline");
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;if(yr>=END)yr=START-1;
+  const tick=()=>{if(!timer)return;yr+=1;if(yr>END){yr=END;stop();drawWords();return}drawWords();timer=setTimeout(tick,MILES.some(e=>e[0]===yr)&&!reduce?1700:(reduce?5:55))};timer=setTimeout(tick,0)});
+table("wtable",["Year","Neurasthenia","Nervous breakdown","Burnout"],NG.series.burnout.map((_,i)=>[START+i,fmt(NG.series.neurasthenia[i],3),fmt(NG.series["nervous breakdown"][i],3),fmt(NG.series.burnout[i],3)]));
+
+const DOC=[["2011",45.5],["2014",54.4],["2017",43.9],["2020",38.2],["2021",62.8],["2023",45.2]];
+function drawDocs(){const host=document.getElementById("dplot");const W=Math.max(320,host.clientWidth),H=260,m={l:36,r:10,t:22,b:28},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  host.innerHTML="";const s=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Bar chart: physician burnout 45.5% in 2011, 54.4% in 2014, 43.9% in 2017, 38.2% in 2020, 62.8% in 2021, 45.2% in 2023."},host);
+  const y=v=>m.t+ih-v/80*ih,bw=iw/DOC.length,gap=Math.max(8,bw*.3);
+  for(const t of[0,20,40,60,80]){el("line",{x1:m.l,x2:W-m.r,y1:y(t),y2:y(t),stroke:css("--grid")},s);const tx=el("text",{x:m.l-8,y:y(t)+4,"text-anchor":"end","font-size":12,fill:css("--muted")},s);tx.textContent=t+"%"}
+  DOC.forEach((d,i)=>{const x0=m.l+i*bw+gap/2,w=bw-gap,h=y(0)-y(d[1]),hi=d[0]==="2021"||d[0]==="2023";
+    el("path",{d:`M${x0},${y(0)}v-${h-4}a4,4 0 0 1 4,-4h${w-8}a4,4 0 0 1 4,4v${h-4}z`,fill:hi?css("--hi"):css("--bar")},s);
+    const v=el("text",{x:x0+w/2,y:y(d[1])-6,"text-anchor":"middle","font-size":12.5,"font-weight":hi?700:400,fill:css("--ink")},s);v.textContent=fmt(d[1])+"%";
+    const l=el("text",{x:x0+w/2,y:H-8,"text-anchor":"middle","font-size":12,fill:css("--muted")},s);l.textContent=d[0]});}
+table("dtable",["Survey year","Physicians with at least one burnout symptom"],DOC.map(d=>[d[0],fmt(d[1])+"%"]));
+
+function drawAll(){drawWords();drawDocs()}
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(drawAll,120)});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",drawAll);
+document.fonts&&document.fonts.ready.then(drawAll);drawAll();
+})();
+</script>
+</body>
+</html>

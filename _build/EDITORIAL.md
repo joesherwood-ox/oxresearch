@@ -21,9 +21,9 @@ Three stories a month. Each story is drafted 8 days before it publishes, giving 
 
 | Publish | Slug | Working title | Format | Human story (candidate) | Status | Data Joe must supply |
 |---|---|---|---|---|---|---|
-| 2026-12-29 | burnout-before-burnout | Burnout before it had a name | Feature | Herbert Freudenberger and the 1970s free-clinic staff whose exhaustion gave "burnout" its clinical name | Planned | None expected (published literature and history) |
+| 2026-12-13 | burnout-before-burnout | Burnout before it had a name | Feature | Herbert Freudenberger and the St. Mark's Free Clinic volunteers | Published 2026-12-13 | None (Google Books Ngram, AMA/Stanford, WHO, histories) |
 | 2026-12-13 | dangerous-work | Who does the dangerous work | Deep dive | Hawk's Nest Tunnel (1930–31), Dewey Flack | Published 2026-12-13 | Built from published BLS/MSHA/CDC pages; the 2024 hours-based rate XLSX would add White and foreign-born rates (optional) |
-| 2027-01-19 | night-shift | The night shift | Brief | None | Planned | Decide at research stage; request by 2027-01-04 if needed |
+| 2026-12-13 | night-shift | The night shift | Brief | None | Published 2026-12-13 | None (BLS ATUS 2024–25 table 7, IARC) |
 | 2027-01-29 | trust-in-expertise | "Getting bleach into the body": the erosion of public trust in science-based expertise | Feature | The April 2020 White House briefing remark about disinfectants and the documented public and professional response | Planned | Likely none (Pew, Gallup and poison-center reports are published online); confirm at research stage |
 
 Statuses: Idea · Planned · Waiting on data · Drafted (in review) · Paused · Published · Killed.
@@ -77,6 +77,7 @@ Where it strengthens a story, tie the data to one real person or event, told in 
 - Scope: human labor over time — who did the work, working conditions, psychological and health inputs and outcomes.
 - Every figure traceable to a cited source; estimates labeled; methods and limits stated on the page.
 - Before review, a separate check verifies every number and quote against its source.
+- Story pages are assembled from `_build/stories/src/<slug>.src.html` by `python3 _build/assemble.py` (shared CSS and chart helpers in `_build/stories/_shared.*`); run it before `build.py`.
 - Each story centers on a compelling interactive data visualization (animated map, scrollytelling chart, explorable timeline or similar), with a clear headline finding, short narrative text, sources and methods. One visualization per story, built as a standalone page in `_build/stories/<slug>.html`, plus `research/<slug>/thumb.jpg` and a STORIES entry in `_build/build.py`. Move the story out of UPCOMING when it publishes.
 - Voice: "we", anonymous, no recommendations.
 
@@ -95,7 +96,7 @@ Every story gets a one-week review window. Silence means it publishes on schedul
 | Sets it to paused | Held. Does not publish until Joe sets it back to active; then publishes at the next desk run on or after the publish date |
 | Deletes or archives it | Story killed; branch kept, calendar status Killed |
 
-- On publish, the desk run merges `story/<slug>` into `main`, moves the story into STORIES (newest first, becomes the featured story), removes it from UPCOMING, rebuilds, pushes, confirms the production deployment, and marks the review action completed.
+- On publish, the desk run merges `story/<slug>` into `main`, moves the story into STORIES (newest first; the home feature stays as set by FEATURED in build.py), removes it from UPCOMING, rebuilds, pushes, confirms the production deployment, and marks the review action completed.
 
 ## Inquiries
 

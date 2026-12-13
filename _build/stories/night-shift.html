@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The night shift · Ox Research</title>
+<meta name="description" content="About 5 million U.S. wage and salary workers usually work nights. Black workers are nearly three times as likely as White workers to be among them.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light;
+  --bg:#ffffff;--ink:#14152b;--muted:#555872;--faint:#8a8ca0;--line:#e3e4ee;--grid:#eef0f6;--tint:#f4f5fb;
+  --brand:#161759;--accent:#f0a43a;--accent-ink:#a8620c;
+  --hi:#b86e0c;--hi-soft:rgba(184,110,12,.14);--base:#8a8ca0;--s1:#257de0;--s2:#f47230;--bar:#c9cad8}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;
+  --bg:#0f1120;--ink:#eceaf6;--muted:#a9abc4;--faint:#7c7f99;--line:#262a45;--grid:#1c2038;--tint:#161a30;
+  --accent-ink:#f0a43a;--hi:#f0a43a;--hi-soft:rgba(240,164,58,.16);--base:#7c7f99;--s1:#338ced;--s2:#e76624;--bar:#3a3f63}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:18px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:650;line-height:1.12;margin:0 0 .45em}
+h1{font-size:clamp(38px,6vw,62px);letter-spacing:-.5px}
+h2{font-size:clamp(27px,3.4vw,36px);margin-top:1.6em}
+h3{font-size:20px}
+p{margin:0 0 1.05em}
+a{color:inherit}
+.col{max-width:700px;margin:0 auto;padding:0 20px}
+.wide{max-width:1060px;margin:0 auto;padding:0 20px}
+.kicker{font-size:14px;font-weight:600;color:var(--accent-ink);letter-spacing:.2px;margin-bottom:10px}
+.hero{background:var(--brand);color:#fff;padding:64px 0 54px}
+.hero .kicker{color:var(--accent)}
+.hero .dek{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(20px,2.4vw,24px);line-height:1.45;opacity:.92;max-width:760px}
+.hero .by{font-size:14px;opacity:.75;margin-top:18px}
+.findings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:-30px auto 0;position:relative}
+.finding{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:18px 20px;box-shadow:0 10px 30px rgba(10,12,40,.10)}
+.finding b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:38px;line-height:1.05;font-variant-numeric:tabular-nums;margin-bottom:6px}
+.finding span{font-size:15px;color:var(--muted);line-height:1.45;display:block}
+@media(max-width:820px){.findings{grid-template-columns:1fr;margin-top:24px}}
+article{padding:40px 0 20px}
+.lede::first-letter{font-family:"Source Serif 4",Georgia,serif;float:left;font-size:64px;line-height:.9;padding:6px 8px 0 0;color:var(--accent-ink)}
+.pull{font-family:"Source Serif 4",Georgia,serif;font-size:24px;line-height:1.4;border-left:4px solid var(--accent);padding:4px 0 4px 18px;margin:28px 0}
+.fig{margin:34px auto 38px}
+.fig .t{font-family:"Source Serif 4",Georgia,serif;font-size:22px;font-weight:650;margin:0 0 4px}
+.fig .s{font-size:15px;color:var(--muted);margin:0 0 12px}
+.fig .src{font-size:13px;color:var(--faint);margin-top:8px;line-height:1.5}
+.plot{position:relative;width:100%}
+.plot svg{display:block;width:100%;height:auto;overflow:visible}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);padding:8px 14px;cursor:pointer;min-height:40px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--brand);color:#fff}
+@media (prefers-color-scheme:dark){.seg button[aria-pressed=true]{background:#2b2e7a}}
+.play{font:inherit;font-size:14px;font-weight:600;min-height:40px;min-width:92px;border-radius:8px;border:0;background:var(--accent);color:#1b1205;cursor:pointer;padding:0 14px}
+input[type=range]{flex:1 1 260px;accent-color:var(--accent);min-height:40px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.yearbox{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:baseline;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:12px;min-height:96px;background:var(--tint)}
+.yearbox .y{font-family:"Source Serif 4",Georgia,serif;font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.yearbox .v{font-size:15px;color:var(--muted)}
+.yearbox .v b{color:var(--ink);font-size:20px}
+.yearbox .e{grid-column:1/-1;font-size:15px;line-height:1.5}
+.yearbox .e strong{color:var(--accent-ink)}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;box-shadow:0 8px 24px rgba(10,12,40,.18);opacity:0;transition:opacity .1s;z-index:5;max-width:250px}
+.tip b{font-variant-numeric:tabular-nums}
+.tip .k{color:var(--muted)}
+details.data{margin-top:10px;font-size:14px}
+details.data summary{cursor:pointer;color:var(--muted)}
+details.data .tw{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:8px}
+details.data table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+details.data th,details.data td{padding:5px 10px;border-bottom:1px solid var(--line);text-align:right}
+details.data th:first-child,details.data td:first-child{text-align:left}
+details.data th{position:sticky;top:0;background:var(--tint)}
+.story-box{background:var(--tint);border-radius:14px;padding:30px 34px;margin:40px auto}
+.story-box .kicker{margin-bottom:4px}
+.stat-row{display:flex;flex-wrap:wrap;gap:12px 28px;margin:18px 0 6px}
+.stat-row div{min-width:140px}
+.stat-row b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:32px;line-height:1.1}
+.stat-row span{font-size:14px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin-bottom:8px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.methods{font-size:15.5px;color:var(--muted)}
+.methods h2{color:var(--ink)}
+.methods li{margin-bottom:.5em}
+.note{font-size:14px;color:var(--faint)}
+svg text{font-family:"Inter",system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:600px){body{font-size:17px}.story-box{padding:22px 20px}}
+
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wide">
+    <div class="kicker">Brief · Work schedules · Health</div>
+    <h1>The night shift</h1>
+    <p class="dek">Black workers are nearly three times as likely as White workers to work nights, a schedule international cancer researchers classify as probably carcinogenic.</p>
+    <p class="by">Ox Research · December 2026</p>
+  </div>
+</header>
+
+<div class="wide">
+  <div class="findings" role="list">
+    <div class="finding" role="listitem"><b>3.4%</b><span>of U.S. wage and salary workers usually worked a night shift in 2024–25, about 5 million people.</span></div>
+    <div class="finding" role="listitem"><b>7.1% vs 2.6%</b><span>Night-shift shares for Black and White workers. Workers in transportation and material moving: 11.7%.</span></div>
+    <div class="finding" role="listitem"><b>Group 2A</b><span>Night shift work is "probably carcinogenic to humans," the World Health Organization's cancer agency concluded in 2019.</span></div>
+  </div>
+</div>
+
+<article>
+<div class="col">
+<p class="lede">Most American workers keep daytime hours. In 2024–25, 85.2 percent of wage and salary workers usually worked a regular day schedule, according to the Bureau of Labor Statistics. Of 151.5 million wage and salary workers, 3.4 percent usually worked nights, about 5 million people.</p>
+<p>Night work is not spread evenly. It is most common in transportation and material moving and in production jobs, and among workers with a high school education or less, in the bottom quarter of earnings, and in jobs that cannot be done from home. Black workers usually worked nights at 7.1 percent, compared with 2.6 percent for White workers.</p>
+</div>
+
+<div class="wide fig" id="night">
+  <p class="t">Who usually works the night shift</p>
+  <p class="s">Percent of wage and salary workers who usually work nights, main job, 2024–25. The dashed line marks all workers, 3.4%.</p>
+  <div class="ctrls">
+    <div class="seg" role="group" aria-label="Group workers by">
+      <button type="button" data-g="race" aria-pressed="true">Race and ethnicity</button>
+      <button type="button" data-g="occ" aria-pressed="false">Occupation</button>
+      <button type="button" data-g="edu" aria-pressed="false">Education</button>
+      <button type="button" data-g="pay" aria-pressed="false">Earnings</button>
+    </div>
+  </div>
+  <div class="plot" id="nplot"></div>
+  <p class="src">Source: U.S. Bureau of Labor Statistics, American Time Use Survey Leave and Job Flexibilities Module, "Workers by shift usually worked and selected characteristics, averages for the period 2024–2025" (table 7), released September 24, 2026. Excludes the self-employed. Hispanic or Latino workers may be of any race. Education covers workers 25 and older; earnings cover full-time single jobholders. Farming, fishing and forestry estimates did not meet BLS publication standards.</p>
+  <details class="data"><summary>View the data table</summary><div class="tw"><table id="ntable"></table></div></details>
+</div>
+
+<div class="col">
+<p>Why work nights? Asked for their main reason, 30.7 percent of night workers named personal preference, 19.8 percent said the nature of the job required it, 17.5 percent cited better pay, and 16.5 percent said it allowed better arrangements for family or child care.</p>
+<p>The schedule carries a documented health question. In 2019 a working group of the International Agency for Research on Cancer classified night shift work as "probably carcinogenic to humans," Group 2A. The group found limited evidence in humans, sufficient evidence in experimental animals and strong mechanistic evidence in experimental systems; the strongest human studies showed positive associations with cancers of the breast, prostate, colon and rectum. The classification describes the strength of evidence that a hazard exists. It does not measure how large the risk is for any one worker.</p>
+</div>
+
+<div class="col methods">
+<h2>Methods and sources</h2>
+<ul>
+<li><b>Shift data.</b> BLS, "Job Flexibilities and Work Schedules — 2024-2025," USDL-26-1533, and table 7. "About 5 million" is 3.4 percent of 151.49 million workers, computed by Ox Research and rounded. A night shift is the shift a worker reports usually working on the main job.</li>
+<li><b>Reasons.</b> BLS table 8, same release, night-shift column.</li>
+<li><b>Health.</b> International Agency for Research on Cancer, <em>IARC Monographs</em> Volume 124, "Night Shift Work" (2020), and IARC questions and answers, July 5, 2019.</li>
+</ul>
+<p class="note">Corrections: contact@oxresearch.org.</p>
+</div>
+</article>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(()=>{
+const NS="http://www.w3.org/2000/svg";
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const fmt=(v,d=1)=>v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const tip=document.getElementById("tip");
+function showTip(host,html,x,y){tip.innerHTML=html;tip.style.opacity=1;const r=host.getBoundingClientRect();let L=r.left+window.scrollX+x+14,T=r.top+window.scrollY+y-10;const w=tip.offsetWidth;if(L+w>window.scrollX+document.documentElement.clientWidth-8)L=r.left+window.scrollX+x-w-14;tip.style.left=L+"px";tip.style.top=T+"px"}
+function hideTip(){tip.style.opacity=0}
+function nice(max){const p=Math.pow(10,Math.floor(Math.log10(max)));for(const m of[1,1.2,1.5,2,2.5,3,4,5,6,8,10])if(m*p>=max-1e-9)return m*p;return 10*p}
+function ticks(max,n=5){const step=nice(max/n);const out=[];for(let v=0;v<=max+1e-9;v+=step)out.push(+v.toFixed(6));return out}
+function table(id,head,rows){const t=document.getElementById(id);t.innerHTML="<thead><tr>"+head.map(h=>`<th scope="col">${h}</th>`).join("")+"</tr></thead><tbody>"+rows.map(r=>"<tr>"+r.map(c=>`<td>${c}</td>`).join("")+"</tr>").join("")+"</tbody>"}
+
+
+const G={
+ race:[["Black or African American",7.1],["Asian",5.2],["Hispanic or Latino",3.3],["White",2.6]],
+ occ:[["Transportation and material moving",11.7],["Production",7.9],["Services",4.8],["Installation, maintenance and repair",3.4],["Professional and related",2.4],["Sales and related",2.2],["Office and administrative support",1.6],["Management, business and financial",1.2],["Construction and extraction",0.8]],
+ edu:[["Less than high school",4.1],["High school, no college",5.0],["Some college or associate degree",3.3],["Bachelor's degree or higher",2.0]],
+ pay:[["Bottom quarter of earnings",4.8],["25th to 50th percentile",4.3],["50th to 75th percentile",2.6],["Top quarter of earnings",1.8]]};
+let g="race";const host=document.getElementById("nplot");
+function draw(){const rows=G[g],W=Math.max(320,host.clientWidth),narrow=W<640,rh=narrow?42:30,lab=narrow?0:290,m={l:narrow?8:lab+12,r:56,t:26,b:8};
+  const H=m.t+rows.length*rh+m.b,iw=W-m.l-m.r,max=12,x=v=>m.l+v/max*iw;
+  host.innerHTML="";const s=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Bar chart of night-shift shares: "+rows.map(r=>r[0]+" "+r[1]+"%").join(", ")},host);
+  for(const t of[0,3,6,9,12]){el("line",{x1:x(t),x2:x(t),y1:m.t,y2:H-m.b,stroke:css("--grid")},s);const tl=el("text",{x:x(t),y:14,"text-anchor":"middle","font-size":12,fill:css("--muted")},s);tl.textContent=t+"%"}
+  const top=Math.max(...rows.map(r=>r[1]));
+  rows.forEach((r,i)=>{const y0=m.t+i*rh,bh=16,by=narrow?y0+20:y0+(rh-bh)/2;
+    const t=el("text",{x:narrow?m.l:lab,y:narrow?y0+14:by+bh-3,"text-anchor":narrow?"start":"end","font-size":13,fill:css("--ink")},s);t.textContent=r[0];
+    const w=Math.max(2,x(r[1])-m.l),rr=Math.min(4,w/2);el("path",{d:`M${m.l},${by}h${w-rr}a${rr},${rr} 0 0 1 ${rr},${rr}v${bh-2*rr}a${rr},${rr} 0 0 1 -${rr},${rr}h-${w-rr}z`,fill:r[1]===top?css("--hi"):css("--bar")},s);
+    const v=el("text",{x:m.l+w+6,y:by+bh-3,"font-size":13,"font-weight":r[1]===top?700:400,fill:css("--ink")},s);v.textContent=fmt(r[1])+"%";
+    const hit=el("rect",{x:0,y:y0,width:W,height:rh,fill:"transparent"},s);
+    hit.addEventListener("pointermove",ev=>{const R=s.getBoundingClientRect();showTip(host,`<b>${r[0]}</b><br>${fmt(r[1])}% <span class="k">usually work nights</span><br><span class="k">${fmt(r[1]/3.4,1)}× the all-worker share</span>`,ev.clientX-R.left,ev.clientY-R.top)});
+    hit.addEventListener("pointerleave",hideTip)});
+  el("line",{x1:x(3.4),x2:x(3.4),y1:m.t,y2:H-m.b,stroke:css("--faint"),"stroke-dasharray":"3 3"},s);
+}
+document.querySelectorAll("[data-g]").forEach(b=>b.addEventListener("click",()=>{g=b.dataset.g;document.querySelectorAll("[data-g]").forEach(o=>o.setAttribute("aria-pressed",o===b));draw()}));
+const LBL={race:"Race and ethnicity",occ:"Occupation",edu:"Education",pay:"Earnings"};
+table("ntable",["Group","Category","Night shift"],Object.keys(G).flatMap(k=>G[k].map(r=>[LBL[k],r[0],fmt(r[1])+"%"])).concat([["All workers","Total","3.4%"]]));
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,120)});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+document.fonts&&document.fonts.ready.then(draw);draw();
+})();
+</script>
+</body>
+</html>

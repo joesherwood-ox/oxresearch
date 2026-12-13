@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The night shift · Ox Research</title>
+<meta name="description" content="About 5 million U.S. wage and salary workers usually work nights. Black workers are nearly three times as likely as White workers to be among them.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wide">
+    <div class="kicker">Brief · Work schedules · Health</div>
+    <h1>The night shift</h1>
+    <p class="dek">Black workers are nearly three times as likely as White workers to work nights, a schedule international cancer researchers classify as probably carcinogenic.</p>
+    <p class="by">Ox Research · December 2026</p>
+  </div>
+</header>
+
+<div class="wide">
+  <div class="findings" role="list">
+    <div class="finding" role="listitem"><b>3.4%</b><span>of U.S. wage and salary workers usually worked a night shift in 2024–25, about 5 million people.</span></div>
+    <div class="finding" role="listitem"><b>7.1% vs 2.6%</b><span>Night-shift shares for Black and White workers. Workers in transportation and material moving: 11.7%.</span></div>
+    <div class="finding" role="listitem"><b>Group 2A</b><span>Night shift work is "probably carcinogenic to humans," the World Health Organization's cancer agency concluded in 2019.</span></div>
+  </div>
+</div>
+
+<article>
+<div class="col">
+<p class="lede">Most American workers keep daytime hours. In 2024–25, 85.2 percent of wage and salary workers usually worked a regular day schedule, according to the Bureau of Labor Statistics. Of 151.5 million wage and salary workers, 3.4 percent usually worked nights, about 5 million people.</p>
+<p>Night work is not spread evenly. It is most common in transportation and material moving and in production jobs, and among workers with a high school education or less, in the bottom quarter of earnings, and in jobs that cannot be done from home. Black workers usually worked nights at 7.1 percent, compared with 2.6 percent for White workers.</p>
+</div>
+
+<div class="wide fig" id="night">
+  <p class="t">Who usually works the night shift</p>
+  <p class="s">Percent of wage and salary workers who usually work nights, main job, 2024–25. The dashed line marks all workers, 3.4%.</p>
+  <div class="ctrls">
+    <div class="seg" role="group" aria-label="Group workers by">
+      <button type="button" data-g="race" aria-pressed="true">Race and ethnicity</button>
+      <button type="button" data-g="occ" aria-pressed="false">Occupation</button>
+      <button type="button" data-g="edu" aria-pressed="false">Education</button>
+      <button type="button" data-g="pay" aria-pressed="false">Earnings</button>
+    </div>
+  </div>
+  <div class="plot" id="nplot"></div>
+  <p class="src">Source: U.S. Bureau of Labor Statistics, American Time Use Survey Leave and Job Flexibilities Module, "Workers by shift usually worked and selected characteristics, averages for the period 2024–2025" (table 7), released September 24, 2026. Excludes the self-employed. Hispanic or Latino workers may be of any race. Education covers workers 25 and older; earnings cover full-time single jobholders. Farming, fishing and forestry estimates did not meet BLS publication standards.</p>
+  <details class="data"><summary>View the data table</summary><div class="tw"><table id="ntable"></table></div></details>
+</div>
+
+<div class="col">
+<p>Why work nights? Asked for their main reason, 30.7 percent of night workers named personal preference, 19.8 percent said the nature of the job required it, 17.5 percent cited better pay, and 16.5 percent said it allowed better arrangements for family or child care.</p>
+<p>The schedule carries a documented health question. In 2019 a working group of the International Agency for Research on Cancer classified night shift work as "probably carcinogenic to humans," Group 2A. The group found limited evidence in humans, sufficient evidence in experimental animals and strong mechanistic evidence in experimental systems; the strongest human studies showed positive associations with cancers of the breast, prostate, colon and rectum. The classification describes the strength of evidence that a hazard exists. It does not measure how large the risk is for any one worker.</p>
+</div>
+
+<div class="col methods">
+<h2>Methods and sources</h2>
+<ul>
+<li><b>Shift data.</b> BLS, "Job Flexibilities and Work Schedules — 2024-2025," USDL-26-1533, and table 7. "About 5 million" is 3.4 percent of 151.49 million workers, computed by Ox Research and rounded. A night shift is the shift a worker reports usually working on the main job.</li>
+<li><b>Reasons.</b> BLS table 8, same release, night-shift column.</li>
+<li><b>Health.</b> International Agency for Research on Cancer, <em>IARC Monographs</em> Volume 124, "Night Shift Work" (2020), and IARC questions and answers, July 5, 2019.</li>
+</ul>
+<p class="note">Corrections: contact@oxresearch.org.</p>
+</div>
+</article>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(()=>{
+{{HELPERS}}
+const G={
+ race:[["Black or African American",7.1],["Asian",5.2],["Hispanic or Latino",3.3],["White",2.6]],
+ occ:[["Transportation and material moving",11.7],["Production",7.9],["Services",4.8],["Installation, maintenance and repair",3.4],["Professional and related",2.4],["Sales and related",2.2],["Office and administrative support",1.6],["Management, business and financial",1.2],["Construction and extraction",0.8]],
+ edu:[["Less than high school",4.1],["High school, no college",5.0],["Some college or associate degree",3.3],["Bachelor's degree or higher",2.0]],
+ pay:[["Bottom quarter of earnings",4.8],["25th to 50th percentile",4.3],["50th to 75th percentile",2.6],["Top quarter of earnings",1.8]]};
+let g="race";const host=document.getElementById("nplot");
+function draw(){const rows=G[g],W=Math.max(320,host.clientWidth),narrow=W<640,rh=narrow?42:30,lab=narrow?0:290,m={l:narrow?8:lab+12,r:56,t:26,b:8};
+  const H=m.t+rows.length*rh+m.b,iw=W-m.l-m.r,max=12,x=v=>m.l+v/max*iw;
+  host.innerHTML="";const s=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Bar chart of night-shift shares: "+rows.map(r=>r[0]+" "+r[1]+"%").join(", ")},host);
+  for(const t of[0,3,6,9,12]){el("line",{x1:x(t),x2:x(t),y1:m.t,y2:H-m.b,stroke:css("--grid")},s);const tl=el("text",{x:x(t),y:14,"text-anchor":"middle","font-size":12,fill:css("--muted")},s);tl.textContent=t+"%"}
+  const top=Math.max(...rows.map(r=>r[1]));
+  rows.forEach((r,i)=>{const y0=m.t+i*rh,bh=16,by=narrow?y0+20:y0+(rh-bh)/2;
+    const t=el("text",{x:narrow?m.l:lab,y:narrow?y0+14:by+bh-3,"text-anchor":narrow?"start":"end","font-size":13,fill:css("--ink")},s);t.textContent=r[0];
+    const w=Math.max(2,x(r[1])-m.l),rr=Math.min(4,w/2);el("path",{d:`M${m.l},${by}h${w-rr}a${rr},${rr} 0 0 1 ${rr},${rr}v${bh-2*rr}a${rr},${rr} 0 0 1 -${rr},${rr}h-${w-rr}z`,fill:r[1]===top?css("--hi"):css("--bar")},s);
+    const v=el("text",{x:m.l+w+6,y:by+bh-3,"font-size":13,"font-weight":r[1]===top?700:400,fill:css("--ink")},s);v.textContent=fmt(r[1])+"%";
+    const hit=el("rect",{x:0,y:y0,width:W,height:rh,fill:"transparent"},s);
+    hit.addEventListener("pointermove",ev=>{const R=s.getBoundingClientRect();showTip(host,`<b>${r[0]}</b><br>${fmt(r[1])}% <span class="k">usually work nights</span><br><span class="k">${fmt(r[1]/3.4,1)}× the all-worker share</span>`,ev.clientX-R.left,ev.clientY-R.top)});
+    hit.addEventListener("pointerleave",hideTip)});
+  el("line",{x1:x(3.4),x2:x(3.4),y1:m.t,y2:H-m.b,stroke:css("--faint"),"stroke-dasharray":"3 3"},s);
+}
+document.querySelectorAll("[data-g]").forEach(b=>b.addEventListener("click",()=>{g=b.dataset.g;document.querySelectorAll("[data-g]").forEach(o=>o.setAttribute("aria-pressed",o===b));draw()}));
+const LBL={race:"Race and ethnicity",occ:"Occupation",edu:"Education",pay:"Earnings"};
+table("ntable",["Group","Category","Night shift"],Object.keys(G).flatMap(k=>G[k].map(r=>[LBL[k],r[0],fmt(r[1])+"%"])).concat([["All workers","Total","3.4%"]]));
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,120)});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+document.fonts&&document.fonts.ready.then(draw);draw();
+})();
+</script>
+</body>
+</html>

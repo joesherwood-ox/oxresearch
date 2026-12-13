@@ -16,12 +16,23 @@ SITE = "https://oxresearch.org"
 FEATURED = "black-new-york"
 
 # Shown on the home page under "Top stories" until enough published stories exist.
-UPCOMING = [
-  {"title": "Burnout before it had a name", "dek": "How work stress was described, measured and blamed, from factory fatigue studies to today's surveys."},
-  {"title": "The night shift", "dek": "Who has worked through the night, and what research shows about the toll on sleep, health and family life."},
-]
+UPCOMING = []
 
 STORIES = [
+  {"slug": "night-shift", "title": "The night shift",
+   "dek": "About 5 million U.S. wage and salary workers usually work nights. Black workers are nearly three times as likely as White workers to be among them.",
+   "tags": "Work schedules · Health", "date": "December 2026", "cta": "Read the brief",
+   "alt": "Bar chart of the share of workers who usually work nights, by race and ethnicity",
+   "facts": [("3.4%", "of U.S. wage and salary workers usually worked nights in 2024–25"),
+             ("7.1% vs 2.6%", "night-shift shares for Black and White workers"),
+             ("Group 2A", "IARC's 2019 classification of night shift work: probably carcinogenic")]},
+  {"slug": "burnout-before-burnout", "title": "Burnout before it had a name",
+   "dek": "How Americans have named, measured and assigned blame for being worn down by work, from neurasthenia in 1869 to burnout in today's surveys.",
+   "tags": "Work stress · History", "date": "December 2026", "cta": "Explore the story",
+   "alt": "Line chart of how often neurasthenia, nervous breakdown and burnout appeared in books, 1860 to 2022",
+   "facts": [("1907", "peak year for \"neurasthenia\" in English-language books"),
+             ("1974", "\"Staff Burn-Out\" introduces the term to professional literature"),
+             ("45.2%", "of U.S. physicians reported a burnout symptom in 2023–24")]},
   {"slug": "dangerous-work", "title": "Who does the dangerous work",
    "dek": "A century of U.S. workplace death data: how far the risk of dying on the job has fallen, which jobs still carry it, and which workers hold those jobs.",
    "tags": "Work safety · History · Labor", "date": "December 2026", "cta": "Explore the story",
