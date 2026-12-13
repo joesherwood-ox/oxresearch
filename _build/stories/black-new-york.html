@@ -31,6 +31,10 @@ header p{margin:4px 0 0;color:var(--muted);font-size:13px;max-width:1100px}
 .citystat{position:absolute;right:14px;top:12px;text-align:right;pointer-events:none;font-size:12px;color:var(--muted)}
 .citystat b{display:block;font-size:22px;color:var(--black);font-variant-numeric:tabular-nums}
 .mapwrap{position:relative}
+.mapbox{cursor:pointer}
+.flash{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;z-index:4}
+.flash.show{animation:flash .7s ease-out}
+@keyframes flash{0%{opacity:1;transform:scale(.85)}100%{opacity:0;transform:scale(1.25)}}
 .legendbox{position:absolute;left:12px;top:96px;background:rgba(14,16,19,.92);border:1px solid var(--line);border-radius:8px;font-size:11.5px;color:var(--muted);max-width:290px;z-index:3}
 .legendbox summary{cursor:pointer;padding:6px 10px;color:#cfd3d9;font-weight:600;font-size:12px}
 .legend{padding:0 10px 8px}
@@ -73,7 +77,7 @@ button.primary{background:var(--black);color:#1a1206;border-color:var(--black);f
 .seg button.on{background:#2c323a;color:var(--ink);font-weight:600}
 select{padding:0 10px;flex:1 1 200px;max-width:320px;min-width:0}
 .hint{font-size:11.5px;color:var(--faint);text-align:right;margin-top:2px}
-@media (max-width:700px){.hint{display:none}.controls select{flex-basis:100%;max-width:none}}
+@media (max-width:700px){.hint{text-align:left}.controls select{flex-basis:100%;max-width:none}}
 #timeline{width:100%;display:block;cursor:pointer}
 .chartwrap{margin-top:6px}
 .chartwrap h3,.side h3{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:10px 0 6px;font-weight:600}
@@ -133,6 +137,7 @@ table.mini td:first-child,table.mini th:first-child{text-align:left}
       <div class="erabig" id="erabig"></div>
       <div class="citystat" id="citystat"></div>
       <div class="tip" id="tip"></div>
+      <div class="flash" id="flash" aria-hidden="true"></div>
     </div>
     <details class="legendbox" id="legendbox" open><summary>Legend</summary><div class="legend" id="legend"></div></details>
     </div>
@@ -150,7 +155,7 @@ table.mini td:first-child,table.mini th:first-child{text-align:left}
       <select id="jump" aria-label="Jump to era"></select>
     </div>
     <svg id="timeline"></svg>
-    <div class="hint">Drag the timeline or use the ← → keys. Space plays and pauses.</div>
+    <div class="hint">Click the map or press Space to pause and play. Playback slows at each event so you can read the timeline. Drag the timeline or use ← → to move by year.</div>
     <div class="chartwrap">
       <h3>Share of residents by group, New York City</h3>
       <svg id="chart"></svg>
@@ -486,7 +491,7 @@ const BORO = ['Manhattan','Brooklyn','Bronx','Queens','Staten Island'];
 function rng(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 
 // ---------------- STATE ----------------
-let year = Y0, playing = false, speed = 1, lastT = null, lastDrawnYear = null;
+let year = Y0, playing = false, speed = 1, lastT = null, lastDrawnYear = null, holdUntil = 0;
 const layers = {shade:true, dots:true, flows:true, hoods:true, own:true};
 
 // ---------------- MAP SETUP ----------------
@@ -868,13 +873,21 @@ function rate(y){ return (y<1800?4.5:y<1900?2.6:1.7)*speed; } // years per secon
 function tick(t){
   if(!playing){ lastT=null; return; }
   if(lastT!=null){
-    const dt=Math.min(.1,(t-lastT)/1000); year+=rate(year)*dt;
-    if(year>=Y1){ year=Y1; pause(); }
+    if(t >= holdUntil){
+      const dt=Math.min(.1,(t-lastT)/1000); const prev=year; year+=rate(year)*dt;
+      // dwell on each new event so the sidebar can be read
+      const ev = EVENTS.find(e=>e[0]>prev && e[0]<=year);
+      if(ev){ year=ev[0]; holdUntil = t + 4000/speed; }
+      if(year>=Y1){ year=Y1; pause(); }
+    }
   }
   lastT=t; render(); requestAnimationFrame(tick);
 }
 const playBtn=document.getElementById('play');
-function play(){ if(year>=Y1){ year=Y0; render(true); } playing=true; setPlayLabel(); requestAnimationFrame(tick); }
+const flash=document.getElementById('flash');
+function toggleFromMap(){ playing?pause():play(); flash.textContent = playing?'▶':'❚❚'; flash.classList.remove('show'); void flash.offsetWidth; flash.classList.add('show'); }
+document.getElementById('mapbox').addEventListener('click', e=>{ if(e.target.closest('.legendbox')) return; toggleFromMap(); });
+function play(){ if(year>=Y1){ year=Y0; render(true); } holdUntil=0; playing=true; setPlayLabel(); requestAnimationFrame(tick); }
 function pause(){ playing=false; setPlayLabel(); }
 function setPlayLabel(){ if(playing){ playBtn.textContent='❚❚ Pause'; playBtn.setAttribute('aria-label','Pause'); } else if(year>=Y1){ playBtn.textContent='↻ Replay'; playBtn.setAttribute('aria-label','Replay from 1613'); } else { playBtn.textContent='▶ Play'; playBtn.setAttribute('aria-label','Play'); } }
 playBtn.onclick=()=>playing?pause():play();
