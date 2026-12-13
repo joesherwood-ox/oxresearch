@@ -60,11 +60,20 @@ header p{margin:4px 0 0;color:var(--muted);font-size:13px;max-width:1100px}
 .tip h4{margin:0 0 3px;font-size:13px}
 .tip .now{color:var(--muted);font-size:11.5px}
 .tip .bar{display:flex;height:7px;border-radius:3px;overflow:hidden;margin:6px 0 3px}
-.controls{display:flex;align-items:center;gap:10px;margin:10px 0 4px}
-button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 6px}
+button,select{height:36px;font:inherit;font-size:13px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;white-space:nowrap}
+button{padding:0 12px;cursor:pointer}
 button:hover{border-color:#4a515b}
-button.primary{background:var(--black);color:#1a1206;border-color:var(--black);font-weight:650;min-width:78px}
-select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:5px 6px;font:inherit;font-size:12.5px}
+button:focus-visible,select:focus-visible{outline:2px solid var(--black);outline-offset:2px}
+button.primary{background:var(--black);color:#1a1206;border-color:var(--black);font-weight:650;width:96px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel2)}
+.seg button{border:0;border-radius:0;background:transparent;color:var(--muted)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button:hover{color:var(--ink);background:#262b32}
+.seg button.on{background:#2c323a;color:var(--ink);font-weight:600}
+select{padding:0 10px;flex:1 1 200px;max-width:320px;min-width:0}
+.hint{font-size:11.5px;color:var(--faint);text-align:right;margin-top:2px}
+@media (max-width:700px){.hint{display:none}.controls select{flex-basis:100%;max-width:none}}
 #timeline{width:100%;display:block;cursor:pointer}
 .chartwrap{margin-top:6px}
 .chartwrap h3,.side h3{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:10px 0 6px;font-weight:600}
@@ -130,14 +139,20 @@ table.mini td:first-child,table.mini th:first-child{text-align:left}
     <details class="legendbox" id="legendbox" open><summary>Legend</summary><div class="legend" id="legend"></div></details>
     </div>
     <div class="controls">
-      <button class="primary" id="play">▶ Play</button>
-      <button id="back">◀ 10 yrs</button>
-      <button id="fwd">10 yrs ▶</button>
-      <select id="speed"><option value="0.5">Slow</option><option value="1" selected>Normal</option><option value="2">Fast</option></select>
-      <select id="jump"></select>
-      <span style="color:var(--faint);font-size:12px">Drag the timeline, or use ← → keys</span>
+      <button class="primary" id="play" aria-label="Play">▶ Play</button>
+      <div class="seg" role="group" aria-label="Step through time">
+        <button id="back" aria-label="Back 10 years">−10 yrs</button>
+        <button id="fwd" aria-label="Forward 10 years">+10 yrs</button>
+      </div>
+      <div class="seg" role="group" aria-label="Playback speed" id="speedseg">
+        <button data-speed="0.5">Slow</button>
+        <button data-speed="1" class="on">Normal</button>
+        <button data-speed="2">Fast</button>
+      </div>
+      <select id="jump" aria-label="Jump to era"></select>
     </div>
     <svg id="timeline"></svg>
+    <div class="hint">Drag the timeline or use the ← → keys. Space plays and pauses.</div>
     <div class="chartwrap">
       <h3>Share of residents by group, New York City</h3>
       <svg id="chart"></svg>
@@ -889,7 +904,7 @@ function pause(){ playing=false; playBtn.textContent='▶ Play'; }
 playBtn.onclick=()=>playing?pause():play();
 document.getElementById('back').onclick=()=>{pause(); setYear(Math.floor(year)-10);};
 document.getElementById('fwd').onclick=()=>{pause(); setYear(Math.floor(year)+10);};
-document.getElementById('speed').onchange=e=>speed=+e.target.value;
+document.querySelectorAll('#speedseg button').forEach(btn=>btn.onclick=()=>{ speed=+btn.dataset.speed; document.querySelectorAll('#speedseg button').forEach(b=>b.classList.toggle('on',b===btn)); });
 const jump=document.getElementById('jump');
 jump.innerHTML='<option value="">Jump to era…</option>'+ERAS.map(e=>`<option value="${e[0]}">${e[0]} · ${e[2]}</option>`).join('');
 jump.onchange=e=>{ if(e.target.value){ pause(); setYear(+e.target.value); } e.target.value=''; };
