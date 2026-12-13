@@ -21,7 +21,7 @@ UPCOMING = [
 STORIES = [
   {"slug": "dangerous-work", "title": "Who does the dangerous work",
    "dek": "A century of U.S. workplace death data: how far the risk of dying on the job has fallen, which jobs still carry it, and which workers hold those jobs.",
-   "tags": "Work safety · History · Labor", "date": "January 2027", "cta": "Explore the story",
+   "tags": "Work safety · History · Labor", "date": "December 2026", "cta": "Explore the story",
    "alt": "Line chart of the U.S. workplace fatality rate falling from 61 per 100,000 workers in 1913 to 3.3 in 2024",
    "facts": [("61 → 3.3", "deaths per 100,000 workers, 1913 estimate vs. 2024"),
              ("33×", "the all-worker rate: logging workers died at 110.4 per 100,000 in 2024"),
@@ -174,10 +174,8 @@ for st in STORIES:
     if not src.exists():
         continue
     h = src.read_text()
-    subj = st["title"].replace(" ", "%20")
     bar = ('<div style="background:#161759;padding:8px 22px;font:600 14px/1.4 Inter,system-ui,sans-serif;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">'
-           '<a href="/research/" style="color:#fff;text-decoration:none">← Ox Research</a>'
-           f'<a href="mailto:{EMAIL}?subject={subj}%20story" style="color:#f0a43a;text-decoration:none">Contact the author</a></div>')
+           '<a href="/research/" style="color:#fff;text-decoration:none">← Ox Research</a></div>')
     h = h.replace("<body>", "<body>\n" + bar, 1)
     og = ('<link rel="icon" href="/assets/brand/icon-64.png">\n'
           f'<meta property="og:title" content="{st["title"]} · Ox Research">\n'
