@@ -12,6 +12,9 @@ NAV = [("Research", "/research/"), ("Ask a question", "/contact/"), ("Tools", "/
 SOCIAL = [("Instagram", ""), ("LinkedIn", ""), ("Threads", ""), ("YouTube", ""), ("TikTok", "")]
 SITE = "https://oxresearch.org"
 
+# The home page feature. Stays fixed until changed here; newer stories go to Top stories.
+FEATURED = "black-new-york"
+
 # Shown on the home page under "Top stories" until enough published stories exist.
 UPCOMING = [
   {"title": "Burnout before it had a name", "dek": "How work stress was described, measured and blamed, from factory fatigue studies to today's surveys."},
@@ -36,7 +39,7 @@ STORIES = [
 ]
 
 def page(path, title, desc, body, current=None, image=None):
-    image = image or f"/research/{STORIES[0]['slug']}/thumb.jpg"
+    image = image or f"/research/{FEATURED}/thumb.jpg"
     live = [(n, u) for n, u in SOCIAL if u]
     follow = ('<span>Follow: ' + " · ".join(f'<a href="{u}" rel="me noopener">{n}</a>' for n, u in live) + '</span>') if live else ''
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h==current else ""}>{t}</a>' for t, h in NAV)
@@ -90,9 +93,9 @@ def facts(s):
     return "".join(f'<a class="card fact" href="/research/{s["slug"]}/"><b>{n}</b><span class="muted">{t}</span></a>' for n,t in s["facts"])
 
 # ---------- HOME ----------
-f = STORIES[0]
+f = next(s for s in STORIES if s['slug'] == FEATURED)
 def top_cards():
-    pub = [f'''<a class="card top" href="/research/{s['slug']}/"><img src="/research/{s['slug']}/thumb.jpg" alt="" loading="lazy" width="1200" height="956"><div class="kicker">{s['tags']}</div><h3>{s['title']}</h3><p class="muted">{s['dek']}</p></a>''' for s in STORIES[1:4]]
+    pub = [f'''<a class="card top" href="/research/{s['slug']}/"><img src="/research/{s['slug']}/thumb.jpg" alt="" loading="lazy" width="1200" height="956"><div class="kicker">{s['tags']}</div><h3>{s['title']}</h3><p class="muted">{s['dek']}</p></a>''' for s in [x for x in STORIES if x['slug'] != FEATURED][:3]]
     up = [f'''<div class="card top"><div class="soon">In development</div><h3>{u['title']}</h3><p class="muted">{u['dek']}</p></div>''' for u in UPCOMING]
     return "".join((pub+up)[:3]) if len(pub)<3 else "".join(pub)
 page("/", "Ox Research · Stories from the data on work, health and history",
