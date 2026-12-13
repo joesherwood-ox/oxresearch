@@ -24,10 +24,15 @@ Three stories a month. Each story is drafted 8 days before it publishes, giving 
 | 2026-12-29 | burnout-before-burnout | Burnout before it had a name | Feature | Herbert Freudenberger and the 1970s free-clinic staff whose exhaustion gave "burnout" its clinical name | Planned | None expected (published literature and history) |
 | 2027-01-09 | dangerous-work | Who does the dangerous work | Deep dive | A documented workplace disaster, e.g. the Hawk's Nest Tunnel silicosis deaths (1930s) | Waiting on data | BLS CFOI files (below) |
 | 2027-01-19 | night-shift | The night shift | Brief | None | Planned | Decide at research stage; request by 2027-01-04 if needed |
+| 2027-01-29 | trust-in-expertise | "Getting bleach into the body": the erosion of public trust in science-based expertise | Feature | The April 2020 White House briefing remark about disinfectants and the documented public and professional response | Planned | Likely none (Pew, Gallup and poison-center reports are published online); confirm at research stage |
 
 Statuses: Idea · Planned · Waiting on data · Drafted (in review) · Paused · Published · Killed.
 If the next story's data has not arrived by its draft day, the production run drafts the next ready story instead and shifts the calendar.
 Keep at least six Planned stories ahead; file data requests at least two weeks before a story's draft day.
+
+### Notes on planned stories
+
+- trust-in-expertise: Frame through the publication's scope: the work of experts (scientists, physicians, public-health staff) and how public trust in that work has changed over time. Use long-running survey series on trust in scientists, medical professionals and institutions, broken out by group, and pair them with documented consequences. Cover the 2020 remark as one documented moment within a longer trend, present the data evenhandedly across political groups, quote the record exactly, and avoid attributing motives.
 
 ## Data requests
 
