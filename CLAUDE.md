@@ -22,3 +22,4 @@ Static site for Ox Research: an independent research publication of data-driven 
 - Home "Top stories" shows up to three cards: published stories first (excluding the featured one), then UPCOMING items labeled "In development". Remove UPCOMING items as real stories replace them.
 - Each story page carries a "Contact the author" link.
 - No LLC name in the footer until the trade-name registration under DuBois Works LLC is confirmed.
+- Editorial calendar, data-request process and publishing rules: `_build/EDITORIAL.md`. Story data lives in `_data/<slug>/`.
