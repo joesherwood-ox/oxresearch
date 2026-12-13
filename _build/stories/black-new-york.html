@@ -47,7 +47,7 @@ header p{margin:4px 0 0;color:var(--muted);font-size:13px;max-width:1100px}
 .story.pop{animation:pop .45s ease-out}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (max-width:700px){
-  .legendbox,.story{position:static;max-width:none;width:auto;margin-top:8px}
+  .legendbox{position:static;max-width:none;width:auto;margin-top:8px}
   .yearbig{font-size:34px;top:6px;left:10px}
   .erabig{top:46px;left:11px;font-size:11.5px;max-width:58%}
   .citystat{font-size:11px;top:8px;right:10px}.citystat b{font-size:17px}
@@ -124,7 +124,6 @@ table.mini td:first-child,table.mini th:first-child{text-align:left}
       <label><input type="checkbox" id="tFlows" checked> Migration flows</label>
       <label><input type="checkbox" id="tHoods" checked> Neighborhoods &amp; names</label>
       <label><input type="checkbox" id="tOwn" checked> Ownership, redlining &amp; takings</label>
-      <label><input type="checkbox" id="tNotes" checked> Story notes</label>
     </div>
     <div class="mapwrap">
     <div class="mapbox" id="mapbox">
@@ -135,7 +134,6 @@ table.mini td:first-child,table.mini th:first-child{text-align:left}
       <div class="citystat" id="citystat"></div>
       <div class="tip" id="tip"></div>
     </div>
-    <div class="story" id="story" aria-live="polite"></div>
     <details class="legendbox" id="legendbox" open><summary>Legend</summary><div class="legend" id="legend"></div></details>
     </div>
     <div class="controls">
@@ -339,6 +337,11 @@ const FSTYLE = {
 const FLOWC = {forced:'#d9534f', migration:'#f0a43a', displacement:'#e0703a', outflow:'#9aa0a8', freedom:'#7cc47f'};
 
 const EVENTS = [
+ [1613,'migration','The first newcomer','Manahatta was Lenape land, part of Lenapehoking. Juan Rodriguez, a free man of African and European descent from Santo Domingo, stays when his Dutch ship sails and becomes the first recorded non-Native resident.'],
+ [1643,'migration','A town of 18 languages','A visiting Jesuit is told that 18 languages are spoken in a town of a few hundred people, among them Dutch, French-speaking Walloons, Germans, Scandinavians, English and Africans.'],
+ [1654,'migration','Jewish refugees arrive','Twenty-three Jewish refugees from Recife, Brazil, arrive and win the right to stay over Director Stuyvesant\'s objections. The census later files every European origin under "White."'],
+ [1845,'migration','Irish and German immigration','Famine-era Irish immigrants settle in Five Points alongside Black New Yorkers, and German immigrants build Kleindeutschland on the Lower East Side.'],
+ [1890,'migration','New arrivals from Europe','From the 1880s to 1924, millions of Italian, Eastern European Jewish and other immigrants arrive and reshape the city\'s white population.'],
  [1626,'slavery','First enslaved Africans','The Dutch West India Company brings 11 enslaved African men to New Amsterdam.'],
  [1643,'freedom','"Half-freedom" land grants','Free and half-free Africans receive more than two dozen grants totaling about 130 acres, across today\'s Greenwich Village, SoHo, Chinatown and Little Italy.'],
  [1664,'slavery','English take New Amsterdam','The colony becomes New York. Slavery is written into law over the following decades.'],
@@ -371,6 +374,7 @@ const EVENTS = [
  [2000,'displacement','Black population peaks','From 2000 to 2020 the city loses nearly 200,000 Black residents, about 9% of the 2000 total.'],
  [2020,'displacement','2020 Census','The non-Hispanic Black population falls 4.5% from 2010. Brooklyn\'s falls 8.7%, the steepest of any borough.']
 ];
+EVENTS.sort((a,b)=>a[0]-b[0]);
 
 const OWN = [
  [1643,'owned','Land of the Blacks','About 130 acres in more than two dozen grants to free and half-free Africans, conditional on yearly payments to the Company. Their children stayed enslaved.'],
@@ -413,26 +417,6 @@ const LENAPE = [
 ];
 const LENAPE_END = 1700;
 
-// Story notes that appear as the animation plays: [year, title, text, flow kind explained or null]
-const STORY = [
- [1613,'The first newcomer','Manahatta was Lenape land. In 1613 Juan Rodriguez, a free man of African and European descent from Santo Domingo, stayed when his Dutch ship sailed and became the island\'s first recorded non-Native resident. Teal rings mark recorded Lenape places.',null],
- [1626,'Bondage arrives','The Dutch West India Company brought 11 enslaved African men to New Amsterdam. Red beaded arrows mark forced movement: people brought to the city in bondage.','forced'],
- [1643,'A town of 18 languages','A visiting Jesuit was told that 18 languages were spoken in a town of a few hundred people, among them Dutch, French-speaking Walloons, Germans, Scandinavians, English and Africans. That year the Company began granting "half-free" Africans farmland north of the wall. Green arrows mark moves toward freedom.','freedom'],
- [1654,'"White" was never one group','Twenty-three Jewish refugees from Recife, Brazil, arrived and won the right to stay over Director Stuyvesant\'s objections. The census files every European-origin group under "White," but they came in distinct waves and were often treated very differently.',null],
- [1711,'A slave market on Wall Street','The city opened a market at the foot of Wall Street to sell and hire out enslaved people. By 1703, more than 4 in 10 city households held enslaved people.','forced'],
- [1799,'Freedom by degrees','Gradual emancipation freed children born after July 4, 1799, but only after indentures of 25 to 28 years. Slavery finally ended in New York State on July 4, 1827.',null],
- [1825,'Land meant the vote','Black New Yorkers bought lots in Seneca Village. Under the 1821 state constitution, owning $250 in property was the only way a Black man could vote. Amber dashed arrows mark migration by choice.','migration'],
- [1845,'New neighbors','Famine-era Irish immigrants settled in Five Points alongside Black New Yorkers, and German immigrants built Kleindeutschland on the Lower East Side. The Black share of the city fell below 3% by 1850 as immigration surged.',null],
- [1857,'Seneca Village taken','The city used eminent domain to clear Seneca Village for Central Park. An orange ✕ marks land taken from Black owners.',null],
- [1863,'Driven out','During the Draft Riots, mobs attacked Black New Yorkers and burned the Colored Orphan Asylum. Orange dotted arrows mark displacement: moves forced by violence or clearance.','displacement'],
- [1890,'More newcomers from Europe','From the 1880s to 1924, millions of Italian, Eastern European Jewish and other immigrants arrived and reshaped the city\'s white population. Black Manhattan moved from the Tenderloin to San Juan Hill.',null],
- [1904,'Harlem opens','After a real-estate bust, Philip Payton\'s Afro-American Realty Company began filling empty Harlem buildings with Black tenants.',null],
- [1910,'The Great Migration','Black Southerners leaving Jim Crow, along with Caribbean immigrants, arrived by the hundreds of thousands. Manhattan\'s Black share rose from 2.6% in 1910 to 15.8% in 1940.','migration'],
- [1938,'Redlining','Federal appraisers graded Black neighborhoods as hazardous, cutting them off from mortgage credit. Red dashed circles mark 1938 "D" grades.',null],
- [1959,'Cleared for Lincoln Center','Urban renewal leveled San Juan Hill and displaced more than 7,000 residents.','displacement'],
- [1965,'A new immigration law','The Hart-Celler Act opened the country to immigrants from the Caribbean, Africa, Asia and Latin America, and New York\'s Caribbean and West African communities grew quickly.','migration'],
- [2000,'Priced out','From 2000 to 2020 the city lost nearly 200,000 Black residents as rents rose and many families moved south or to the suburbs. Grey arrows mark departures from the city.','outflow']
-];
 const FLOWINFO = {
  forced:{label:'Forced', desc:'People brought or moved in bondage'},
  freedom:{label:'Toward freedom', desc:'Moves to land or freedom won from slavery'},
@@ -502,7 +486,7 @@ const BORO = ['Manhattan','Brooklyn','Bronx','Queens','Staten Island'];
 function rng(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 
 // ---------------- STATE ----------------
-let year = Y0, playing = false, speed = 1, lastT = null, lastDrawnYear = null, holdUntil = 0, notesOn = true;
+let year = Y0, playing = false, speed = 1, lastT = null, lastDrawnYear = null;
 const layers = {shade:true, dots:true, flows:true, hoods:true, own:true};
 
 // ---------------- MAP SETUP ----------------
@@ -799,11 +783,6 @@ function legend(){
 function updateText(){
   const y=Math.floor(year);
   document.getElementById('yearbig').textContent=y;
-  const beat = [...STORY].reverse().find(b=>b[0]<=y) || STORY[0]; const sc=document.getElementById('story');
-  if(sc && sc.dataset.k!==String(beat[0])){ sc.dataset.k=beat[0];
-    sc.innerHTML=`<div class="sy">${beat[0]}</div><h4>${beat[1]}</h4><p>${beat[2]}</p>${beat[3]?`<div class="sk">${flowSwatch(beat[3])}<span><b>${FLOWINFO[beat[3]].label}:</b> ${FLOWINFO[beat[3]].desc}</span></div>`:''}`;
-    sc.classList.remove('pop'); void sc.offsetWidth; sc.classList.add('pop'); }
-  if(sc) sc.style.display = notesOn ? null : 'none';
   const era = ERAS.find(e=>y>=e[0]&&y<e[1])||ERAS[ERAS.length-1];
   document.getElementById('erabig').textContent=era[2];
   const s=stats('City',y);
@@ -834,7 +813,6 @@ function buildTimeline(){
     .call(g=>g.selectAll('text').attr('fill','#9aa0a8').style('font-size','11px')).call(g=>g.selectAll('line,path').attr('stroke','#3a4049'));
   tl.append('g').selectAll('line').data(EVENTS).join('line').attr('x1',d=>tx(d[0])).attr('x2',d=>tx(d[0])).attr('y1',8).attr('y2',28)
     .attr('stroke',d=>CAT[d[1]].c).attr('stroke-width',2).append('title').text(d=>d[0]+' · '+d[2]);
-  tl.append('g').selectAll('circle').data(STORY).join('circle').attr('cx',d=>tx(d[0])).attr('cy',4).attr('r',2.5).attr('fill','#e9e6df').append('title').text(d=>d[0]+' · '+d[1]);
   tl.append('rect').attr('class','cursor').attr('y',4).attr('width',3).attr('height',42).attr('fill','#fff');
   const drag = ev=>{ const [mx]=d3.pointer(ev, tl.node()); setYear(Math.round(tx.invert(mx))); };
   tl.on('mousedown',ev=>{ pause(); drag(ev); tl.on('mousemove',drag); d3.select(window).on('mouseup.tl',()=>{ tl.on('mousemove',null); }); });
@@ -890,16 +868,13 @@ function rate(y){ return (y<1800?4.5:y<1900?2.6:1.7)*speed; } // years per secon
 function tick(t){
   if(!playing){ lastT=null; return; }
   if(lastT!=null){
-    if(t < holdUntil){ /* holding on a story note */ }
-    else { const dt=Math.min(.1,(t-lastT)/1000); const prev=year; year+=rate(year)*dt;
-      const beat = notesOn && STORY.find(b=>b[0]>prev && b[0]<=year);
-      if(beat){ year=beat[0]; holdUntil = t + 6500/speed; }
-      if(year>=Y1){ year=Y1; pause(); } }
+    const dt=Math.min(.1,(t-lastT)/1000); year+=rate(year)*dt;
+    if(year>=Y1){ year=Y1; pause(); }
   }
   lastT=t; render(); requestAnimationFrame(tick);
 }
 const playBtn=document.getElementById('play');
-function play(){ if(year>=Y1){ year=Y0; holdUntil=0; render(true); } playing=true; setPlayLabel(); requestAnimationFrame(tick); }
+function play(){ if(year>=Y1){ year=Y0; render(true); } playing=true; setPlayLabel(); requestAnimationFrame(tick); }
 function pause(){ playing=false; setPlayLabel(); }
 function setPlayLabel(){ if(playing){ playBtn.textContent='❚❚ Pause'; playBtn.setAttribute('aria-label','Pause'); } else if(year>=Y1){ playBtn.textContent='↻ Replay'; playBtn.setAttribute('aria-label','Replay from 1613'); } else { playBtn.textContent='▶ Play'; playBtn.setAttribute('aria-label','Play'); } }
 playBtn.onclick=()=>playing?pause():play();
@@ -910,7 +885,6 @@ const jump=document.getElementById('jump');
 jump.innerHTML='<option value="">Jump to era…</option>'+ERAS.map(e=>`<option value="${e[0]}">${e[0]} · ${e[2]}</option>`).join('');
 jump.onchange=e=>{ if(e.target.value){ pause(); setYear(+e.target.value); } e.target.value=''; };
 window.addEventListener('keydown',e=>{ if(e.target.tagName==='SELECT') return; if(e.key==='ArrowRight'){pause();setYear(Math.floor(year)+1);} if(e.key==='ArrowLeft'){pause();setYear(Math.floor(year)-1);} if(e.key===' '){e.preventDefault(); playing?pause():play();} });
-document.getElementById('tNotes').onchange=e=>{ notesOn=e.target.checked; render(true); };
 [['tShade','shade'],['tDots','dots'],['tFlows','flows'],['tHoods','hoods'],['tOwn','own']].forEach(([id,k])=>{ document.getElementById(id).onchange=e=>{ layers[k]=e.target.checked; render(true); }; });
 
 legend();
