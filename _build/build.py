@@ -8,6 +8,10 @@ YEAR = 2026
 
 NAV = [("Research", "/research/"), ("Ask a question", "/contact/"), ("Tools", "/tools/"), ("About", "/about/")]
 
+# Social profiles. Fill in a full URL to show it in the footer; empty entries stay hidden.
+SOCIAL = [("Instagram", ""), ("LinkedIn", ""), ("Threads", ""), ("YouTube", ""), ("TikTok", "")]
+SITE = "https://oxresearch.org"
+
 # Shown on the home page under "Top stories" until enough published stories exist.
 UPCOMING = [
   {"title": "Who does the dangerous work", "dek": "A century of workplace injury and death data, and how the risk has been distributed across workers."},
@@ -24,7 +28,9 @@ STORIES = [
              ("~200,000", "fewer Black residents lived in New York City in 2020 than in 2000")]},
 ]
 
-def page(path, title, desc, body, current=None):
+def page(path, title, desc, body, current=None, image="/research/black-new-york/thumb.jpg"):
+    live = [(n, u) for n, u in SOCIAL if u]
+    follow = ('<span>Follow: ' + " · ".join(f'<a href="{u}" rel="me noopener">{n}</a>' for n, u in live) + '</span>') if live else ''
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h==current else ""}>{t}</a>' for t, h in NAV)
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -35,6 +41,12 @@ def page(path, title, desc, body, current=None):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ox Research">
+<meta property="og:url" content="{SITE}{path}">
+<meta property="og:image" content="{SITE}{image}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{SITE}{path}">
 <link rel="icon" href="/assets/brand/icon-64.png">
 <link rel="apple-touch-icon" href="/assets/brand/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,7 +58,7 @@ def page(path, title, desc, body, current=None):
 <main>
 {body}
 </main>
-<footer class="site"><div class="wrap"><span>© {YEAR} Ox Research · Questions and inquiries: <a href="mailto:{EMAIL}">{EMAIL}</a></span><span>{" · ".join(f'<a href="{h}">{t}</a>' for t,h in NAV)}</span></div></footer>
+<footer class="site"><div class="wrap">{follow}<span>© {YEAR} Ox Research · Questions and inquiries: <a href="mailto:{EMAIL}">{EMAIL}</a></span><span>{" · ".join(f'<a href="{h}">{t}</a>' for t,h in NAV)}</span></div></footer>
 </body>
 </html>
 """
@@ -156,6 +168,13 @@ if src.exists():
            '<a href="/research/" style="color:#fff;text-decoration:none">← Ox Research</a>'
            f'<a href="mailto:{EMAIL}?subject=Black%20New%20York%20story" style="color:#f0a43a;text-decoration:none">Contact the author</a></div>')
     h = h.replace("<body>", "<body>\n" + bar, 1)
-    h = h.replace("<title>", '<link rel="icon" href="/assets/brand/icon-64.png">\n<title>', 1)
+    og = ('<link rel="icon" href="/assets/brand/icon-64.png">\n'
+          f'<meta property="og:title" content="{STORIES[0]["title"]} · Ox Research">\n'
+          f'<meta property="og:description" content="{STORIES[0]["dek"]}">\n'
+          '<meta property="og:type" content="article">\n'
+          f'<meta property="og:url" content="{SITE}/research/black-new-york/">\n'
+          f'<meta property="og:image" content="{SITE}/research/black-new-york/thumb.jpg">\n'
+          '<meta name="twitter:card" content="summary_large_image">\n')
+    h = h.replace("<title>", og + '<title>', 1)
     (ROOT / "research" / "black-new-york" / "index.html").write_text(h)
 print("built")

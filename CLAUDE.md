@@ -24,3 +24,4 @@ Static site for Ox Research: an independent research publication of data-driven 
 - Formats: Brief, Feature, Deep dive; optional documented human story. See `_build/EDITORIAL.md`.
 - No LLC name in the footer until the trade-name registration under DuBois Works LLC is confirmed.
 - Editorial calendar, data-request process and publishing rules: `_build/EDITORIAL.md`. Story data lives in `_data/<slug>/`.
+- Social profile URLs go in SOCIAL in `_build/build.py`; filled entries appear in the footer. Every page carries Open Graph tags so shared links show a preview card.
