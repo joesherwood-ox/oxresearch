@@ -69,9 +69,9 @@ def page(path, title, desc, body, current=None, image=None):
 <meta property="og:image" content="{SITE}{image}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{SITE}{path}">
-<link rel="icon" href="/assets/brand/icon-64.png?v=2">
-<link rel="apple-touch-icon" href="/assets/brand/icon-180.png?v=2">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/assets/brand/icon-64.png?v=3">
+<link rel="apple-touch-icon" href="/assets/brand/icon-180.png?v=3">
+<link rel="manifest" href="/site.webmanifest?v=3">
 <meta name="theme-color" content="#161759">
 <meta name="apple-mobile-web-app-title" content="Ox Research">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,7 +81,7 @@ def page(path, title, desc, body, current=None, image=None):
 <body>
 <header class="site"><div class="wrap">
 <a class="identity" href="/" aria-label="Ox Research home">
-<span class="tile"><img src="/assets/brand/ox.png" alt="" width="480" height="270"></span>
+<span class="tile"><img src="/assets/brand/ox.png?v=3" alt="" width="480" height="270"></span>
 <img class="wordmark" src="/assets/brand/research.svg" alt="Ox Research" width="850" height="224">
 </a>
 <nav aria-label="Main">{nav}</nav></div></header>
@@ -199,9 +199,9 @@ for st in STORIES:
     bar = ('<div style="background:#161759;padding:8px 22px;font:600 14px/1.4 Inter,system-ui,sans-serif;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">'
            '<a href="/research/" style="color:#fff;text-decoration:none">← Ox Research</a></div>')
     h = h.replace("<body>", "<body>\n" + bar, 1)
-    og = ('<link rel="icon" href="/assets/brand/icon-64.png?v=2">\n'
-          '<link rel="apple-touch-icon" href="/assets/brand/icon-180.png?v=2">\n'
-          '<link rel="manifest" href="/site.webmanifest">\n'
+    og = ('<link rel="icon" href="/assets/brand/icon-64.png?v=3">\n'
+          '<link rel="apple-touch-icon" href="/assets/brand/icon-180.png?v=3">\n'
+          '<link rel="manifest" href="/site.webmanifest?v=3">\n'
           '<meta name="theme-color" content="#161759">\n'
           '<meta name="apple-mobile-web-app-title" content="Ox Research">\n'
           f'<meta property="og:title" content="{st["title"]} · Ox Research">\n'
