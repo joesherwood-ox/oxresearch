@@ -24,7 +24,14 @@ Three stories a month. Each story is drafted 8 days before it publishes, giving 
 | 2026-12-13 | burnout-before-burnout | Burnout before it had a name | Feature | Herbert Freudenberger and the St. Mark's Free Clinic volunteers | Published 2026-12-13 | None (Google Books Ngram, AMA/Stanford, WHO, histories) |
 | 2026-12-13 | dangerous-work | Who does the dangerous work | Deep dive | Hawk's Nest Tunnel (1930–31), Dewey Flack | Published 2026-12-13 | Built from published BLS/MSHA/CDC pages; the 2024 hours-based rate XLSX would add White and foreign-born rates (optional) |
 | 2026-12-13 | night-shift | The night shift | Brief | None | Published 2026-12-13 | None (BLS ATUS 2024–25 table 7, IARC) |
+| 2026-12-29 | child-labor | Children at work, then and now | Feature | Addie Card, photographed by Lewis Hine at the North Pownal, Vt., cotton mill (1910) | Drafted (in review) | None (DOL WHD child labor table, census reports, GAO-26-107722, EPI) |
+| 2027-01-09 | heat-deaths | Working in the heat | Brief | None | Planned | Likely none (BLS CFOI heat deaths as published by EPA's climate indicators and BLS TED); confirm at research stage |
+| 2027-01-19 | workweek | The long decline of the workweek | Deep dive | 1886 Haymarket and the eight-hour movement, or the 1926 Ford five-day week (documented record) | Waiting on data | FRED AWHMAN, AWHNONAG, AWHAETP and OWID annual hours CSVs (requested 2026-12-21) |
 | 2027-01-29 | trust-in-expertise | "Getting bleach into the body": the erosion of public trust in science-based expertise | Feature | The April 2020 White House briefing remark about disinfectants and the documented public and professional response | Planned | Likely none (Pew, Gallup and poison-center reports are published online); confirm at research stage |
+| 2027-02-09 | sick-leave | Who gets paid sick leave | Brief | None | Planned | Likely none (BLS National Compensation Survey benefits tables, HTML) |
+| 2027-02-19 | black-lung | Black lung's return | Feature | A documented miner case from NIOSH or published reporting (named only if already public) | Planned | Likely none (NIOSH Coal Workers' Health Surveillance Program publications); confirm at research stage |
+| 2027-02-28 | excluded-workers | Left out: domestic and home care workers and the labor laws | Deep dive | Dorothy Bolden and the National Domestic Workers Union of America (1968) | Planned | Possibly BLS OEWS files for home health and personal care aides; confirm by 2027-02-06 |
+| 2027-03-09 | working-from-home | Working from home, five years on | Brief | None | Planned | None (BLS American Time Use Survey published tables) |
 
 Statuses: Idea · Planned · Waiting on data · Drafted (in review) · Paused · Published · Killed.
 If the next story's data has not arrived by its draft day, the production run drafts the next ready story instead and shifts the calendar.
@@ -34,6 +41,13 @@ Keep at least six Planned stories ahead; file data requests at least two weeks b
 
 - trust-in-expertise: Frame through the publication's scope: the work of experts (scientists, physicians, public-health staff) and how public trust in that work has changed over time. Use long-running survey series on trust in scientists, medical professionals and institutions, broken out by group, and pair them with documented consequences. Cover the 2020 remark as one documented moment within a longer trend, present the data evenhandedly across political groups, quote the record exactly, and avoid attributing motives.
 
+- heat-deaths: One chart of U.S. workplace deaths from environmental heat exposure since 1992 (BLS CFOI), with the latest year, industries most affected and the limits of heat-death counting (undercount, CFOI coding). No recommendations.
+- workweek: From the 60-plus-hour weeks of the 1800s to today. Historical estimates (EH.Net, Whaples) for 1830–1920, BLS series from 1939, and international comparison from OWID. Health and fatigue research as the human-outcome thread.
+- sick-leave: Access to paid sick leave by wage group and industry (BLS NCS, March 2026 release), with one trend line since 2010.
+- black-lung: Progressive massive fibrosis among Central Appalachian coal miners since the 1990s low point (NIOSH), with silica exposure as the documented driver and MSHA's 2024 silica rule as context.
+- excluded-workers: How the 1935 NLRA and 1938 FLSA left out domestic and farm workers, the 1974 and 2015 FLSA changes, and who does home care today (BLS, PHI). Present the historical record evenhandedly; quote the legislative record exactly.
+- working-from-home: Share of employed people who did some or all of their work at home on days worked, ATUS 2019 through the latest release, by occupation group. One chart.
+
 ## Data requests
 
 Claude can read web pages and published HTML tables, but cannot download files (XLSX, CSV, ZIP) from most agency sites. When a story needs a file:
@@ -41,6 +55,13 @@ Claude can read web pages and published HTML tables, but cannot download files (
 1. Claude adds a OxAction action for Joe (Entrepreneurship → Ox Research → Publish Ox Research), titled `Download data: <story>`, with exact links and file names in the note.
 2. Joe downloads the files and uploads them to this repo at `_data/<slug>/` (GitHub → Add file → Upload files → commit to main).
 3. The next run reads them from the repo.
+
+### workweek (requested 2026-12-21; OxAction "Download data: The long decline of the workweek", due 2026-12-28)
+Upload to `_data/workweek/`:
+- AWHMAN.csv from https://fred.stlouisfed.org/graph/fredgraph.csv?id=AWHMAN
+- AWHNONAG.csv from https://fred.stlouisfed.org/graph/fredgraph.csv?id=AWHNONAG
+- AWHAETP.csv from https://fred.stlouisfed.org/graph/fredgraph.csv?id=AWHAETP
+- annual-working-hours-per-worker.csv from https://ourworldindata.org/grapher/annual-working-hours-per-worker.csv
 
 ### dangerous-work (requested 2026-12-12)
 Source page: https://www.bls.gov/iif/fatal-injuries-tables.htm
