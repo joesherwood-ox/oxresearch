@@ -1,0 +1,78 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter&family=Source+Serif+4" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;overflow:hidden;font-family:Inter,sans-serif;color:#14152b;background:#fff}
+body.v{height:1920px}
+.f{position:absolute;inset:0;display:flex;flex-direction:column;padding:90px 84px 70px}
+.navy{background:#161759;color:#fff}
+.k{font:600 30px Inter;color:#a8620c;letter-spacing:.3px;margin-bottom:28px}
+.navy .k{color:#f0a43a}
+h1{font:700 88px/1.06 "Source Serif 4";letter-spacing:-1px;margin-bottom:34px}
+h2{font:650 60px/1.12 "Source Serif 4";font-weight:600;margin-bottom:26px}
+.big{font:700 230px/0.95 "Source Serif 4";color:#b86e0c;letter-spacing:-4px;margin:10px 0 30px}
+.navy .big{color:#f0a43a}
+p{font:400 40px/1.38 Inter;color:#3a3c55}
+.navy p{color:#e6e6f2}
+p b{color:#14152b}.navy p b{color:#fff}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font:500 24px/1.35 Inter;color:#8a8ca0;gap:30px}
+.navy .foot{color:#b9bad6}
+.brand{font:700 30px "Source Serif 4";color:#161759;white-space:nowrap}
+.navy .brand{color:#fff}
+.bar{position:absolute;left:0;right:0;top:0;height:14px;background:#f0a43a}
+svg text{font-family:Inter}
+.dots{display:flex;gap:10px;margin-top:18px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:70px}.row div{border-top:6px solid #f0a43a;padding-top:18px;font:400 28px/1.35 Inter;color:#e6e6f2}.row b{display:block;font:700 64px/1.1 "Source Serif 4";color:#fff;margin-bottom:8px}.tl{margin-top:60px;border-left:6px solid #f0a43a;padding-left:28px}.tl div{font:400 30px/1.35 Inter;color:#3a3c55;margin-bottom:18px}.tl b{color:#14152b;font-weight:700;margin-right:12px}
+.cap{position:absolute;left:70px;right:70px;font:600 52px/1.3 Inter;color:#14152b}
+</style></head><body><div id="root"></div>
+<script>
+const CEN=[[1880,16.8],[1890,18.1],[1900,18.2],[1910,18.4],[1920,8.5],[1930,4.7]];
+const FY=[[2013,1393],[2014,1163],[2015,1012],[2016,1756],[2017,1609],[2018,2299],[2019,3073],[2020,3395],[2021,2819],[2022,3876],[2023,5792],[2024,4030],[2025,5272]];
+const SRC_DOL="Source: U.S. Department of Labor, Wage and Hour Division, fiscal years 2013–2025. Violations found in investigations, not a count of all children working illegally.";
+const SRC_CEN="Source: U.S. Census Bureau, 1920 census report; U.S. Children's Bureau (1933).";
+const foot=(s,n)=>`<div class="foot"><div>${s}</div><div class="brand">Ox Research${n?` · ${n}`:""}</div></div>`;
+function bars(data,{w,h,max,hi=[],fmt=v=>v,lab=d=>d,prog=1,soft=[],fs=26}){
+  const m={l:10,r:10,t:60,b:56},iw=w-m.l-m.r,ih=h-m.t-m.b,bw=iw/data.length,g=bw*.22;let s=`<svg width="${w}" height="${h}">`;
+  s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${m.t+ih}" y2="${m.t+ih}" stroke="#c9cad8" stroke-width="2"/>`;
+  data.forEach((d,i)=>{const p=Math.max(0,Math.min(1,prog*data.length-i));const v=d[1]*p,bh=v/max*ih,x=m.l+i*bw+g/2,bwid=bw-g;
+    const col=hi.includes(d[0])?"#b86e0c":soft.includes(d[0])?"#dcb27a":"#c9cad8";
+    if(p>0){s+=`<rect x="${x}" y="${m.t+ih-bh}" width="${bwid}" height="${bh}" rx="5" fill="${col}"/>`;
+    if(p>=1||hi.includes(d[0]))s+=`<text x="${x+bwid/2}" y="${m.t+ih-bh-14}" text-anchor="middle" font-size="${fs}" font-weight="${hi.includes(d[0])?700:500}" fill="#14152b">${fmt(Math.round(d[1]*(p>=1?1:p)*10)/10)}</text>`}
+    s+=`<text x="${x+bwid/2}" y="${h-14}" text-anchor="middle" font-size="${fs}" fill="#555872">${lab(d[0])}</text>`});
+  return s+"</svg>"}
+const n=v=>Math.round(v).toLocaleString("en-US"),pc=v=>v.toFixed(1)+"%",yy=y=>"’"+String(y).slice(2);
+const S={
+c1:()=>`<div class="f navy"><div class="k">CHILD LABOR · THEN AND NOW</div><div class="big">5,272</div><h1 style="font-size:76px">children found working in violation of federal child labor law in fiscal 2025.</h1><p>That is <b>5.2 times</b> the number federal investigators found in 2015.</p>${foot("Swipe for the data →","1/7")}</div>`,
+c2:()=>`<div class="f"><div class="k">WHAT INVESTIGATORS FOUND</div><h2>Minors employed in violation of federal child labor law</h2><p style="font-size:30px">By federal fiscal year</p>${bars(FY,{w:912,h:760,max:6500,hi:[2015,2025],fmt:n,lab:yy,fs:24})}${foot(SRC_DOL,"2/7")}</div>`,
+c3:()=>`<div class="f"><div class="k">A CENTURY AGO</div><h2>In 1910 the census counted 1,990,225 working children aged 10 to 15: 18.4%.</h2>${bars(CEN,{w:912,h:640,max:21,hi:[1910],fmt:pc,fs:28})}${foot(SRC_CEN,"3/7")}</div>`,
+c4:()=>`<div class="f navy"><div class="k">ONE OF THEM</div><h2>In August 1910, Lewis Hine photographed Addie Card, a spinner in a cotton mill in North Pownal, Vermont.</h2><p>She told him she was 12. She had started at the mill at age 8. In 1998 her photo appeared on a U.S. stamp about child labor reform.</p><div class="row"><div><b>1910</b>photographed at the mill</div><div><b>Age 8</b>when she started work there</div><div><b>1998</b>her photo on a 32-cent stamp</div></div>${foot("Sources: Smithsonian; Library of Congress; VTDigger.","4/7")}</div>`,
+c5:()=>`<div class="f"><div class="k">THE LAW THAT LASTED</div><h2>By 1930 the share had fallen to 4.7%. In 1938 the Fair Labor Standards Act set federal minimum ages.</h2><p><b>16</b> for most jobs.<br><b>14–15</b>: limited hours, outside school.<br><b>18</b> for hazardous jobs (17 are listed today).</p><div class="tl"><div><b>1916</b>Keating-Owen Act passes</div><div><b>1918</b>Supreme Court strikes it down</div><div><b>1922</b>Child labor tax struck down</div><div><b>1924</b>Amendment passes Congress, never ratified</div><div><b>1938</b>Fair Labor Standards Act</div></div>${foot("Sources: U.S. Children's Bureau (1933); U.S. Dept. of Labor, Fact Sheet #43; EH.Net Encyclopedia.","5/7")}</div>`,
+c6:()=>`<div class="f"><div class="k">WHERE CHILDREN ARE FOUND</div><div class="big">62%</div><h2>of violations from 2015 to 2025 were in accommodation and food services.</h2><p><b>59%</b> involved 14- and 15-year-olds working longer or later than the law allows.</p>${foot("Source: U.S. Government Accountability Office, GAO-26-107722 (2026).","6/7")}</div>`,
+c7:()=>`<div class="f navy"><div class="k">THE RULES ARE MOVING</div><div class="big">19</div><h2>states enacted laws weakening child labor protections from 2021 through 2026.</h2><p>Read the story at <b>oxresearch.org</b></p>${foot("Source: Economic Policy Institute state tracker, updated Sept. 2026.","7/7")}</div>`,
+s1:()=>`<div class="f"><div class="bar"></div><div class="k">CHILD LABOR, 1910</div><div class="big">18.4%</div><h2>of U.S. children aged 10 to 15 were counted as working in the 1910 census: close to 2 million children.</h2><p>By 1930 the share was 4.7%.</p>${foot(SRC_CEN+"<br>oxresearch.org")}</div>`,
+s2:()=>`<div class="f navy"><div class="k">CHILD LABOR, NOW</div><div class="big">5.2×</div><h2>Minors found working in violation of federal child labor law: 1,012 in fiscal 2015, 5,272 in fiscal 2025.</h2>${foot("Source: U.S. Department of Labor, Wage and Hour Division.<br>oxresearch.org")}</div>`,
+s3:()=>`<div class="f"><div class="bar"></div><div class="k">CHILD LABOR LAWS</div><div class="big">19</div><h2>states enacted laws weakening child labor protections from 2021 through 2026.</h2><p>Changes include longer hours for some teens and fewer limits on hazardous work for youth apprentices.</p>${foot("Source: Economic Policy Institute, 2026.<br>oxresearch.org")}</div>`,
+};
+function ease(t){return t<0?0:t>1?1:1-Math.pow(1-t,3)}
+function frame(t){ // vertical video, seconds
+  document.body.className="v";const r=document.getElementById("root");
+  let h="";
+  const capt=(txt,top,a=1)=>`<div class="cap" style="top:${top}px;opacity:${a}">${txt}</div>`;
+  const fade=(a,b)=>Math.max(0,Math.min(1,(t-a)/0.5,(b-t)/0.5));
+  if(t<5){h=`<div class="f navy" style="justify-content:center"><div class="k" style="opacity:${fade(0.2,5)}">OX RESEARCH · FEATURE</div><h1 style="font-size:112px;opacity:${fade(0.5,5)}">Children at work, then and now</h1><p style="opacity:${fade(1.5,5)}">What a century of data shows about children working in the U.S.</p></div>`}
+  else if(t<17){const p=ease((t-5.3)/4);
+    h=`<div class="f" style="padding-top:150px"><div class="k">CENSUS: CHILDREN AGED 10 TO 15 COUNTED AS WORKING</div>${bars(CEN,{w:912,h:820,max:21,hi:t>9?[1910]:[],soft:t>13?[1920,1930]:[],fmt:pc,prog:p,fs:30})}
+    ${capt("In 1910 the census counted close to 2 million working children aged 10 to 15: <span style='color:#b86e0c'>18.4%</span>.",1180,fade(9,13))}
+    ${capt("By 1930 the share was <span style='color:#b86e0c'>4.7%</span>. In 1938, federal law set minimum ages.",1180,fade(13,17))}
+    <div class="foot" style="font-size:26px">${SRC_CEN}</div></div>`}
+  else if(t<34){const p=ease((t-18.5)/9);
+    h=`<div class="f" style="padding-top:150px"><div class="k">MINORS FOUND EMPLOYED IN VIOLATION OF FEDERAL CHILD LABOR LAW, BY FISCAL YEAR</div>${bars(FY,{w:912,h:820,max:6500,hi:t>27.5?[2015,2025]:[],fmt:n,lab:yy,prog:p,fs:24})}
+    ${capt("There is no census of illegal child labor today. The closest measure: what federal investigators find.",1180,fade(17,23.5))}
+    ${capt("1,012 minors in fiscal 2015.<br><span style='color:#b86e0c'>5,272 in fiscal 2025.</span>",1180,fade(23.5,29))}
+    ${capt("<span style='font:700 140px \"Source Serif 4\";color:#b86e0c'>5.2×</span><br>in ten years.",1150,fade(29,34))}
+    <div class="foot" style="font-size:26px">${SRC_DOL}</div></div>`}
+  else{h=`<div class="f navy" style="justify-content:center"><h1 style="font-size:96px;opacity:${fade(34.2,45)}">Read the story</h1><p style="font-size:52px;opacity:${fade(34.6,45)}"><b>oxresearch.org</b></p><p style="margin-top:40px;opacity:${fade(35.2,45)}">Sources: U.S. Census Bureau; U.S. Children's Bureau; U.S. Department of Labor.</p><div class="brand" style="position:absolute;right:84px;bottom:80px">Ox Research</div></div>`}
+  r.innerHTML=h}
+window.S=S;window.frame=frame;
+const q=location.hash.slice(1);if(S[q])document.getElementById("root").innerHTML=S[q]();
+</script></body></html>

@@ -49,6 +49,18 @@ STORIES = [
              ("~200,000", "fewer Black residents lived in New York City in 2020 than in 2000")]},
 ]
 
+# Stories in review on a story/<slug> branch. Built to /research/<slug>/ for the preview but not listed
+# anywhere on the site. On publish, the desk run moves the entry into STORIES.
+DRAFTS = [
+  {"slug": "child-labor", "title": "Children at work, then and now",
+   "dek": "In 1910 the census counted nearly 2 million working children aged 10 to 15. Federal investigators now find five times as many children working illegally as they did a decade ago.",
+   "tags": "Child labor · History", "date": "December 2026", "cta": "Explore the story",
+   "alt": "Bar chart of minors found employed in violation of federal child labor law, fiscal years 2013 to 2025",
+   "facts": [("18.4%", "of U.S. children aged 10 to 15 were counted as working in 1910"),
+             ("5.2×", "minors found working illegally, fiscal 2025 vs. 2015"),
+             ("19", "states enacted laws weakening child labor protections, 2021–2026")]},
+]
+
 def page(path, title, desc, body, current=None, image=None):
     image = image or f"/research/{FEATURED}/thumb.jpg"
     live = [(n, u) for n, u in SOCIAL if u]
@@ -191,7 +203,7 @@ for old, new in OLD.items():
     (ROOT / old).write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{new}"><meta http-equiv="refresh" content="0; url={new}"></head><body><a href="{new}">This page has moved.</a></body></html>\n')
 
 # ---------- STORIES: wrap each standalone page with a back bar and share tags ----------
-for st in STORIES:
+for st in STORIES + DRAFTS:
     src = ROOT / "_build" / "stories" / f"{st['slug']}.html"
     if not src.exists():
         continue
