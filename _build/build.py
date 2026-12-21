@@ -79,7 +79,12 @@ def page(path, title, desc, body, current=None, image=None):
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<header class="site"><div class="wrap"><a href="/" aria-label="Ox Research home"><img src="/assets/brand/logo-white.png" alt="Ox Research" width="480" height="92"></a><nav aria-label="Main">{nav}</nav></div></header>
+<header class="site"><div class="wrap">
+<a class="identity" href="/" aria-label="Ox Research home">
+<span class="tile"><img src="/assets/brand/ox.png" alt="" width="480" height="270"></span>
+<img class="wordmark" src="/assets/brand/research.svg" alt="Ox Research" width="850" height="224">
+</a>
+<nav aria-label="Main">{nav}</nav></div></header>
 <main>
 {body}
 </main>
