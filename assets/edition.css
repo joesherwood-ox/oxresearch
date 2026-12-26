@@ -1,0 +1,32 @@
+/* A shared imprint above each story and publication page. */
+:root{--ox-paper:#f7f4ed;--ox-ink:#111f25;--ox-rust:#aa3722;--ox-rule:#c9c8be;--ox-light:#efebe1;--ox-muted:#4f5b5d;--ox-mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--ox-sans:"Helvetica Neue",Arial,sans-serif;--ox-serif:"Source Serif 4",Georgia,"Times New Roman",serif}
+.oxr-mast,.oxr-end,.oxr-desk{box-sizing:border-box;background:var(--ox-paper);color:var(--ox-ink);font:16px/1.5 var(--ox-sans);color-scheme:light;text-align:left}
+:is(.oxr-mast,.oxr-end,.oxr-desk) *{box-sizing:border-box;min-width:0}
+:is(.oxr-mast,.oxr-end,.oxr-desk) a{color:inherit;text-underline-offset:.23em}
+:is(.oxr-mast,.oxr-end,.oxr-desk) a:hover{color:var(--ox-rust)}
+:is(.oxr-mast,.oxr-end,.oxr-desk) :focus-visible{outline:2px solid var(--ox-rust);outline-offset:4px}
+.oxr-shell{margin:auto;width:min(92%,1216px)}
+.oxr-mast .oxr-shell,.oxr-end .oxr-shell{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.oxr-mast .oxr-shell{min-height:80px;border-bottom:1.5px solid var(--ox-ink);padding-block:10px}
+a.oxr-logo{display:inline-flex;align-items:center;gap:11px;text-decoration:none;flex:none}
+.oxr-logo .oxr-bull{width:61px;height:auto;margin-top:-2px}
+.oxr-logo .oxr-type{width:152px;height:auto}
+.oxr-menu{display:flex;gap:clamp(18px,3.1vw,45px);align-items:center}
+.oxr-menu a,.oxr-end a{font:500 15px/1.3 var(--ox-sans);text-decoration:none;display:inline-block;padding:9px 0}
+.oxr-menu a[aria-current]{box-shadow:inset 0 -2px var(--ox-rust);color:var(--ox-rust)}
+.oxr-end .oxr-shell{border-top:1px solid var(--ox-ink);padding:24px 0 32px;font-size:14px}
+.oxr-end .oxr-menu{gap:18px}
+.oxr-end a{font-size:14px}
+.oxr-end .oxr-logo{gap:8px}
+.oxr-end .oxr-bull{width:39px}
+.oxr-imprint{display:flex;gap:20px;align-items:center}
+.oxr-meta,.oxr-desk .oxr-meta{font:600 12px/1.35 var(--ox-mono);text-transform:uppercase;color:var(--ox-rust);letter-spacing:.1em}
+@media(max-width:750px){
+ .oxr-mast .oxr-shell{min-height:0;gap:0;padding:15px 0 6px}
+ .oxr-mast .oxr-menu{width:100%;justify-content:space-between;gap:6px;padding-top:5px}
+ .oxr-logo .oxr-bull{width:48px}.oxr-logo .oxr-type{width:126px}
+ .oxr-mast .oxr-menu a{font-size:14px;padding:10px 0}
+ .oxr-end .oxr-menu{gap:0 15px;flex-wrap:wrap}.oxr-end .oxr-shell{padding:15px 0 22px;gap:2px}
+}
+@media(max-width:360px){.oxr-menu a,.oxr-mast .oxr-menu a{font-size:13px}}
+@media print{.oxr-menu,.oxr-end,.oxr-desk form,.oxr-action{display:none!important}}

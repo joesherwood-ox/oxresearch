@@ -1,0 +1,71 @@
+Black New York, 1613 to Today
+Where Black New Yorkers lived, how slavery and what followed it drove those moves, and who held land and lost it. Borough shading shows the Black share of residents. Dots show how many people lived in each borough and the racial mix. Neighborhoods carry their old and current names.
+Borough shading (Black share)
+Population dots
+Migration flows
+Neighborhoods & names
+Ownership, redlining & takings
+1626
+Legend
+Click the map or press Space to pause and play. Playback slows at each event so you can read the timeline. Drag the timeline or use ← → to move by year.
+Share of residents by group, New York City
+1630–1890 shows the city of New York (Manhattan) only. Brooklyn was a separate city until the five boroughs were consolidated in 1898. From 1900 the chart covers all five boroughs. Through 1990, Black and Asian count people of any Hispanic origin, and White is the remainder, so it is approximate. From 2000 the groups are mutually exclusive (non-Hispanic Black, White, Asian, and Other & multiracial, plus Hispanic of any race), per NYC Planning; part of the 1990–2000 change comes from that switch (dashed segment). The census groups all European origins under White. Native Americans are a very small share of census counts, so the map shows Lenape history through recorded Lenape places and the story notes.
+Ownership, value & dispossession
+Borough snapshot
+Timeline of events
+Sources and method.
+Colonial and 1790–1810 counts: NYC census tables compiled by CUNY's NESRI project and the American Social History Project. 1820–1890: U.S. Census Bureau,
+Historical Census Statistics on Population Totals by Race, 1790–1990
+(Working Paper 76). 1900–2010 borough shares: decennial census, as tabulated in Wikipedia's "Demographic history of New York City." 2020: NYC Department of City Planning,
+2020 Census Results for New York City
+. 1790 county figures for Kings, Queens (which then included today's Nassau) and Richmond come from the first U.S. census. 1820–1860 Kings County values and the 1630/1664 Manhattan values are estimates, marked "est." in tooltips. Where census points are more than 45 years apart, the borough is left unshaded.
+Dot placement is illustrative.
+The number of dots tracks each borough's population on a square-root scale. Colors follow the census shares. Black-resident dots are drawn toward the neighborhoods documented for that period, and other dots are placed at random inside the borough. Before 1900, dots in Manhattan stay within the built-up area of the time. Hispanic shares before 1980 are interpolated.
+ASHP/CUNY: NYC colonial population by race, 1698–1746
+NESRI: NYC population, 1698–1810
+NPS: The life of Jan Rodrigues
+CUNY Dominican Studies Institute: Juan Rodriguez
+Barnard: Native New York
+New Netherland Institute: New Amsterdam
+Gotham Center: Babel in reverse
+U.S. Census Bureau Working Paper 76
+Demographic history of New York City
+NYC DCP 2020 Census briefing
+NYC DCP 2010–2020 race tables
+NYS Archives: half-freedom land grants
+Central Park Conservancy: Seneca Village
+The Nation: Black land at Seneca Village
+Weeksville
+MAAP/Columbia: Sandy Ground
+NYC LPC: Harlem and Philip Payton
+Lincoln Square / San Juan Hill
+Mapping Inequality (HOLC)
+NYC LPC: Addisleigh Park
+Harvard JCHS: NYC homeownership by race
+NYC Comptroller: racial wealth gap
+NYU Furman Center 2024
+
+Links
+https://shec.ashp.cuny.edu/items/show/1237
+https://nesri.commons.gc.cuny.edu/introduction
+https://www.nps.gov/afbg/learn/historyculture/jan-rodrigues.htm
+https://www.ccny.cuny.edu/news/CUNY-DSI-Monograph-Documents-Dominican-Heritage-of-First-Settler
+https://barnard.edu/news/tour-native-new-york
+https://newnetherlandinstitute.org/history-and-heritage/digital-exhibitions/a-tour-of-new-netherland/manhattan/new-amsterdam/
+https://www.gothamcenter.org/babel-in-reverse-minority-port
+https://census.gov/library/working-papers/2005/demo/POP-twps0076.html
+https://en.wikipedia.org/wiki/Demographic_history_of_New_York_City
+https://www.nyc.gov/assets/planning/download/pdf/planning-level/nyc-population/census2020/dcp_2020-census-briefing-booklet-1.pdf
+https://www.nyc.gov/assets/planning/download/pdf/planning-level/nyc-population/census2020/nyc-community-districs-profiles-2020-2010.pdf
+https://digitalcollections.archives.nysed.gov/index.php/Gallery/280
+https://www.centralparknyc.org/blog/seneca-village
+https://www.thenation.com/article/society/black-land-seneca-village/
+https://en.wikipedia.org/wiki/Weeksville,_Brooklyn
+https://maap.columbia.edu/mbl_place/42.html
+https://s-media.nyc.gov/agencies/lpc/lp/1861.pdf
+https://en.wikipedia.org/wiki/Lincoln_Square,_Manhattan
+https://dsl.richmond.edu/panorama/redlining/
+https://home4.nyc.gov/site/lpc/about/pr2025/lpc-unveils-new-historic-district-markers-commemorating-addisleigh-park-historic-distring-in-queens-20251124.page
+https://www.jchs.harvard.edu/sites/default/files/a_shared_future_inclusion_through_homeownership_0.pdf
+https://comptroller.nyc.gov/reports/the-racial-wealth-gap-in-new-york
+https://furmancenter.org/stateofthecity/view/state-of-homeowners-and-their-homes-2024

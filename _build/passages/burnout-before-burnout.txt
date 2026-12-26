@@ -1,0 +1,77 @@
+Feature · Work stress · History
+Burnout before it had a name
+For 150 years, Americans have had a word for being worn down by work. The word keeps changing, and so does the answer to who is at fault: the worker's nerves, the hours, or the job itself.
+Ox Research · December 2026
+1907
+The year "neurasthenia," the Gilded Age word for nervous exhaustion, peaked in English-language books. By the 1960s it had nearly vanished.
+1974
+A New York clinician published "Staff Burn-Out," generally credited as the term's debut in professional literature. By 2022, "burnout" appeared in books nearly twice as often as "neurasthenia" did at its height.
+45.2%
+Share of U.S. physicians reporting at least one symptom of burnout in 2023–24, down from 62.8% in 2021.
+In the early 1970s, Herbert Freudenberger kept two jobs. By day he saw patients in a private practice on Park Avenue. Around 6 p.m. he went downtown to the St. Mark's Free Clinic in the East Village, where he counseled young drug users as a volunteer. In 1971, after a year of 16-hour days, he could not get out of bed.
+He had a word for what happened to him and to the clinic's other volunteers. He had picked it up from the clinic's patients, for whom "burnout" was slang for what years of heavy drug use did to a person. In 1974 he published "Staff Burn-Out" in the
+Journal of Social Issues
+, describing the physical signs and behaviors he saw in dedicated clinic workers. He defined burning out as coming "to fail, wear out, or become exhausted" from excessive demands on one's energy and resources.
+The word stuck. But the experience it named was old, and Americans had been naming it, measuring it and arguing about whose fault it was for more than a century.
+The words for it
+The chart traces three terms across English-language books, as a share of all words published each year. Each rose as a way of naming exhaustion, and each carried a theory of its cause. Select a milestone to see where it falls.
+How often three names for exhaustion appeared in books, 1860–2022
+Occurrences per million words in Google Books' English corpus, three-year average
+2022
+Source: Google Books Ngram Viewer, English corpus, 1860–2022, smoothing of 3 years; values multiplied by one million. Ngram counts a word in every sense: before the 1970s, "burnout" often named the moment a jet or rocket engine stops (Merriam-Webster dates that sense to 1940). Milestones: see Methods.
+View the data table
+Neurasthenia: the nerves of a modern people
+In 1869 the New York neurologist George Miller Beard named "neurasthenia," or nervous exhaustion. In
+American Nervousness
+(1881) he blamed the condition on modern civilization itself, and physicians who followed him tied it to the strains of urbanization and an increasingly competitive business world. Patients were said to have run down a limited store of nerve force. The cause lay in the age; the cure lay with the individual. The word's use in books peaked in 1907 and then fell steadily.
+Fatigue: the hours
+Reformers in the same years pointed somewhere else. In 1908 Josephine Goldmark of the National Consumers League compiled the evidence behind the brief that persuaded the Supreme Court, in
+Muller v. Oregon
+, to uphold a ten-hour limit on women's work in factories and laundries. Her 1912 book
+Fatigue and Efficiency
+studied how long hours damaged workers' health and output. Here exhaustion was a product of the workday, and the remedy was a law.
+Burnout: the helpers
+Freudenberger's burnout began among people who chose demanding, idealistic work: free-clinic volunteers and the counselors and care workers around them. He traced it to unmet expectations as much as to long hours. Christina Maslach, a social psychology researcher in California, developed the Maslach Burnout Inventory in 1981, and it became the main research instrument for measuring the condition. In books, the word's first wave in the exhaustion sense crested in 1985. Its second rise, starting in the late 1990s, has carried it to the highest level of any term on the chart.
+Measured
+A word that can be measured can be tracked. Since 2011, researchers from Stanford Medicine, the Mayo Clinic and the American Medical Association have surveyed U.S. physicians every few years using the Maslach inventory, counting a physician as burned out with a high score for emotional exhaustion, depersonalization, or both. Their latest round, fielded from October 2023 to March 2024 with 7,643 respondents, found that physicians had about 82 percent higher odds of burnout than other U.S. workers, after adjusting for age, gender, relationship status and hours.
+U.S. physicians reporting at least one symptom of burnout
+Percent of surveyed physicians, Maslach Burnout Inventory
+Source: Shanafelt et al.,
+Mayo Clinic Proceedings
+(2025), as reported by the American Medical Association and Stanford Medicine. The 2021 survey was an off-cycle round during the COVID-19 pandemic. The 2023 round was fielded October 2023 to March 2024.
+View the data table
+Blamed
+Each name has carried a theory of fault. Beard located the problem in a fragile nervous system strained by modern life. Goldmark located it in the length of the workday. Freudenberger's early writing focused on the dedicated individual who gave too much.
+The most recent official definition moves the cause into the workplace. In 2019 the World Health Organization described burn-out in ICD-11 as a syndrome "resulting from chronic workplace stress that has not been successfully managed." The WHO classifies it as an occupational phenomenon rather than a medical condition and says the term should not be applied to experiences outside work. Its three dimensions are exhaustion, mental distance or cynicism toward one's job, and reduced professional efficacy.
+The physician surveys follow the same line. Asked what drives the rates, the study's lead author, Tait Shanafelt, pointed to administrative and regulatory burdens and to the flood of patient messages through electronic health records. The AMA's own materials quote Christine Sinsky, MD: "While burnout manifests in individuals, it originates in systems."
+What has not changed in 150 years is where the measurement happens. Neurasthenia was diagnosed in a patient. Burnout is still scored one worker at a time, on a questionnaire about that worker's own exhaustion, even as the definitions point to the job.
+Methods and sources
+Word frequencies.
+Google Books Ngram Viewer, English corpus (en), 1860–2022, case-sensitive, smoothing 3, retrieved December 2026. Values are the share of all words in each year's books, multiplied by one million. Ngram does not separate word senses; the 1950s–60s bump in "burnout" reflects its use for jet and rocket engines (Merriam-Webster). Books are not a sample of speech, and the corpus mix changes over time.
+Freudenberger.
+Bench Ansfield, article first published in
+Jewish Currents
+and reprinted by History News Network, January 3, 2022 (historynewsnetwork.org/article/184698) (St. Mark's Free Clinic, Park Avenue practice, 1971 collapse, origin of the term, 1981 Maslach Burnout Inventory); H. J. Freudenberger, "Staff Burn-Out,"
+Journal of Social Issues
+30(1):159–165, 1974; definition as quoted in the
+Canadian Journal of Counselling
+literature review of burnout, 1974–1986.
+Neurasthenia.
+U.S. National Library of Medicine, exhibition materials on Beard;
+JAMA
+history article on neurasthenia; Beard,
+American Nervousness
+(1881).
+Goldmark.
+Federal Reserve Bank of St. Louis FRASER author profile; Josephine Goldmark,
+Fatigue and Efficiency
+(Charities Publication Committee, 1912).
+Physician burnout.
+T. D. Shanafelt et al., "Changes in Burnout and Satisfaction With Work-Life Integration in Physicians and the General US Working Population Between 2011 and 2023,"
+Mayo Clinic Proceedings
+100(7), 2025; AMA national physician burnout survey page; Stanford Medicine news, April 9, 2025.
+WHO.
+World Health Organization, "Burn-out an 'occupational phenomenon': International Classification of Diseases," May 28, 2019.
+Corrections: contact@oxresearch.org.
+
+Links

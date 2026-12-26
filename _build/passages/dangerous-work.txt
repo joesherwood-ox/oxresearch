@@ -1,0 +1,106 @@
+Deep dive · Work safety · History
+Who does the dangerous work
+Over a century, the risk of dying on an American job fell by more than nine-tenths. The risk that remains has not spread evenly. It sits in a short list of jobs, and the workers who hold those jobs have changed.
+Ox Research · December 2026
+61 → 3.3
+Deaths per 100,000 workers, 1913 estimate vs. 2024. The methods differ, but the scale of the drop is not in doubt.
+Logging workers died at 110.4 per 100,000 in 2024, about 33 times the rate for all workers.
+Share of 2024 workplace deaths that were Hispanic or Latino workers, up from 9% in 1992. Two-thirds of them were born abroad.
+Between July 1906 and June 1907, investigators working for the Pittsburgh Survey counted every work-accident death in a single county. Allegheny County, Pennsylvania, the heart of American steel, lost 526 workers that year, 195 of them in the steel industry. The lawyer who wrote up the findings, Crystal Eastman, found that 58 percent of the dead men were 30 or younger, and that only 42.5 percent had been born in the United States.
+That one county's toll is about a tenth of the deaths now recorded each year across the entire country. In 2024, the Bureau of Labor Statistics counted 5,070 fatal work injuries nationwide, one every 104 minutes.
+The century in between is mostly a story of risk falling. But the question Eastman's survey answered,
+was dying, never went away. This story follows both: how far the danger fell, and whom it still finds.
+A century of falling risk
+No single agency has counted workplace deaths the same way for a hundred years. The chart below joins the best available series end to end: a 1913 Bureau of Labor Statistics estimate, National Safety Council estimates from the 1930s through 1990, and since 1992, the Bureau's Census of Fatal Occupational Injuries, a case-by-case count built from death certificates, workers' compensation records and other documents.
+Press play, or drag the slider, to move through the years. Switch to coal mining for the one industry with an unbroken federal count since 1900.
+The risk of dying at work, 1900–2025
+Fatal work injuries per 100,000 workers, all U.S. workers
+2024
+Sources: 1913, U.S. Bureau of Labor Statistics estimate as reported by CDC (MMWR 48:22, 1999); 1933, National Safety Council via CDC; 1970–1990, National Safety Council via BLS
+Monthly Labor Review
+(2015); 1992–2024, BLS Census of Fatal Occupational Injuries (employment-based rates through 2005, hours-based from 2006). Coal: Mine Safety and Health Administration, coal fatalities and miners, 1900–2025; rate computed by Ox Research. Dashed segments join estimates from different systems.
+View the data table
+In 1913, the Bureau of Labor Statistics documented about 23,000 industrial deaths among a workforce of 38 million, a rate of 61 deaths per 100,000 workers. By 1933, the National Safety Council's estimate was 37. By 2024 the Census rate was 3.3. These are not identical measures, and the early figures are estimates, so the precise ratio should not be leaned on. The direction and the scale are not in question: a worker today faces a small fraction of the risk his great-grandparents faced.
+Coal mining shows the change most starkly, because its count never broke. In 1907, the worst year on record, 3,242 coal miners died, about 476 for every 100,000 miners. That December, a single explosion at Monongah, West Virginia, killed a reported 362 men and boys. In 2024, ten coal miners died, a rate near 15 per 100,000. Federal health officials credit the change to better ventilation and dust suppression, safer equipment, safer work practices and better training. Coal mining fatality rates fell about half between the late 1960s and early 1970s, the years around the 1969 federal coal mine safety law.
+But a falling average describes everyone and no one. The risk did not fall evenly, and it did not fall for every kind of harm.
+A documented case
+The tunnel at Hawk's Nest
+In the spring of 1930, Union Carbide began boring a three-mile tunnel through Gauley Mountain near Gauley Bridge, West Virginia, to carry water from the New River to a hydroelectric plant. The contractor, Rinehart & Dennis, drew men desperate for work in the first years of the Depression. Of roughly 5,000 men on the project, an estimated 2,900 worked inside the tunnel, according to the National Park Service. At least two-thirds of the workforce was African American, much of it men who had come north from the South looking for work.
+The rock was nearly pure sandstone. Drilling and blasting it filled the tunnel with silica dust. Crews worked shifts of 10 to 15 hours, and a tunnel projected to take four years was finished in about 18 months. In 1936 testimony before Congress, Black workers said they were denied breaks in clean air.
+Dewey Flack was 17 or 18, a Black teenager from North Carolina with five younger siblings. He died on May 20, 1931, two weeks after his last shift. His death certificate lists pneumonia. Company doctors often misdiagnosed the deaths, according to Martin Cherniack, a University of Connecticut professor whose 1986 book reconstructed the toll. Flack is believed to be buried at what is now Whippoorwill Cemetery in Summersville, likely in a group burial; the undertaker, paid $50 a body, buried about 40 men there in a mass grave. His family, according to his niece, had been told he ran away.
+≈2,900
+men worked inside the tunnel
+764+
+died of silicosis, by Cherniack's estimate
+of the workforce was African American
+The House Committee on Labor concluded the tunnel had been built with "grave and inhuman disregard" for the workers. Estimates of the dead have ranged widely; testimony at the time put the number at up to 300, and Cherniack estimates at least 764, a figure the Park Service also uses. A majority of the dead were Black.
+Where this sits in the data:
+Hawk's Nest is invisible in the chart above. Silicosis is a disease, and the national fatality counts, then and now, are counts of injuries. The Census of Fatal Occupational Injuries still excludes deaths from occupational illness. The deaths at what many consider the worst industrial disaster in the country's history would not appear in today's headline number.
+Where the risk sits now
+The all-worker rate of 3.3 per 100,000 averages over registered nurses (0.4) and loggers (110.4). Sorted by rate, the jobs with the highest risk are outdoor, physical and often solitary: felling trees, fishing at sea, working on roofs and steel frames, collecting refuse, flying aircraft. Sorted by number of deaths, one occupation dwarfs the rest. Truck drivers and driver/sales workers accounted for 950 deaths in 2024, nearly one in five of all workplace deaths.
+Fatal injury rates by occupation, 2024
+Selected occupations published by BLS. The dashed line marks the rate for all workers, 3.3.
+Source: BLS, Census of Fatal Occupational Injuries, "Rate and number of fatal work injuries in selected occupations, 2024." Rates are per 100,000 full-time equivalent workers. Police officers are omitted because BLS did not publish 2024 figures for them in this chart.
+View the data table
+This is the first answer to who does the dangerous work: whoever holds these jobs. The industries they belong to have stayed remarkably stable. From 1980 to 1995, the industries with the highest average rates were mining, agriculture, forestry and fishing, construction, and transportation, communications and public utilities. In 2024, agriculture, forestry, fishing and hunting had a rate of 20.9 per 100,000, more than six times the all-worker rate.
+The second answer is about the workers themselves.
+Who holds those jobs
+When the Census of Fatal Occupational Injuries began in 1992, Hispanic or Latino workers accounted for 533 of 6,217 deaths, about 9 percent. By 2024 they accounted for 1,229 of 5,070, about 24 percent. Over the same span, total deaths fell by nearly a fifth while deaths among Hispanic or Latino workers more than doubled. Most of that growth came among workers born outside the United States: foreign-born Hispanic workers accounted for 275 deaths in 1992 and 842 in 2024.
+Hispanic or Latino workers' share of U.S. workplace deaths
+Percent of all fatal work injuries, years with published counts
+Sources: BLS Census of Fatal Occupational Injuries: 1992–2008 chart book (2010); news releases for 2018–2024; "Fatal work injuries to Hispanic or Latino workers" and "Number of fatal work injuries by race or ethnic origin" charts. Share computed by Ox Research from published counts. Points are joined only to show direction; years without a marker were not used.
+View the data table
+Part of that rise reflects a Hispanic workforce that has grown faster than the workforce as a whole. Their death rate is also higher. In 2024 their rate was 4.3 per 100,000, the highest of any group and the eighth year in a row it led, according to the National Safety Council. Black workers' rate rose from 3.2 in 2017 to 4.2 in 2022 and has been above the all-worker rate every year since 2018; it was 3.4 in 2024.
+Fatal injury rates by race and ethnicity, 2019–2024
+Fatal work injuries per 100,000 full-time equivalent workers
+Hispanic or Latino
+Black, non-Hispanic
+All workers
+Source: BLS Census of Fatal Occupational Injuries news releases, 2019–2024 data (released December 2020 through February 2026) and BLS
+The Economics Daily
+. BLS rates for White, non-Hispanic workers are published only in its downloadable rate tables and are not shown here.
+View the data table
+Age changes the picture too. Workers 65 and older died at 9.1 per 100,000 in 2024, nearly three times the all-worker rate. They are a growing share of the dead: 467 of the 6,217 deaths in 1992, or 7.5 percent, and 824 of the 5,070 in 2024, or 16 percent. Working for yourself carries its own risk. In 2016, the latest year in a published BLS summary series that splits the two, self-employed workers died at 13.1 per 100,000, against 3.0 for people working for wages.
+Fatal injury rate by age, 2024
+Fatal work injuries per 100,000 full-time equivalent workers. All workers: 3.3.
+Source: BLS, "Rate of fatal work injuries per 100,000 full-time equivalent workers by age group," 2024.
+And the dead are overwhelmingly men. Women were 413 of the 5,070 people killed on the job in 2024, 8.1 percent, though they were 15.3 percent of the victims of workplace homicide.
+The jobs that kill have barely changed in a century: the woods, the water, the mines, the roofs, the road. The people doing them have.
+In Allegheny County in 1907, most of the dead were immigrants, many of them Slavic and Mediterranean newcomers who did the heaviest work in the mills. At Hawk's Nest, most of the dead were Black migrants from the South. In 2024, more than two-thirds of the Hispanic workers who died on the job were born abroad, and workers past retirement age died at nearly three times the average rate.
+What the count leaves out
+The national fatality census is the most complete count of workplace injury deaths the country has ever kept. It is still a count of injuries. It excludes deaths from occupational disease, the category that includes silicosis, black lung, asbestos-related cancers and most deaths from long-term chemical exposure. Those deaths are far harder to tie to a job, and no federal system counts them case by case. The AFL-CIO, drawing on published research, estimates about 135,000 occupational disease deaths a year; the figure is an estimate, and it is more than 25 times the injury total.
+These data show where the risk sits and who is in its way. They do not show why particular workers end up in particular jobs. That question runs through pay, immigration, discrimination, training, language, local labor markets and individual choice, and a count of deaths cannot settle it.
+Methods and sources
+Long-run rate.
+No single consistent series spans 1913–2024. We join four: a 1913 BLS estimate (about 23,000 deaths, 38 million workers, 61 per 100,000) and a 1933 National Safety Council estimate (37 per 100,000), both as reported in CDC, "Improvements in Workplace Safety — United States, 1900–1999,"
+MMWR
+48(22), 1999; NSC rates for 1970–1990 as published in BLS,
+Monthly Labor Review
+, 2015 (Boone, figure 5); and the BLS Census of Fatal Occupational Injuries (CFOI) for 1992–2024. CFOI rates are employment-based through 2005 and hours-based (per 100,000 full-time equivalent workers) from 2006. Systems differ in scope: for 1980, NIOSH's death-certificate system recorded 7.5 deaths per 100,000 workers, while the NSC estimate was 13. Treat the pre-1992 points as estimates.
+Coal mining.
+Mine Safety and Health Administration, "Coal Fatalities for 1900 Through 2025." Rates are fatalities divided by miners, per 100,000, computed by Ox Research. MSHA counts include office workers from 1973; according to CDC, MSHA data cover only deaths on mine property.
+Occupations, groups and age.
+BLS CFOI charts and news releases for 2019–2024 data, including USDL-26-0230 (February 19, 2026). The 2023 occupation rates and the 2008 chart book were used for comparison.
+Hispanic or Latino share.
+Counts from the BLS CFOI 1992–2008 chart book, news releases and charts; shares computed by Ox Research. The 2006 count (990) is the series high reported in the 2008 chart book.
+Allegheny County.
+Death and steel counts (526, 195): CDC,
+MMWR
+1999. Age and birthplace shares: Crystal Eastman,
+Work-Accidents and the Law
+(Russell Sage Foundation, 1910), as excerpted by ExplorePAHistory.com; Eastman's percentages use a slightly different base than the 526 total.
+Hawk's Nest.
+National Park Service, "The Hawk's Nest Tunnel Disaster" and "Hawks Nest Workers Memorial and Grave Site"; Adelina Lancianese, "Before Black Lung, The Hawks Nest Tunnel Disaster Killed Hundreds," NPR, January 20, 2019; Martin Cherniack,
+The Hawk's Nest Incident
+(Yale University Press, 1986).
+Disease deaths.
+AFL-CIO,
+Death on the Job: The Toll of Neglect
+, 35th edition, April 2026. Industry rates for 1980–1995: CDC,
+MMWR
+1999. 2024 industry rate: BLS CFOI chart, "Number and rate of fatal work injuries, by selected private industries."
+Not yet included.
+BLS publishes 2024 rates for White, non-Hispanic workers and for foreign-born workers only in downloadable spreadsheets. We will add them when those files are incorporated.
+Corrections: contact@oxresearch.org.
+
+Links

@@ -1,12 +1,13 @@
 """Generates the oxresearch.org pages. Run: python3 _build/build.py (from repo root).
 Edit content here, not in the generated .html files."""
 import os, pathlib
+from reader import masthead, footer, story_edition
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FORM = "https://formspree.io/f/mrbaeekj"
 EMAIL = "contact@oxresearch.org"
 YEAR = 2026
 
-NAV = [("Research", "/research/"), ("Ask a question", "/contact/"), ("Tools", "/tools/"), ("About", "/about/")]
+NAV = [("Research", "/research/"), ("About", "/about/"), ("Tools", "/tools/"), ("Ask a question", "/contact/")]
 
 # Social profiles. Fill in a full URL to show it in the footer; empty entries stay hidden.
 SOCIAL = [("Instagram", ""), ("LinkedIn", ""), ("Threads", ""), ("YouTube", ""), ("TikTok", "")]
@@ -22,6 +23,7 @@ STORIES = [
   {"slug": "how-a-name-travels", "title": "How a Name Travels",
    "dek": "Who reads a name after its owner walks away? Follow 3,000 years of signatures from an Egyptian chapel to a Canadian water tank, a New York subway car and walls around the world.",
    "tags": "Graffiti · History · Maps", "date": "December 2026", "cta": "Explore the globe",
+   "credit": ("Lexington Avenue line, New York City, July 1974", "Jim Pickerell / National Archives", "https://catalog.archives.gov/id/556811"),
    "alt": "A passenger reads a paper in the open doorway of a graffiti-covered New York subway car, July 1974",
    "facts": [("1894", "the year Jack London followed a stranger’s carved name across Canada"),
              ("100 a day", "how often TAKI 183 estimated he wrote his name when he started"),
@@ -76,26 +78,22 @@ def page(path, title, desc, body, current=None, image=None):
 <meta property="og:image" content="{SITE}{image}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{SITE}{path}">
-<link rel="icon" href="/assets/brand/icon-64.png?v=3">
-<link rel="apple-touch-icon" href="/assets/brand/icon-180.png?v=3">
-<link rel="manifest" href="/site.webmanifest?v=3">
-<meta name="theme-color" content="#161759">
+<link rel="icon" href="/assets/brand/icon-64.png?v=4">
+<link rel="apple-touch-icon" href="/assets/brand/icon-180.png?v=4">
+<link rel="manifest" href="/site.webmanifest?v=4">
+<meta name="theme-color" content="#f7f4ed">
 <meta name="apple-mobile-web-app-title" content="Ox Research">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=a9e35cae2">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/edition.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 </head>
-<body>
-<header class="site"><div class="wrap">
-<a class="identity" href="/" aria-label="Ox Research home">
-<span class="tile"><img src="/assets/brand/ox.png?v=3" alt="" width="480" height="270"></span>
-<img class="wordmark" src="/assets/brand/research.svg" alt="Ox Research" width="850" height="224">
-</a>
-<nav aria-label="Main">{nav}</nav></div></header>
+<body id="top">
+{masthead(nav)}
 <main>
 {body}
 </main>
-<footer class="site"><div class="wrap">{follow}<span>© {YEAR} Ox Research · Questions and inquiries: <a href="mailto:{EMAIL}">{EMAIL}</a></span><span>{" · ".join(f'<a href="{h}">{t}</a>' for t,h in NAV)}</span></div></footer>
+{footer(YEAR,follow)}
 </body>
 </html>
 """
@@ -104,16 +102,19 @@ def page(path, title, desc, body, current=None, image=None):
     out.write_text(html)
 
 def newsletter(band=True):
-    return f"""<section class="section {'band' if band else 'tint'}"><div class="wrap">
-<div class="kicker">New research by email</div><h2>Get each new investigation when it's published.</h2>
-<p class="{'' if band else 'muted'}" style="max-width:640px">About one story a month. No spam, and your address is never shared.</p>
+    return f"""<section class="section news"><div class="wrap grid2"><div>
+<div class="kicker">Research by email</div><h2>New stories in your inbox</h2>
+<p>Get an email when we publish an investigation.</p></div>
 <form class="inline" action="{FORM}" method="POST"><input type="hidden" name="_subject" value="Ox Research newsletter signup"><input type="hidden" name="type" value="newsletter">
-<label class="sr" style="position:absolute;left:-9999px" for="nl">Email</label><input id="nl" type="email" name="email" required placeholder="you@example.com"><button class="btn solid" type="submit">Subscribe</button></form>
+<input aria-label="Email address" id="nl" type="email" name="email" autocomplete="email" required placeholder="Email address"><button type="submit">Subscribe</button></form>
 </div></section>"""
 
+def artwork(s):
+    return f"""<div class="artwork"><img src="/research/{s['slug']}/thumb.jpg" alt="{s['alt']}" loading="lazy" width="1200" height="956"></div>"""
+
 def story_row(s):
-    return f"""<a class="story" href="/research/{s['slug']}/"><img src="/research/{s['slug']}/thumb.jpg" alt="Preview of {s['title']}" loading="lazy" width="1200" height="956">
-<div><div class="kicker">{s['tags']} · {s['date']}</div><h2>{s['title']}</h2><p class="muted">{s['dek']}</p><span class="btn">Explore the story →</span></div></a>"""
+    return f"""<a class="story" href="/research/{s['slug']}/">{artwork(s)}
+<div><div class="kicker">{s['tags']} · {s['date']}</div><h2>{s['title']}</h2><p class="muted">{s['dek']}</p><span class="go">{s['cta']} →</span></div></a>"""
 
 def facts(s):
     return "".join(f'<a class="card fact" href="/research/{s["slug"]}/"><b>{n}</b><span class="muted">{t}</span></a>' for n,t in s["facts"])
@@ -121,35 +122,37 @@ def facts(s):
 # ---------- HOME ----------
 f = next(s for s in STORIES if s['slug'] == FEATURED)
 def top_cards():
-    pub = [f'''<a class="card top" href="/research/{s['slug']}/"><img src="/research/{s['slug']}/thumb.jpg" alt="" loading="lazy" width="1200" height="956"><div class="kicker">{s['tags']}</div><h3>{s['title']}</h3><p class="muted">{s['dek']}</p></a>''' for s in [x for x in STORIES if x['slug'] != FEATURED][:3]]
-    up = [f'''<div class="card top"><div class="soon">In development</div><h3>{u['title']}</h3><p class="muted">{u['dek']}</p></div>''' for u in UPCOMING]
-    return "".join((pub+up)[:3]) if len(pub)<3 else "".join(pub)
-page("/", "Ox Research · Stories from the data on work, health and history",
-     "Ox Research turns public records, census data and published research into visual stories about human labor over time: working conditions, health and the history behind them.",
-f"""<section class="band section"><div class="wrap grid2">
-<div><div class="kicker">Featured story · {f['tags']}</div><h1>{f['title']}</h1>
-<p style="font-size:19px;opacity:.9">{f['dek']}</p>
-<p><a class="btn solid" href="/research/{f['slug']}/">{f['cta']}</a></p></div>
-<a class="feature" href="/research/{f['slug']}/" aria-label="Open {f['title']}"><img src="/research/{f['slug']}/thumb.jpg" alt="{f['alt']}" width="1200" height="956"></a>
+    pub = [f"""<a class="top" href="/research/{s['slug']}/">{artwork(s)}<div class="kicker">{s['tags']}</div><h3>{s['title']}</h3><p class="muted">{s['dek']}</p></a>""" for s in [x for x in STORIES if x['slug'] != FEATURED][:3]]
+    up = [f"""<div class="card top"><div class="soon">In development</div><h3>{u['title']}</h3><p class="muted">{u['dek']}</p></div>""" for u in UPCOMING]
+    return "".join((pub+up)[:3])
+
+credit=''
+if f.get('credit'):
+    caption,credit_name,credit_url=f['credit']
+    credit=f'<figcaption><span>{caption}</span><cite><a href="{credit_url}">{credit_name} ↗</a></cite></figcaption>'
+arrow='<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 10H18 M11 3l7 7-7 7"/></svg>'
+page("/", "Ox Research · Visual investigations",
+     "Independent visual journalism on how people live, work and move. Explore original maps, public data and the evidence behind each story.",
+f"""<section class="lead"><div class="wrap grid2">
+<div><div class="kicker">Featured story &nbsp;/&nbsp; {f['date']}</div><h1><a href="/research/{f['slug']}/">{f['title']}</a></h1>
+<p class="dek">{f['dek']}</p>
+<a class="btn solid" href="/research/{f['slug']}/">{f['cta']} {arrow}</a></div>
+<figure><a class="feature" href="/research/{f['slug']}/" aria-label="Open {f['title']}"><img src="/research/{f['slug']}/thumb.jpg" alt="{f['alt']}" fetchpriority="high"></a>{credit}</figure>
 </div></section>
-<section class="section"><div class="wrap"><div class="kicker">From the featured story</div>
-<div class="grid3">{facts(f)}</div></div></section>
-<section class="section tint"><div class="wrap"><div class="kicker">Top stories</div><h2>More from Ox Research</h2>
-<p class="muted prose">Human labor over time: who did the work, under what conditions, and what it did to people's health and lives.</p>
-<div class="grid3" style="margin-top:16px">{top_cards()}</div>
-<p style="margin-top:20px"><a href="/research/">All research →</a></p></div></section>
-<section class="section"><div class="wrap grid2" style="align-items:start">
-<div><div class="kicker">Ask a question</div><h2>What are you curious about?</h2></div>
-<div><p>Send us a question about work, health or history that you'd like answered, or a story you think deserves a closer look. Reader questions help decide what we investigate next.</p>
-<p><a class="btn" href="/contact/">Ask a question</a></p>
-<p class="muted" style="font-size:15px;margin-top:18px">Have a more serious inquiry about your organization or workforce? <a href="/contact/#organizations">See research for organizations</a>.</p></div></div></section>
+<section class="numbers wrap"><h2 class="cutline">From the story</h2><div class="grid3">{facts(f)}</div></section>
+<section class="spread wrap"><div class="spread-head"><h2>More investigations</h2><a href="/research/">All stories →</a></div>
+<div class="grid3">{top_cards()}</div></section>
+<section class="callout"><div class="wrap grid2"><div><div class="kicker">Reader questions</div><h2>What should we investigate?</h2></div>
+<div class="prose"><p>Is there a pattern in your community you would like to understand? Send us a question, an observation or a source we should look into.</p>
+<p><a class="btn" href="/contact/">Ask a question {arrow}</a></p>
+<p class="muted" style="font:15px/1.5 var(--ox-sans)"><a href="/contact/#organizations">Research for organizations</a></p></div></div></section>
 {newsletter()}
 """, "/")
-
+  
 # ---------- RESEARCH INDEX ----------
 page("/research/", "Research · Ox Research", "Data-driven investigations and visual stories from Ox Research.",
-f"""<section class="section"><div class="wrap"><div class="kicker">Research</div><h1>Stories from the data</h1>
-<p class="muted prose">Investigations built on public records, census data and peer-reviewed research. Every story lists its sources and methods, and every figure can be traced to them.</p>
+f"""<section class="section"><div class="wrap"><div class="kicker">Research</div><h1>The research archive</h1>
+<p class="muted prose">Explore our maps, data stories and historical investigations. Each article includes its sources and methods.</p>
 {''.join(story_row(s) for s in STORIES)}</div></section>
 {newsletter(False)}""", "/research/")
 
@@ -157,27 +160,31 @@ f"""<section class="section"><div class="wrap"><div class="kicker">Research</div
 page("/tools/", "Tools · Ox Research", "Tools from Ox Research for turning behavioral science into action.",
 """<section class="section"><div class="wrap"><div class="kicker">Tools</div><h1>Ox tools</h1>
 <p class="muted prose">Software that puts behavioral science and research methods to work.</p>
-<div class="grid3" style="margin-top:24px">
+<div class="tool-list">
 <div class="card"><h3>OxAction</h3><div class="soon">Coming soon</div><p>A goal-tracking app grounded in behavioral science. It connects life domains to initiatives, actions and the patterns in what you actually do.</p></div>
 <div class="card"><h3>Ox Surveys</h3><div class="soon">Coming soon</div><p>A survey builder for designing, organizing and running questionnaires.</p></div>
 </div></div></section>""", "/tools/")
 
 # ---------- ABOUT ----------
-page("/about/", "About · Ox Research", "About Ox Research: an independent research publication on human labor over time.",
+page("/about/", "About · Ox Research", "About Ox Research, an independent publication covering people, work, history and culture.",
 f"""<section class="section"><div class="wrap prose"><div class="kicker">About</div><h1>About Ox Research</h1>
-<p>Ox Research is an independent research publication about human labor over time: who did the work, the conditions they worked under, and the psychological and health effects on workers. We dig into public records, census data and published studies, and we show what we find in maps and charts anyone can explore.</p>
+<p>Ox Research is an independent publication about how people live, work and move through the world. We bring together public records, field observations, historical accounts and published research in maps and charts you can explore.</p>
 <p>Our work draws on social science research methods, industrial-organizational psychology and occupational health psychology, with fieldwork in English and Spanish.</p>
-<h2 style="margin-top:40px">How we work</h2>
+<h2 id="standards" style="margin-top:40px">How we work</h2>
 <p><b>Sources first.</b> Every story lists its sources and methods. Estimates are labeled as estimates.</p>
 <p><b>Uncertainty stated plainly.</b> Where the record is thin or definitions change, we say so on the page.</p>
-<p><b>Corrections.</b> If we get something wrong, we fix it and note the change. Send corrections to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
-<p class="muted" style="margin-top:40px">Have a more serious inquiry about your organization or workforce? We also conduct research on request. <a href="/contact/#organizations">Learn more</a>.</p></div></section>""", "/about/")
+<h2 style="margin-top:40px">Corrections</h2>
+<p>Use the form below any story to identify the passage or figure, explain what should change and share a source.</p>
+<p><b>Public reports.</b> A GitHub account is required. Your username and report are public. An AI fact-checker reviews new reports daily. It checks the original claim against independent evidence, including a primary record when available, and looks for differences in dates, definitions and populations.</p>
+<p><b>What changes.</b> The agent can correct a clear factual error in the text when at least two independent sources support the change. The article shows readers the old and new wording, date, explanation and sources. Changes to charts, quotations or disputed findings need an editor. Reporting an error alone cannot change a story.</p>
+<p><b>Private reports.</b> Choose “Private to editors” in the form or email <a href="mailto:{EMAIL}">{EMAIL}</a>. These messages go to the editorial inbox and stay outside the automated review.</p>
+<p style="margin-top:40px"><a href="/contact/#organizations">Research for organizations</a></p></div></section>""", "/about/")
 
 # ---------- CONTACT / ASK ----------
 page("/contact/", "Ask a question · Ox Research", "Ask Ox Research a question, suggest a story, or send a correction or press request.",
 f"""<section class="section"><div class="wrap grid2" style="align-items:start">
 <div><div class="kicker">Ask a question</div><h1>What do you want to know?</h1>
-<p>Ask a question about work, health or history, suggest a story, or send a tip or correction. We read everything, and reader questions shape what we investigate next.</p></div>
+<p>Suggest a story, ask about our work or send a private tip. For a public fact check, use the correction form at the end of <a href="/research/">the relevant story</a>.</p></div>
 <div><form class="f" action="{FORM}" method="POST">
 <label>Name<input name="name" required autocomplete="name"></label>
 <label>Email<input type="email" name="email" required autocomplete="email"></label>
@@ -186,7 +193,7 @@ f"""<section class="section"><div class="wrap grid2" style="align-items:start">
 <button class="btn solid" type="submit">Send</button></form></div>
 </div></section>
 <section class="section tint" id="organizations"><div class="wrap"><div class="prose">
-<div class="kicker">For organizations</div><h3>Have a more serious inquiry about your organization or workforce?</h3>
+<div class="kicker">For organizations</div><h3>What would you like to learn about your organization?</h3>
 <p class="muted">We also conduct research on request. We design methods to fit your question, your goals and the nature of what you're asking, then report what we find. We don't make recommendations. The decisions stay with you, made with a fuller understanding of working conditions and people.</p>
 <p class="muted">Write to <a href="mailto:{EMAIL}?subject=Research%20inquiry">{EMAIL}</a>.</p></div></div></section>""", "/contact/")
 
@@ -197,19 +204,18 @@ for old, new in OLD.items():
     (ROOT / old).parent.mkdir(parents=True, exist_ok=True)
     (ROOT / old).write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{new}"><meta http-equiv="refresh" content="0; url={new}"></head><body><a href="{new}">This page has moved.</a></body></html>\n')
 
-# ---------- STORIES: wrap each standalone page with a back bar and share tags ----------
+# ---------- STORIES: apply the shared masthead, reader desk and share tags ----------
 for st in STORIES:
     src = ROOT / "_build" / "stories" / f"{st['slug']}.html"
     if not src.exists():
         continue
     h = src.read_text()
-    bar = ('<div style="background:#161759;padding:8px 22px;font:600 14px/1.4 Inter,system-ui,sans-serif;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">'
-           '<a href="/research/" style="color:#fff;text-decoration:none">← Ox Research</a></div>')
-    h = h.replace("<body>", "<body>\n" + bar, 1)
-    og = ('<link rel="icon" href="/assets/brand/icon-64.png?v=3">\n'
-          '<link rel="apple-touch-icon" href="/assets/brand/icon-180.png?v=3">\n'
-          '<link rel="manifest" href="/site.webmanifest?v=3">\n'
-          '<meta name="theme-color" content="#161759">\n'
+    nav = "".join(f'<a href="{url}">{label}</a>' for label,url in NAV)
+    h = story_edition(h,st,nav,YEAR,FORM,ROOT)
+    og = ('<link rel="icon" href="/assets/brand/icon-64.png?v=4">\n'
+          '<link rel="apple-touch-icon" href="/assets/brand/icon-180.png?v=4">\n'
+          '<link rel="manifest" href="/site.webmanifest?v=4">\n'
+          '<meta name="theme-color" content="#f7f4ed">\n'
           '<meta name="apple-mobile-web-app-title" content="Ox Research">\n'
           f'<meta property="og:title" content="{st["title"]} · Ox Research">\n'
           f'<meta property="og:description" content="{st["dek"]}">\n'

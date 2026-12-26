@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="/assets/brand/icon-64.png?v=3">
-<link rel="apple-touch-icon" href="/assets/brand/icon-180.png?v=3">
-<link rel="manifest" href="/site.webmanifest?v=3">
-<meta name="theme-color" content="#161759">
+<link rel="icon" href="/assets/brand/icon-64.png?v=4">
+<link rel="apple-touch-icon" href="/assets/brand/icon-180.png?v=4">
+<link rel="manifest" href="/site.webmanifest?v=4">
+<meta name="theme-color" content="#f7f4ed">
 <meta name="apple-mobile-web-app-title" content="Ox Research">
 <meta property="og:title" content="Who does the dangerous work · Ox Research">
 <meta property="og:description" content="A century of U.S. workplace death data: how far the risk of dying on the job has fallen, which jobs still carry it, and which workers hold those jobs.">
@@ -97,9 +97,13 @@ svg text{font-family:"Inter",system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:600px){body{font-size:17px}.story-box{padding:22px 20px}}
 </style>
+<link rel="canonical" href="https://oxresearch.org/research/dangerous-work/">
+<link rel="stylesheet" href="/assets/edition.css?v=4"><link rel="stylesheet" href="/assets/article.css?v=4">
 </head>
-<body>
-<div style="background:#161759;padding:8px 22px;font:600 14px/1.4 Inter,system-ui,sans-serif;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><a href="/research/" style="color:#fff;text-decoration:none">← Ox Research</a></div>
+<body id="top" data-edition="work"><div class="oxr-mast" role="banner"><div class="oxr-shell">
+<a class="oxr-logo" href="/" aria-label="Ox Research home"><img class="oxr-bull" src="/assets/brand/stride.svg" alt="" width="480" height="270"><img class="oxr-type" src="/assets/brand/research.svg?v=4" alt="Ox Research" width="850" height="224"></a>
+<div class="oxr-menu" role="navigation" aria-label="Publication"><a href="/research/">Research</a><a href="/about/">About</a><a href="/tools/">Tools</a><a href="/contact/">Ask a question</a></div></div></div>
+
 
 <header class="hero">
   <div class="wide">
@@ -250,7 +254,7 @@ svg text{font-family:"Inter",system-ui,sans-serif}
 <li><b>Disease deaths.</b> AFL-CIO, <em>Death on the Job: The Toll of Neglect</em>, 35th edition, April 2026. Industry rates for 1980–1995: CDC, <em>MMWR</em> 1999. 2024 industry rate: BLS CFOI chart, "Number and rate of fatal work injuries, by selected private industries."</li>
 <li><b>Not yet included.</b> BLS publishes 2024 rates for White, non-Hispanic workers and for foreign-born workers only in downloadable spreadsheets. We will add them when those files are incorporated.</li>
 </ul>
-<p class="note">Corrections: contact@oxresearch.org.</p>
+
 </div>
 </article>
 
@@ -435,5 +439,31 @@ document.fonts&&document.fonts.ready.then(drawAll);
 drawAll();
 })();
 </script>
-</body>
+<section class="oxr-desk" id="corrections" data-ox-corrections="dangerous-work" aria-labelledby="oxr-desk-title">
+<div class="oxr-shell">
+<section id="oxr-updates" hidden aria-labelledby="oxr-log-title"><h2 id="oxr-log-title">Corrections to this story</h2><div id="oxr-entries"></div></section>
+<div class="oxr-formgrid">
+<div class="oxr-intro"><p class="oxr-meta">Corrections</p><h2 id="oxr-desk-title">Did we get something wrong?</h2>
+<p>Point us to a specific passage, figure or map entry. A fact-checking agent reviews public reports daily and compares them with independent sources.</p>
+<p>Verified changes appear here with a date and supporting evidence. Disputed claims go to an editor.</p>
+<a href="/about/#standards">How we check a claim ↗</a></div>
+<div><form id="oxr-form" action="https://formspree.io/f/mrbaeekj" method="post">
+<input type="hidden" name="article" value="https://oxresearch.org/research/dangerous-work/">
+<input type="hidden" name="_subject" value="Ox Research correction · dangerous-work">
+<input type="hidden" name="type" value="correction">
+<label>Passage or figure<textarea name="passage" id="oxr-claim" required minlength="4" maxlength="420" rows="2" placeholder="Quote the text or identify the chart, date or place."></textarea></label>
+<label>What should change?<textarea name="proposed" id="oxr-proposal" required minlength="8" maxlength="700" rows="3" placeholder="Describe the error and what the evidence shows."></textarea></label>
+<label>Source<input name="evidence" id="oxr-source" required minlength="5" maxlength="440" placeholder="Public URL, report title, table or archive reference"></label>
+<fieldset id="oxr-channel" hidden><legend>Where should it go?</legend>
+<label><input type="radio" name="channel" value="public" checked>Public fact check</label>
+<label><input type="radio" name="channel" value="private">Private to editors</label></fieldset>
+<p id="oxr-public" class="oxr-help" hidden>This opens a draft on GitHub. Sign in and select <b>Create</b> there to submit. The report and your GitHub username will be public. Leave out personal information and private links.</p>
+<p id="oxr-private" class="oxr-help">Sent to the editorial inbox through Formspree. Only public reports enter the automated review. Please leave out sensitive information.</p>
+<div id="oxr-long" hidden><label>Copy this report into the GitHub description<textarea readonly id="oxr-copy" rows="6"></textarea></label><button type="button" id="oxr-copy-btn">Copy report</button></div>
+<button type="submit" id="oxr-send">Send privately</button>
+<p id="oxr-status" role="status"></p></form>
+<noscript>For a public fact check, <a href="https://github.com/joesherwood-ox/oxresearch/issues/new?title=%5BCorrection%5D%20dangerous-work" rel="noopener noreferrer">open a GitHub report</a> and include the passage, proposed correction and a source. Your report and username will be public.</noscript></div>
+</div></div></section>
+<script defer src="/assets/submit.js?v=1"></script><script defer src="/assets/record.js?v=1"></script><div class="oxr-end" role="contentinfo"><div class="oxr-shell"><div class="oxr-imprint"><a class="oxr-logo" href="/" aria-label="Ox Research home"><img class="oxr-bull" src="/assets/brand/stride.svg" width="480" height="270" alt=""> © 2026 Ox Research</a></div>
+<div class="oxr-menu"><a href="/research/">All stories</a><a href="/about/#standards">Standards</a><a href="/contact/">Contact</a><a href="#top">Back to top ↑</a></div></div></div></body>
 </html>
