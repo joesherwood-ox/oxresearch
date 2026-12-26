@@ -13,12 +13,26 @@ SOCIAL = [("Instagram", ""), ("LinkedIn", ""), ("Threads", ""), ("YouTube", ""),
 SITE = "https://oxresearch.org"
 
 # The home page feature. Stays fixed until changed here; newer stories go to Top stories.
-FEATURED = "black-new-york"
+FEATURED = "how-a-name-travels"
 
 # Shown on the home page under "Top stories" until enough published stories exist.
 UPCOMING = []
 
 STORIES = [
+  {"slug": "how-a-name-travels", "title": "How a Name Travels",
+   "dek": "Who reads a name after its owner walks away? Follow 3,000 years of signatures from an Egyptian chapel to a Canadian water tank, a New York subway car and walls around the world.",
+   "tags": "Graffiti · History · Maps", "date": "December 2026", "cta": "Explore the globe",
+   "alt": "A passenger reads a paper in the open doorway of a graffiti-covered New York subway car, July 1974",
+   "facts": [("1894", "the year Jack London followed a stranger’s carved name across Canada"),
+             ("100 a day", "how often TAKI 183 estimated he wrote his name when he started"),
+             ("32 names", "accounted for half the marks in a study of 248 repeat names in Ghent, Belgium")]},
+  {"slug": "black-new-york", "title": "Black New York, 1613 to today",
+   "dek": "An animated map of four centuries of Black migration across the five boroughs, from the first non-Native resident in 1613 through slavery, the Great Migration and today, tracing where people lived, what they owned and what was taken.",
+   "tags": "History · Housing · Migration", "date": "December 2026", "cta": "Explore the map",
+   "alt": "Animated map of Black New York neighborhoods and migration flows, 1960",
+   "facts": [("42%", "of New York City households held enslaved people in 1703"),
+             ("$125", "bought Andrew Williams three lots in Seneca Village in 1825, 32 years before the city razed it for Central Park"),
+             ("~200,000", "fewer Black residents lived in New York City in 2020 than in 2000")]},
   {"slug": "night-shift", "title": "The night shift",
    "dek": "About 5 million U.S. wage and salary workers usually work nights. Black workers are nearly three times as likely as White workers to be among them.",
    "tags": "Work schedules · Health", "date": "December 2026", "cta": "Read the brief",
@@ -40,13 +54,6 @@ STORIES = [
    "facts": [("61 → 3.3", "deaths per 100,000 workers, 1913 estimate vs. 2024"),
              ("33×", "the all-worker rate: logging workers died at 110.4 per 100,000 in 2024"),
              ("24%", "of 2024 workplace deaths were Hispanic or Latino workers, up from 9% in 1992")]},
-  {"slug": "black-new-york", "title": "Black New York, 1613 to today",
-   "dek": "An animated map of four centuries of Black migration across the five boroughs, from the first non-Native resident in 1613 through slavery, the Great Migration and today, tracing where people lived, what they owned and what was taken.",
-   "tags": "History · Housing · Migration", "date": "December 2026", "cta": "Explore the map",
-   "alt": "Animated map of Black New York neighborhoods and migration flows, 1960",
-   "facts": [("42%", "of New York City households held enslaved people in 1703"),
-             ("$125", "bought Andrew Williams three lots in Seneca Village in 1825, 32 years before the city razed it for Central Park"),
-             ("~200,000", "fewer Black residents lived in New York City in 2020 than in 2000")]},
 ]
 
 def page(path, title, desc, body, current=None, image=None):
