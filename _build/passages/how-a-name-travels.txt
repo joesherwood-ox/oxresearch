@@ -6,7 +6,7 @@ How many writers? ↓
 Early travelers
 Hobo writing
 City origins
-Compare lettering
+Letterforms
 Films & books
 Era I   /   Names in passing
 Once would have been enough
@@ -170,27 +170,6 @@ Could you recognize the hand before you read the name?
 At 149th Street and Grand Concourse in the Bronx, a writer could watch a name pass on a train, then ask its author to put it on paper. STAY HIGH 149 remembered trading signatures at the Writers Bench. He’d sign another writer’s black book, and the other writer would sign his. Now the letters held still.
 handstyle
 is the way a writer forms a signature. The tilt, the spacing, even the way one stroke runs into the next can give the writer away. A hand can also give away a city.
-Letter study   /   OX
-What changes when the letters stay the same?
-Los Angeles   /   1969
-Chaz Bojórquez
-Squared capitals give the heading weight. The full wall would carry a roll call underneath. This study isolates the lettering.
-Philadelphia to Harlem   /   By 1971
-TOPCAT 126
-Follow the long uprights and small feet. The New York variation of the Philadelphia hand became known as Broadway Elegant.
-The Bronx   /   1972–73
-PHASE 2
-The outer edge swells until the gap inside the O almost disappears. PHASE 2 called his rounded pieces softies.
-Brooklyn   /   From 1974
-The Odd Partners
-A fast outline holds a light fill. Two letters make it possible to repeat a large name with fewer strokes. Compare the heavier fill on the bubble example.
-Philadelphia   /   Mid–late 1970s
-MOE, RC, WEE and POPCORN
-Trace the low loops that carry one letter into the next. A wicked can be one continuous signature, even when the letters are hard to separate.
-South Bronx   /   Late 1970s
-TRACY 168
-Follow the diagonal of the X behind the O. The Bronx Museum credits TRACY 168 with the term for a style that many writers developed.
-Choose a drawing to compare the forms. Ox Research drew these six examples to show the differences. None reproduces a writer’s signature.
 Los Angeles had a different idea of a name
 Under a bridge near the Los Angeles River, researchers read
 Kid Bill 8-3-14
@@ -218,7 +197,11 @@ PHASE 2 pushed the edges outward and rounded the corners. In 1972 he called the 
 softies
 . In 1973 he called them
 bubble letters
-. He even named variations. In Bubble Big Top the upper parts of the letters swell out of proportion. Rounded type had a long life before the subway. What other writers could now follow was a particular artist trying one variation after another, in public, on moving trains.
+. He named the variations, too. In Bubble Big Top the upper parts of the letters swell out of proportion.
+Source Type
+shows another variation,
+Checkerboard Phase Phantastic ↗
+. Rounded type had a long life before the subway. New York writers could watch PHASE 2 try one variation after another on moving trains.
 One of the people learning from PHASE 2 was a South Bronx writer who had started out as
 Stagger 170
 . A photograph by Gordon Matta-Clark from 1972–73 catches his newer name,
@@ -231,7 +214,16 @@ Among the crews that made two letters enough were Brooklyn’s Odd Partners, led
 TO 729
 . HURST wrote
 . The Bronx writer KILL 3 wrote
-. A short name gave the eye less to take in as a train came through. One crew helped set the standard, but several crews helped spread it.
+. In the
+@149st photo archive ↗
+, compare the throw-ups by IN and TO 729. How much of each name can you take in at a glance?
+Copenhagen, Denmark   /   January 4, 2008
+More than three decades after the throw-up caught on in New York, a photographer caught these two side by side in Copenhagen. On the left, a white line separates the black letters. On the right, a black line divides the blue letters and gives one of them a grin.
+Bo Pee,
+Streetbombing throwup copenhagen ↗
+· Wikimedia Commons ·
+CC BY-SA 2.0 ↗
+· Resized. The date is the photographer’s. The writers are unidentified.
 Others delighted in making the reader work. By the late 1970s, South Bronx writers were talking about
 wild style
 . Strokes interlocked and disappeared behind other letters. The Bronx Museum credits TRACY 168 with coining the expression. Many hands made the style.
@@ -409,7 +401,7 @@ A writer’s known aliases share a color. The main name on a label gives the poi
 Railroad names.
 The examples reflect what photographers, field researchers, reporters and riders recorded. A name on the map can represent a single surviving inscription. The Red Bluff date of 1875 is disputed. Boston locates a newspaper interview and St. Louis a reported gathering. The census comparison uses the mileage assigned to states and territories in the 1890 report, rounded to whole miles. Its footnote puts the 1880 national sum 77.34 miles above physical mileage. Both series give approximately 86% growth.
 Lettering and media.
-The OX drawings on the globe and in the letter guide are original diagrams. They illustrate specific features and make no claim to reproduce an artist’s work. A biography can document a contributor or the name of a style without establishing its sole inventor. Pins for books and films mark the city photographed, a publisher, a screening or a documented audience, as described in each entry. A release date alone cannot establish influence. Artists, filmmakers and photographers appear together in the index, with their roles in the text.
+A biography can document a contributor or the name of a style without establishing its sole inventor. Pins for books and films mark the city photographed, a publisher, a screening or a documented audience, as described in each entry. A release date alone cannot establish influence. Artists, filmmakers and photographers appear together in the index, with their roles in the text.
 What the numbers mean.
 The strip beneath the map gives the counts and their scope. Dotted rings show distance from the map reference point in kilometers. They do not estimate the area a writer covered. Two readers who wrote to a magazine are two known observers, with the larger audience unknown. Counts of witnesses, surviving marks, photographs and survey entries have different units. Some inventories were made long after the first dated signature. Unknown counts stay unreported. A numbered point groups nearby or overlapping accounts. Select it to see the entries reached so far. The 2017 photo sample appears in blue on the small globe.
 Each point locates a selected account, work, event or measurement. An interview can establish what a writer remembers. A dated image can establish that a mark was visible when the shutter opened. A broadcast documents a chance to see the work. A report of influence is stronger when the recipient describes it. These forms of evidence answer different questions.
@@ -716,7 +708,10 @@ Maps, photographs and credits
 Each photograph links to its collection or publication. The dates of inscriptions and the dates of their photographs may differ. The subway photographs from May 1973 and the Chicago wall are from the Environmental Protection Agency’s DOCUMERICA collection at the U.S. National Archives. The portrait of A-No. 1 comes from the eighth edition of
 The Trail of the Tramp
 . The 1907 print of Jack London is from the George Grantham Bain Collection at the Library of Congress. National Park Service collections include the images of El Morro, Register Rock and Lehman Cave.
-Lexington Avenue line photograph by Jim Pickerell, July 1974. U.S. Environmental Protection Agency, DOCUMERICA, National Archives identifier 556811. Public domain. The map and this report are independent editorial illustrations.
+Lexington Avenue line photograph by Jim Pickerell, July 1974. U.S. Environmental Protection Agency, DOCUMERICA, National Archives identifier 556811. Public domain. The Copenhagen photograph by Bo Pee,
+Streetbombing throwup copenhagen
+, is reproduced at a smaller size under
+CC BY-SA 2.0
 Philadelphia neighborhoods adapted and simplified from Robert Cheetham /
 OpenDataPhilly
 CC BY 4.0
@@ -751,6 +746,10 @@ https://www.nps.gov/elmo/learn/historyculture/early-years-of-the-monument.htm
 https://www.nps.gov/places/register-rock.htm
 https://www.loc.gov/item/2006679934/
 https://www.gutenberg.org/files/12424/old/12424-h/12424-h.htm
+https://www.sourcetype.com/editorial/14561/a-brief-history-of-bubble-letters
+https://www.at149st.com/throwups.html
+https://commons.wikimedia.org/wiki/File:Streetbombing_throwup_copenhagen.jpg
+https://creativecommons.org/licenses/by-sa/2.0/
 https://catalog.archives.gov/id/548253
 https://catalog.archives.gov/id/553823
 https://catalog.archives.gov/id/556232
@@ -874,8 +873,6 @@ https://books.ub.uni-heidelberg.de/arthistoricum/catalog/view/1433/2740/124733#p
 https://www.huntington.org/watch-read-listen/news/huntington-acquires-archive-gusmano-cesaretti
 https://francoischastanet.com/philadelphia-handstyles/
 https://whatyouwrite.wordpress.com/2009/01/05/stay-high-149-interview/
-https://www.sourcetype.com/editorial/14561/a-brief-history-of-bubble-letters
-https://www.at149st.com/throwups.html
 https://www.at149st.com/top.html
 https://bronxmuseum.org/exhibition/bronx-lab-style-wars/
 https://projectmailer.net/pm/The_Faith_of_Graffiti
