@@ -508,7 +508,9 @@ Vega’s world atlas
 and the Natural Earth projection.
 Natural Earth populated places
 locate the ranked cities. Some source labels require interpretation, including Birmingham in England, Washington in D.C. and St. Petersburg in Russia. Spelling is normalized for display and original labels are in the download. Boundaries are for orientation.
-The globe uses an orthographic projection. The local maps show generalized modern geography for orientation. Coastlines, waterways, boundaries and urban areas come from
+The globe uses an orthographic projection. The local maps show generalized modern geography for orientation. Socotra’s coastline comes from the more detailed Natural Earth 1:10 million map. The Hoq Cave pin follows the site coordinates in
+Yemen’s survey of Socotra’s caves, Table 1
+. Coastlines, waterways, boundaries and urban areas come from
 Natural Earth
 rnaturalearthhires
 Natural Earth Vector
@@ -639,6 +641,7 @@ https://data.cityofnewyork.us/d/9nt8-h7nd
 https://github.com/topojson/us-atlas
 https://github.com/vega/vega-datasets/blob/main/data/world-110m.json
 https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_populated_places_simple.geojson
+https://whc.unesco.org/document/168954#page=23
 https://www.naturalearthdata.com/
 https://github.com/ropensci/rnaturalearthhires
 https://github.com/nvkelso/natural-earth-vector
