@@ -20,9 +20,10 @@ FEATURED = "how-a-name-travels"
 UPCOMING = []
 
 STORIES = [
-  {"slug": "how-a-name-travels", "title": "How a Name Travels",
-   "dek": "Who reads a name after its owner walks away? Follow 3,000 years of signatures from an Egyptian chapel to a Canadian water tank, a New York subway car and walls around the world.",
-   "tags": "Graffiti · History · Maps", "date": "December 2026", "cta": "Explore the globe",
+  {"slug": "how-a-name-travels", "title": "Please leave your name.",
+   "share_title": "Please Leave Your Name. | A Visual History of Graffiti",
+   "dek": "From cave walls to subway cars, the history of leaving a name without permission.",
+   "tags": "Graffiti · History · Maps", "date": "December 2026", "cta": "Read the story",
    "credit": ("Lexington Avenue line, New York City, July 1974", "Jim Pickerell / National Archives", "https://catalog.archives.gov/id/556811"),
    "alt": "A passenger reads a paper in the open doorway of a graffiti-covered New York subway car, July 1974",
    "facts": [("1894", "the year Jack London followed a stranger’s carved name across Canada"),
@@ -212,12 +213,13 @@ for st in STORIES:
     h = src.read_text()
     nav = "".join(f'<a href="{url}">{label}</a>' for label,url in NAV)
     h = story_edition(h,st,nav,YEAR,FORM,ROOT)
+    share_title = st.get("share_title", st["title"] + " · Ox Research")
     og = ('<link rel="icon" href="/assets/brand/icon-64.png?v=4">\n'
           '<link rel="apple-touch-icon" href="/assets/brand/icon-180.png?v=4">\n'
           '<link rel="manifest" href="/site.webmanifest?v=4">\n'
           '<meta name="theme-color" content="#f7f4ed">\n'
           '<meta name="apple-mobile-web-app-title" content="Ox Research">\n'
-          f'<meta property="og:title" content="{st["title"]} · Ox Research">\n'
+          f'<meta property="og:title" content="{share_title}">\n'
           f'<meta property="og:description" content="{st["dek"]}">\n'
           '<meta property="og:type" content="article">\n'
           f'<meta property="og:url" content="{SITE}/research/{st["slug"]}/">\n'
