@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://oxresearch.org/research/how-a-name-travels/">
+<meta name="author" content="Joseph Sherwood, PhD">
 <meta name="description" content="Two names on a Pacific Northwest railroad tunnel wall sent me looking for Stutz. An illustrated history of graffiti, from travelers’ signatures to subway lettering.">
 <meta name="twitter:title" content="Please Leave Your Name. | A Visual History of Graffiti">
 <meta name="twitter:description" content="From cave walls to subway cars, the history of leaving a name without permission.">
@@ -488,9 +489,10 @@ body:not([data-view="globe"]) #eras,.route-mode #eras{display:none}
 @media print{#story .next{display:none}}
 .wrap>header{justify-content:flex-start;gap:clamp(24px,3vw,44px)}
 .wrap>header>p{font-style:italic;flex:1 1 0;min-width:0}
-.wrap>header .story-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 18px;margin-bottom:11px}
-.wrap>header .story-meta .eyebrow{margin:0}
-.story-credit{font:500 12px/1.4 'Helvetica Neue',Arial,sans-serif;color:#44575c;text-decoration-color:#829093;text-underline-offset:3px}
+.wrap>header .eyebrow{margin-bottom:11px}
+.story-byline{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px;margin-top:12px;font:400 15px/1.45 var(--ox-sans);color:var(--ox-ink)}
+.story-byline a{font-size:13px;color:#44575c;text-decoration-color:#829093;text-underline-offset:3px}
+.story-byline a:hover,.story-byline a:focus-visible{color:var(--ox-rust)}
 #story .prose p+p{margin-top:.85em}
 #story .prose .signature+p{margin-top:.7em}
 #story .prose p.signature{margin-top:.7em}
@@ -504,9 +506,9 @@ body:not([data-view="globe"]) #eras,.route-mode #eras{display:none}
 #making-of{border-top:1px solid var(--ink);padding:32px 0 24px}
 #making-of h2{font-size:clamp(32px,3vw,40px);margin-bottom:16px}
 #making-of p{max-width:840px;line-height:1.55;margin:12px 0}
-@media(max-width:960px){.wrap>header>p{margin-top:8px}.wrap>header .story-meta{margin-bottom:8px}}
+@media(max-width:960px){.wrap>header>p{margin-top:8px}.wrap>header .eyebrow{margin-bottom:8px}}
 @media(max-width:850px){.story-questions{max-width:710px}.story-questions ol{columns:1}}
-@media(max-width:500px){.wrap>header>p{margin-top:6px}.wrap>header .story-meta{gap:4px 12px}.story-credit{font-size:11.5px}}
+@media(max-width:500px){.wrap>header>p{margin-top:12px}.story-byline{font-size:14px;gap:4px 14px;margin-top:10px}}
 @media print{.story-questions{display:none}}
 </style><link rel="stylesheet" href="/assets/edition.css?v=5"><link rel="stylesheet" href="/assets/article.css?v=4">
 </head>
@@ -515,7 +517,8 @@ body:not([data-view="globe"]) #eras,.route-mode #eras{display:none}
 <div class="oxr-menu" role="navigation" aria-label="Publication"><a href="/research/">Research</a><a href="/about/">About</a><a href="/tools/">Tools</a><a href="/contact/">Ask a question</a></div></div></div>
 <div class="wrap">
 <nav aria-label="Article"><a class="oxr-back" href="#corrections">Corrections ↓</a><div class="row"><a href="#atlas">Map</a><a href="#story">Story</a><button id="browsePhotos" type="button">Photos</button><a href="#activity">Data</a><a href="#sources">Sources</a></div></nav>
-<header><div><div class="story-meta"><div class="eyebrow">A visual history of graffiti</div><a class="story-credit" href="#making-of">Agentic + Human Created</a></div><h1>Please leave your name.</h1></div>
+<header><div><div class="eyebrow">A visual history of graffiti</div><h1>Please leave your name.</h1>
+<div class="story-byline"><span>By <strong>Joseph Sherwood, PhD</strong></span><a href="#making-of">How we made this story</a></div></div>
 <p>From cave walls to subway cars, the history of leaving a name without permission.</p></header>
 <main>
 <section id="story" aria-label="The desk, the stall and the tunnel">
@@ -898,7 +901,8 @@ body:not([data-view="globe"]) #eras,.route-mode #eras{display:none}
 <h2 id="making-title">How we made this story</h2>
 <p><b>Where it started.</b> The author proposed tracing how graffiti spread. The school memories and a photograph from a railroad tunnel changed the question. What would a stranger notice, and what could they know about the person who wrote the name?</p>
 <p><b>What came from the author.</b> The author supplied the first-person account, photographed the tunnel and documented readers’ responses. What the teacher knew is the author’s inference. The tunnel location, the newer signature and the people in the discussion are withheld.</p>
-<p><b>Research and analysis.</b> ChatGPT helped trace sources, draft and edit the narrative, and prepare the interactive article. For this revision, Codex checked the school newspaper interview against a scan, compared the published audit figures and used Python to check the page and the figures. The globe brings together 115 selected records from archives, interviews, films and published studies. The Edmonton slider divides readable names by an assumed number of names per writer. The results illustrate how the count changes under different assumptions. Ox conducted no survey of writers for this story.</p>
+<p><b>AI tools.</b> ChatGPT helped trace sources, draft and edit the narrative, and prepare the interactive features. Codex checked the school newspaper interview against a scan, compared the published audit figures and used Python to check the page and the figures.</p>
+<p><b>Research and analysis.</b> The globe brings together 115 selected records from archives, interviews, films and published studies. The Edmonton slider divides readable names by an assumed number of names per writer. The results illustrate how the count changes under different assumptions. Ox conducted no survey of writers for this story.</p>
 <p><b>December 27, 2026.</b> We corrected the two inscriptions to “JS 93” and “Josh 69” and clarified the timeline. The author wrote “Josh 69” at twelve, at the start of seventh grade in 1996.</p>
 <p><b>Accountability.</b> Ox Research is responsible for the article. The reporting record lists no outside sponsor or financial interest. See <a href="#methods">methods and data</a>, <a href="#sources">sources and reporting notes</a> or <a href="#corrections">submit a correction</a>.</p>
 </section>
