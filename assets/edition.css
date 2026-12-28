@@ -9,8 +9,15 @@
 .oxr-mast .oxr-shell,.oxr-end .oxr-shell{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
 .oxr-mast .oxr-shell{min-height:80px;border-bottom:1.5px solid var(--ox-ink);padding-block:10px}
 a.oxr-logo{display:inline-flex;align-items:center;gap:11px;text-decoration:none;flex:none}
-.oxr-logo .oxr-bull{width:61px;height:auto;margin-top:-2px}
-.oxr-logo .oxr-type{width:152px;height:auto}
+/* The cutout X spans y=132..270 on the 480-wide ox. Research's 100-unit
+   caps are centered in an 850-wide SVG. Match their scale and centers. */
+.oxr-mast .oxr-logo{--ox-width:61px}
+.oxr-logo .oxr-bull{width:var(--ox-width);height:auto}
+.oxr-logo .oxr-type{
+  width:calc(var(--ox-width) * 850 * 138 / 100 / 480);
+  height:auto;
+  transform:translateY(calc(var(--ox-width) * 66 / 480));
+}
 .oxr-menu{display:flex;gap:clamp(18px,3.1vw,45px);align-items:center}
 .oxr-menu a,.oxr-end a{font:500 15px/1.3 var(--ox-sans);text-decoration:none;display:inline-block;padding:9px 0}
 .oxr-menu a[aria-current]{box-shadow:inset 0 -2px var(--ox-rust);color:var(--ox-rust)}
@@ -18,13 +25,14 @@ a.oxr-logo{display:inline-flex;align-items:center;gap:11px;text-decoration:none;
 .oxr-end .oxr-menu{gap:18px}
 .oxr-end a{font-size:14px}
 .oxr-end .oxr-logo{gap:8px}
-.oxr-end .oxr-bull{width:39px}
+.oxr-end .oxr-bull{width:39px;margin-top:-2px}
 .oxr-imprint{display:flex;gap:20px;align-items:center}
 .oxr-meta,.oxr-desk .oxr-meta{font:600 12px/1.35 var(--ox-mono);text-transform:uppercase;color:var(--ox-rust);letter-spacing:.1em}
 @media(max-width:750px){
  .oxr-mast .oxr-shell{min-height:0;gap:0;padding:15px 0 6px}
  .oxr-mast .oxr-menu{width:100%;justify-content:space-between;gap:6px;padding-top:5px}
- .oxr-logo .oxr-bull{width:48px}.oxr-logo .oxr-type{width:126px}
+ .oxr-mast .oxr-logo{--ox-width:48px}
+ .oxr-end .oxr-bull{width:48px}
  .oxr-mast .oxr-menu a{font-size:14px;padding:10px 0}
  .oxr-end .oxr-menu{gap:0 15px;flex-wrap:wrap}.oxr-end .oxr-shell{padding:15px 0 22px;gap:2px}
 }
