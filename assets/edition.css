@@ -7,7 +7,9 @@
 :is(.oxr-mast,.oxr-end,.oxr-desk) :focus-visible{outline:2px solid var(--ox-rust);outline-offset:4px}
 .oxr-shell{margin:auto;width:min(92%,1216px)}
 .oxr-mast .oxr-shell,.oxr-end .oxr-shell{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
-.oxr-mast .oxr-shell{min-height:80px;border-bottom:1.5px solid var(--ox-ink);padding-block:10px}
+/* The first image in the logo ends at the OX baseline. Share this
+   natural baseline with the links, independent of font metrics. */
+.oxr-mast .oxr-shell{align-items:baseline;align-content:center;min-height:80px;border-bottom:1.5px solid var(--ox-ink);padding-block:16px 4px}
 a.oxr-logo{display:inline-flex;align-items:center;gap:11px;text-decoration:none;flex:none}
 /* The cutout X spans y=132..270 on the 480-wide ox. Research's 100-unit
    caps are centered in an 850-wide SVG. Match their scale and centers. */
@@ -20,6 +22,8 @@ a.oxr-logo{display:inline-flex;align-items:center;gap:11px;text-decoration:none;
 }
 .oxr-menu{display:flex;gap:clamp(18px,3.1vw,45px);align-items:center}
 .oxr-menu a,.oxr-end a{font:500 15px/1.3 var(--ox-sans);text-decoration:none;display:inline-block;padding:9px 0}
+.oxr-mast .oxr-menu{align-items:baseline}
+.oxr-mast .oxr-menu a{padding-block:12.5px;white-space:nowrap}
 .oxr-menu a[aria-current]{box-shadow:inset 0 -2px var(--ox-rust);color:var(--ox-rust)}
 .oxr-end .oxr-shell{border-top:1px solid var(--ox-ink);padding:24px 0 32px;font-size:14px}
 .oxr-end .oxr-menu{gap:18px}
@@ -29,12 +33,19 @@ a.oxr-logo{display:inline-flex;align-items:center;gap:11px;text-decoration:none;
 .oxr-imprint{display:flex;gap:20px;align-items:center}
 .oxr-meta,.oxr-desk .oxr-meta{font:600 12px/1.35 var(--ox-mono);text-transform:uppercase;color:var(--ox-rust);letter-spacing:.1em}
 @media(max-width:750px){
- .oxr-mast .oxr-shell{min-height:0;gap:0;padding:15px 0 6px}
- .oxr-mast .oxr-menu{width:100%;justify-content:space-between;gap:6px;padding-top:5px}
+ .oxr-mast .oxr-shell{min-height:68px;gap:0 14px;padding-block:12px 3px}
+ .oxr-mast .oxr-menu{gap:clamp(12px,2.6vw,19px)}
  .oxr-mast .oxr-logo{--ox-width:48px}
  .oxr-end .oxr-bull{width:48px}
- .oxr-mast .oxr-menu a{font-size:14px;padding:10px 0}
+ .oxr-mast .oxr-menu a{font-size:14px;padding:13px 0}
  .oxr-end .oxr-menu{gap:0 15px;flex-wrap:wrap}.oxr-end .oxr-shell{padding:15px 0 22px;gap:2px}
+}
+@media(max-width:560px){
+ /* Keep the contact link by the mark and group the three section links below. */
+ .oxr-mast .oxr-menu{display:contents}
+ .oxr-mast .oxr-logo{order:-2}
+ .oxr-mast .oxr-menu a[href="/contact/"]{order:-1}
+ .oxr-mast .oxr-shell::after{content:"";flex-basis:100%;order:-1}
 }
 @media(max-width:360px){.oxr-menu a,.oxr-mast .oxr-menu a{font-size:13px}}
 @media print{.oxr-menu,.oxr-end,.oxr-desk form,.oxr-action{display:none!important}}
