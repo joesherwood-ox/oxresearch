@@ -20,6 +20,15 @@ FEATURED = "how-a-name-travels"
 UPCOMING = []
 
 STORIES = [
+  {"slug": "child-labor", "title": "Children at work, then and now",
+   "dek": "In 1910 the census counted nearly 2 million working children aged 10 to 15. Federal investigators now find five times as many children working illegally as they did a decade ago.",
+   "tags": "Child labor · History", "date": "December 2026", "cta": "Explore the story",
+   "alt": "Bar chart of minors found employed in violation of federal child labor law, fiscal years 2013 to 2025",
+   "facts": [("18.4%", "of U.S. children aged 10 to 15 were counted as working in 1910"),
+             ("5.2×", "minors found working illegally, fiscal 2025 vs. 2015"),
+             ("19", "states enacted laws weakening child labor protections, 2021–2026")],
+   # Sources for the three facts (not rendered): 1920 Census Vol. IV p. 476 via Gorovitz 1928; DOL WHD child labor data table FY2013–FY2025; EPI state child labor map (Sept. 8, 2026)
+   "fact_sources": ["https://gompers.umd.edu/Census%20data.htm", "https://www.dol.gov/agencies/whd/data/charts/child-labor", "https://www.epi.org/?p=279690"]},
   {"slug": "how-a-name-travels", "title": "Please leave your name.",
    "share_title": "Please Leave Your Name. | A Visual History of Graffiti",
    "dek": "From cave walls to subway cars, the history of leaving a name without permission.",
@@ -86,7 +95,7 @@ def page(path, title, desc, body, current=None, image=None):
 <meta name="apple-mobile-web-app-title" content="Ox Research">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/edition.css?v=4">
+<link rel="stylesheet" href="/assets/edition.css?v=5">
 <link rel="stylesheet" href="/assets/site.css?v=4">
 </head>
 <body id="top">

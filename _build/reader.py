@@ -84,7 +84,7 @@ def story_edition(h,st,nav,year,form,root):
     h=h.replace('<p class="note">Corrections: contact@oxresearch.org.</p>','')
     if 'rel="canonical"' not in h:
         h=h.replace('</head>',f'<link rel="canonical" href="https://oxresearch.org/research/{slug}/">\n</head>',1)
-    h=h.replace('</head>','<link rel="stylesheet" href="/assets/edition.css?v=4"><link rel="stylesheet" href="/assets/article.css?v=4">\n</head>',1)
+    h=h.replace('</head>','<link rel="stylesheet" href="/assets/edition.css?v=5"><link rel="stylesheet" href="/assets/article.css?v=4">\n</head>',1)
     def opened(m):
         attrs=m.group(1)
         anchor='' if 'id=' in attrs else ' id="top"'

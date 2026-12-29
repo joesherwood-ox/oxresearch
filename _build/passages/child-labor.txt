@@ -1,0 +1,88 @@
+Feature · Child labor · History
+Children at work, then and now
+A century ago, the census counted nearly two million working children aged 10 to 15, and reformers spent more than three decades writing them out of the factories. Federal investigators now find more than five times as many children working illegally as they did ten years ago.
+Ox Research · December 2026
+18.4%
+of U.S. children aged 10 to 15 were counted as working in the 1910 census, close to 2 million children. By 1930 the share was 4.7%.
+5.2×
+Minors found employed in violation of federal child labor law rose from 1,012 in fiscal 2015 to 5,272 in fiscal 2025.
+states enacted laws weakening child labor protections from 2021 through 2026, by the Economic Policy Institute's count.
+In August 1910, the photographer Lewis Hine stopped at a cotton mill in North Pownal, Vermont, and photographed a young spinner. Workers told him she was 10. She said she was 12. In his notebook he called her an "anaemic little spinner." Her name was Addie Card.
+Hine was working for the National Child Labor Committee, a reform group founded in 1904. Between 1908 and 1924 he took thousands of photographs for it, of children in mills, mines, canneries, fields and city streets. Addie, he learned, had started at the mill at age 8. Her mother had died when she was small, and she and her older sister Anna were raised by their grandmother. She left school after the fourth grade.
+That year's census put her among close to 2 million American children aged 10 to 15 who were working. This story follows that number down, and then follows a newer count back up.
+Counted
+The census first published national counts of working children in 1880. From then until 1910, about one in six children aged 10 to 15, rising to nearly one in five, was reported as gainfully employed, and the number grew with the population. Most worked on farms; others worked in mills, mines, canneries and city streets.
+Children aged 10 to 15 counted as working, 1880–1930
+Share of all U.S. children aged 10 to 15 reported in gainful occupations, by census year. Select a milestone to place it on the timeline.
+1910
+Sources: U.S. Census Bureau, Fourteenth Census (1920), Vol. IV, as compiled by I. H. Gorovitz,
+Social Service Review
+(1928), for 1880–1920; U.S. Children's Bureau,
+Child Labor: Facts and Figures
+, Publication 197 (rev. 1933), for 1930. The 1910 census was taken in a busy farm season and the 1920 census in winter, so part of the 1910–1920 drop reflects farm work the 1920 count missed.
+View the data table
+Outlawed, slowly
+Economic historians credit most of the decline to rising family incomes, more schooling and new technology; state child labor laws explain only a small part of it. The federal fight was long. Congress passed the Keating-Owen Act in 1916 to bar goods made by children from interstate commerce; the Supreme Court struck it down in 1918 in
+Hammer v. Dagenhart
+. A federal tax on companies using child labor followed and was struck down in 1922. A constitutional amendment passed Congress in 1924 but was never ratified by enough states.
+The rule that lasted came in 1938, with the Fair Labor Standards Act. Today it sets 16 as the basic minimum age for most nonfarm jobs. Children 14 and 15 may work outside school hours in limited jobs: no more than 3 hours on a school day, 18 hours in a school week, and not after 7 p.m. except in summer, when the limit is 9 p.m. No one under 18 may work in the 17 occupations the Labor Department designates as hazardous, among them operating meat slicers, power-driven saws and forklifts.
+By 1930, the census count had fallen to 667,118, or 47 of every 1,000 children aged 10 to 15.
+Found
+There is no census of illegal child labor today. The closest measure is what federal investigators find. The Labor Department's Wage and Hour Division reports, for each fiscal year, how many cases turned up child labor violations and how many minors were employed in violation of the law.
+Minors found employed in violation of federal child labor law
+Minors employed in violation, by federal fiscal year (October to September)
+FY 2025
+Source: U.S. Department of Labor, Wage and Hour Division, "Child Labor" enforcement data, fiscal years 2013–2025. These are violations found in investigations, not an estimate of how many children work illegally; they rise and fall with where and how often investigators look. Penalties are in current dollars; federal maximums are adjusted for inflation each year.
+View the data table
+From a low of 1,012 in fiscal 2015, the count rose to 5,792 in fiscal 2023 and stood at 5,272 in fiscal 2025, more than five times the 2015 level. The number of children found per case climbed too, from 2 to 5 or 6. Penalties grew faster: $1.4 million in 2015, $8.0 million in 2023 and $37.2 million in 2025.
+The fiscal 2023 total includes the case that drew the most attention. In February 2023 the department announced that a sanitation contractor, Packers Sanitation Services, had employed at least 102 children aged 13 to 17 on overnight shifts at 13 meat processing plants in eight states. The children cleaned back saws, brisket saws and head splitters with hazardous chemicals, and at least three were injured. The company paid $1.5 million in penalties, $15,138 per child, the maximum the law then allowed. That year, investigators cited 809 violations of the rule barring minors from meat processing machines, up from 99 the year before.
+Where children are found
+Most violations are found not in slaughterhouses but in restaurants, hotels and other food and lodging businesses. In September 2026, the Government Accountability Office reviewed 44,857 violations found in fiscal years 2015 through 2025.
+Child labor violations by industry, fiscal years 2015–2025
+Share of the 44,857 violations the Wage and Hour Division found
+Source: U.S. Government Accountability Office,
+Child Labor: DOL Action Needed to Better Protect Working Children
+, GAO-26-107722, September 2026. "All other industries" is the remainder, calculated by Ox Research.
+Accommodation and food services accounted for 62 percent of violations. Fifty-nine percent involved employers scheduling 14- and 15-year-olds for longer or later hours than the law permits. About 18 percent involved the hazardous-occupation rules. GAO also counted 260 work-related deaths of children under 18 from 2013 through 2023, about 24 a year; of the 109 with an industry recorded, 75 percent were in agriculture, where federal rules for children are looser.
+The report found that the Wage and Hour Division "had been operating with a smaller investigative workforce" in recent years. A smaller staff finding more children suggests the rise is not only the product of more investigating, though the data alone cannot settle that.
+The rules are moving
+At the same time, states have been rewriting their own rules. By the Economic Policy Institute's count, 19 states enacted laws weakening child labor protections from 2021 through 2026, five of them in 2026. Laws enacted in 2026 include longer permitted hours for teens in work-based learning in Washington, fewer limits on hazardous work for youth apprentices in West Virginia, and the end of Indiana's youth employment registration system. Where state and federal rules both apply, employers must follow the stricter one.
+The human story
+Addie Card, after the mill
+Addie married at 17, in 1915, and the 1920 census still listed her working at the North Pownal mill. She later lived in mill towns and cities in upstate New York, and took the name Pat. She lived into her 90s and died in 1993. In 1998 the U.S. Postal Service put Hine's photograph of her on a 32-cent stamp about child labor reform. No one could find her when the stamp was issued.
+The novelist Elizabeth Winthrop identified her from the 1910 census after finishing a novel inspired by the photograph, and the researcher Joe Manning traced her family. Her relatives had never seen the picture. Manning went on to identify hundreds of the children in Hine's photographs. The Library of Congress holds more than 5,000 of them.
+Age 8
+when Addie started at the mill
+1,990,225
+children 10 to 15 counted as working in 1910
+5,272
+minors found working illegally in fiscal 2025
+Addie was one of the children the 1910 census counted. The children in today's figures are mostly uncounted, except when an investigator finds them.
+Methods and sources
+Census counts, 1880–1930.
+Children aged 10 to 15 reported in gainful occupations, from the U.S. Census Bureau's 1920 report
+Children in Gainful Occupations at the Fourteenth Census
+(Vol. IV, ch. V), as tabulated by I. H. Gorovitz, "Some Aspects of the Child Labor Problem,"
+Social Service Review
+2(4), 1928, and reproduced by the Samuel Gompers Papers, University of Maryland; 1930 from U.S. Children's Bureau,
+Child Labor: Facts and Figures
+, Publication No. 197 (revised 1933), table 1 (235,328 aged 10 to 13 plus 431,790 aged 14 and 15). Census figures exclude children under 10, and the 1920 count, taken in winter, misses much seasonal farm work (Gompers Papers note). Percentages are as published.
+Enforcement data.
+U.S. Department of Labor, Wage and Hour Division, "Child Labor" data table, fiscal years 2013–2025 (dol.gov/agencies/whd/data/charts/child-labor). The ratio 5.2 is 5,272 ÷ 1,012. Violations depend on enforcement choices, staffing and complaints, so they are a floor, not a prevalence estimate.
+Packers Sanitation Services.
+U.S. Department of Labor news release 23-325-NAT, February 17, 2023. The children are not named in the public record and are not named here.
+Industry and fatality figures.
+U.S. Government Accountability Office, GAO-26-107722, released September 29, 2026, analyzing WHD case data for fiscal years 2015–2025 and BLS Census of Fatal Occupational Injuries data for 2013–2023.
+Federal rules.
+U.S. Department of Labor, Wage and Hour Division, Fact Sheet #43, Child Labor Provisions for Nonagricultural Occupations under the FLSA.
+Law history, farm work and causes of the decline.
+Robert Whaples, "Child Labor in the United States," EH.Net Encyclopedia (2005).
+State laws.
+Economic Policy Institute, "Five states enacted bills to weaken child labor protections in 2026: Nineteen states have enacted rollbacks since 2021," map updated September 8, 2026; Nina Mast, EPI, June 2, 2026.
+Addie Card.
+Lewis Hine, "Addie Card, 12 years old. Spinner in cotton mill, North Pownal, Vermont," 1910 (National Gallery of Art; Library of Congress, National Child Labor Committee collection); Elizabeth Winthrop, "Through the Mill,"
+Smithsonian
+magazine (notebook caption, start at age 8, family); Library of Congress blog on Joe Manning's research (left school after fourth grade; Hine's work for the NCLC, 1908–1924); VTDigger, "Then Again: Finding Addie," August 18, 2024 (ages given to Hine, 1920 census, marriage at 17 in 1915, death in 1993, 1998 stamp). Accounts differ on her age at death (94 or 95), so we do not state it.
+Corrections: contact@oxresearch.org.
+
+Links

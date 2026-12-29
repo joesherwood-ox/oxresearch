@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Children at work, then and now · Ox Research</title>
+<meta name="description" content="In 1910 the census counted nearly 2 million working children aged 10 to 15. The share fell over the next two decades. Federal investigators now find five times as many children working illegally as they did a decade ago.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+{{CSS}}
+.mile{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.mile button{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;min-height:38px;cursor:pointer}
+.mile button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.hbar{display:grid;grid-template-columns:minmax(120px,240px) 1fr;gap:8px 14px;align-items:center;font-size:15px}
+.hbar .track{height:26px;background:var(--grid);border-radius:4px;position:relative}
+.hbar .fill{height:100%;border-radius:4px;background:var(--bar)}
+.hbar .fill.hi{background:var(--hi)}
+.hbar .val{position:absolute;left:8px;top:2px;font-weight:600;font-variant-numeric:tabular-nums;font-size:14px}
+.hbar .fill.hi + .val{color:#1b1205}
+@media (prefers-color-scheme:dark){.hbar .fill.hi + .val{color:#1b1205}}
+@media(max-width:600px){.hbar{grid-template-columns:1fr}.hbar .lab{margin-top:6px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wide">
+    <div class="kicker">Feature · Child labor · History</div>
+    <h1>Children at work, then and now</h1>
+    <p class="dek">A century ago, the census counted nearly two million working children aged 10 to 15, and reformers spent more than three decades writing them out of the factories. Federal investigators now find more than five times as many children working illegally as they did ten years ago.</p>
+    <p class="by">Ox Research · December 2026</p>
+  </div>
+</header>
+
+<div class="wide">
+  <div class="findings" role="list">
+    <div class="finding" role="listitem"><b>18.4%</b><span>of U.S. children aged 10 to 15 were counted as working in the 1910 census, close to 2 million children. By 1930 the share was 4.7%.</span></div>
+    <div class="finding" role="listitem"><b>5.2×</b><span>Minors found employed in violation of federal child labor law rose from 1,012 in fiscal 2015 to 5,272 in fiscal 2025.</span></div>
+    <div class="finding" role="listitem"><b>19</b><span>states enacted laws weakening child labor protections from 2021 through 2026, by the Economic Policy Institute's count.</span></div>
+  </div>
+</div>
+
+<article>
+<div class="col">
+<p class="lede">In August 1910, the photographer Lewis Hine stopped at a cotton mill in North Pownal, Vermont, and photographed a young spinner. Workers told him she was 10. She said she was 12. In his notebook he called her an "anaemic little spinner." Her name was Addie Card.</p>
+<p>Hine was working for the National Child Labor Committee, a reform group founded in 1904. Between 1908 and 1924 he took thousands of photographs for it, of children in mills, mines, canneries, fields and city streets. Addie, he learned, had started at the mill at age 8. Her mother had died when she was small, and she and her older sister Anna were raised by their grandmother. She left school after the fourth grade.</p>
+<p>That year's census put her among close to 2 million American children aged 10 to 15 who were working. This story follows that number down, and then follows a newer count back up.</p>
+
+<h2>Counted</h2>
+<p>The census first published national counts of working children in 1880. From then until 1910, about one in six children aged 10 to 15, rising to nearly one in five, was reported as gainfully employed, and the number grew with the population. Most worked on farms; others worked in mills, mines, canneries and city streets.</p>
+</div>
+
+<div class="wide fig" id="then">
+  <p class="t">Children aged 10 to 15 counted as working, 1880–1930</p>
+  <p class="s">Share of all U.S. children aged 10 to 15 reported in gainful occupations, by census year. Select a milestone to place it on the timeline.</p>
+  <div class="plot" id="cplot"></div>
+  <div class="mile" id="miles" role="group" aria-label="Child labor law milestones"></div>
+  <div class="yearbox" aria-live="polite"><div class="y" id="cy">1910</div><div class="v" id="cv"></div><div class="e" id="ce"></div></div>
+  <p class="src">Sources: U.S. Census Bureau, Fourteenth Census (1920), Vol. IV, as compiled by I. H. Gorovitz, <em>Social Service Review</em> (1928), for 1880–1920; U.S. Children's Bureau, <em>Child Labor: Facts and Figures</em>, Publication 197 (rev. 1933), for 1930. The 1910 census was taken in a busy farm season and the 1920 census in winter, so part of the 1910–1920 drop reflects farm work the 1920 count missed.</p>
+  <details class="data"><summary>View the data table</summary><div class="tw"><table id="ctable"></table></div></details>
+</div>
+
+<div class="col">
+<h2>Outlawed, slowly</h2>
+<p>Economic historians credit most of the decline to rising family incomes, more schooling and new technology; state child labor laws explain only a small part of it. The federal fight was long. Congress passed the Keating-Owen Act in 1916 to bar goods made by children from interstate commerce; the Supreme Court struck it down in 1918 in <em>Hammer v. Dagenhart</em>. A federal tax on companies using child labor followed and was struck down in 1922. A constitutional amendment passed Congress in 1924 but was never ratified by enough states.</p>
+<p>The rule that lasted came in 1938, with the Fair Labor Standards Act. Today it sets 16 as the basic minimum age for most nonfarm jobs. Children 14 and 15 may work outside school hours in limited jobs: no more than 3 hours on a school day, 18 hours in a school week, and not after 7 p.m. except in summer, when the limit is 9 p.m. No one under 18 may work in the 17 occupations the Labor Department designates as hazardous, among them operating meat slicers, power-driven saws and forklifts.</p>
+<p>By 1930, the census count had fallen to 667,118, or 47 of every 1,000 children aged 10 to 15.</p>
+
+<h2>Found</h2>
+<p>There is no census of illegal child labor today. The closest measure is what federal investigators find. The Labor Department's Wage and Hour Division reports, for each fiscal year, how many cases turned up child labor violations and how many minors were employed in violation of the law.</p>
+</div>
+
+<div class="wide fig" id="now">
+  <p class="t">Minors found employed in violation of federal child labor law</p>
+  <p class="s" id="nsub">Minors employed in violation, by federal fiscal year (October to September)</p>
+  <div class="ctrls">
+    <div class="seg" role="group" aria-label="Measure">
+      <button type="button" data-m="minors" aria-pressed="true">All violations</button>
+      <button type="button" data-m="haz" aria-pressed="false">Hazardous jobs</button>
+      <button type="button" data-m="pen" aria-pressed="false">Penalties</button>
+    </div>
+    <button type="button" class="play" id="nplay" aria-label="Play the years">▶ Play</button>
+  </div>
+  <div class="plot" id="nplot"></div>
+  <div class="yearbox" aria-live="polite"><div class="y" id="ny">FY 2025</div><div class="v" id="nv"></div><div class="e" id="ne"></div></div>
+  <p class="src">Source: U.S. Department of Labor, Wage and Hour Division, "Child Labor" enforcement data, fiscal years 2013–2025. These are violations found in investigations, not an estimate of how many children work illegally; they rise and fall with where and how often investigators look. Penalties are in current dollars; federal maximums are adjusted for inflation each year.</p>
+  <details class="data"><summary>View the data table</summary><div class="tw"><table id="ntable"></table></div></details>
+</div>
+
+<div class="col">
+<p>From a low of 1,012 in fiscal 2015, the count rose to 5,792 in fiscal 2023 and stood at 5,272 in fiscal 2025, more than five times the 2015 level. The number of children found per case climbed too, from 2 to 5 or 6. Penalties grew faster: $1.4 million in 2015, $8.0 million in 2023 and $37.2 million in 2025.</p>
+<p>The fiscal 2023 total includes the case that drew the most attention. In February 2023 the department announced that a sanitation contractor, Packers Sanitation Services, had employed at least 102 children aged 13 to 17 on overnight shifts at 13 meat processing plants in eight states. The children cleaned back saws, brisket saws and head splitters with hazardous chemicals, and at least three were injured. The company paid $1.5 million in penalties, $15,138 per child, the maximum the law then allowed. That year, investigators cited 809 violations of the rule barring minors from meat processing machines, up from 99 the year before.</p>
+
+<h2>Where children are found</h2>
+<p>Most violations are found not in slaughterhouses but in restaurants, hotels and other food and lodging businesses. In September 2026, the Government Accountability Office reviewed 44,857 violations found in fiscal years 2015 through 2025.</p>
+</div>
+
+<div class="wide fig" id="ind" style="max-width:860px">
+  <p class="t">Child labor violations by industry, fiscal years 2015–2025</p>
+  <p class="s">Share of the 44,857 violations the Wage and Hour Division found</p>
+  <div class="hbar" id="hbars"></div>
+  <p class="src">Source: U.S. Government Accountability Office, <em>Child Labor: DOL Action Needed to Better Protect Working Children</em>, GAO-26-107722, September 2026. "All other industries" is the remainder, calculated by Ox Research.</p>
+</div>
+
+<div class="col">
+<p>Accommodation and food services accounted for 62 percent of violations. Fifty-nine percent involved employers scheduling 14- and 15-year-olds for longer or later hours than the law permits. About 18 percent involved the hazardous-occupation rules. GAO also counted 260 work-related deaths of children under 18 from 2013 through 2023, about 24 a year; of the 109 with an industry recorded, 75 percent were in agriculture, where federal rules for children are looser.</p>
+<p>The report found that the Wage and Hour Division "had been operating with a smaller investigative workforce" in recent years. A smaller staff finding more children suggests the rise is not only the product of more investigating, though the data alone cannot settle that.</p>
+
+<h2>The rules are moving</h2>
+<p>At the same time, states have been rewriting their own rules. By the Economic Policy Institute's count, 19 states enacted laws weakening child labor protections from 2021 through 2026, five of them in 2026. Laws enacted in 2026 include longer permitted hours for teens in work-based learning in Washington, fewer limits on hazardous work for youth apprentices in West Virginia, and the end of Indiana's youth employment registration system. Where state and federal rules both apply, employers must follow the stricter one.</p>
+
+<div class="story-box">
+  <div class="kicker">The human story</div>
+  <h3>Addie Card, after the mill</h3>
+  <p>Addie married at 17, in 1915, and the 1920 census still listed her working at the North Pownal mill. She later lived in mill towns and cities in upstate New York, and took the name Pat. She lived into her 90s and died in 1993. In 1998 the U.S. Postal Service put Hine's photograph of her on a 32-cent stamp about child labor reform. No one could find her when the stamp was issued.</p>
+  <p>The novelist Elizabeth Winthrop identified her from the 1910 census after finishing a novel inspired by the photograph, and the researcher Joe Manning traced her family. Her relatives had never seen the picture. Manning went on to identify hundreds of the children in Hine's photographs. The Library of Congress holds more than 5,000 of them.</p>
+  <div class="stat-row">
+    <div><b>Age 8</b><span>when Addie started at the mill</span></div>
+    <div><b>1,990,225</b><span>children 10 to 15 counted as working in 1910</span></div>
+    <div><b>5,272</b><span>minors found working illegally in fiscal 2025</span></div>
+  </div>
+</div>
+
+<p>Addie was one of the children the 1910 census counted. The children in today's figures are mostly uncounted, except when an investigator finds them.</p>
+</div>
+
+<div class="col methods">
+<h2>Methods and sources</h2>
+<ul>
+<li><b>Census counts, 1880–1930.</b> Children aged 10 to 15 reported in gainful occupations, from the U.S. Census Bureau's 1920 report <em>Children in Gainful Occupations at the Fourteenth Census</em> (Vol. IV, ch. V), as tabulated by I. H. Gorovitz, "Some Aspects of the Child Labor Problem," <em>Social Service Review</em> 2(4), 1928, and reproduced by the Samuel Gompers Papers, University of Maryland; 1930 from U.S. Children's Bureau, <em>Child Labor: Facts and Figures</em>, Publication No. 197 (revised 1933), table 1 (235,328 aged 10 to 13 plus 431,790 aged 14 and 15). Census figures exclude children under 10, and the 1920 count, taken in winter, misses much seasonal farm work (Gompers Papers note). Percentages are as published.</li>
+<li><b>Enforcement data.</b> U.S. Department of Labor, Wage and Hour Division, "Child Labor" data table, fiscal years 2013–2025 (dol.gov/agencies/whd/data/charts/child-labor). The ratio 5.2 is 5,272 ÷ 1,012. Violations depend on enforcement choices, staffing and complaints, so they are a floor, not a prevalence estimate.</li>
+<li><b>Packers Sanitation Services.</b> U.S. Department of Labor news release 23-325-NAT, February 17, 2023. The children are not named in the public record and are not named here.</li>
+<li><b>Industry and fatality figures.</b> U.S. Government Accountability Office, GAO-26-107722, released September 29, 2026, analyzing WHD case data for fiscal years 2015–2025 and BLS Census of Fatal Occupational Injuries data for 2013–2023.</li>
+<li><b>Federal rules.</b> U.S. Department of Labor, Wage and Hour Division, Fact Sheet #43, Child Labor Provisions for Nonagricultural Occupations under the FLSA.</li>
+<li><b>Law history, farm work and causes of the decline.</b> Robert Whaples, "Child Labor in the United States," EH.Net Encyclopedia (2005).</li>
+<li><b>State laws.</b> Economic Policy Institute, "Five states enacted bills to weaken child labor protections in 2026: Nineteen states have enacted rollbacks since 2021," map updated September 8, 2026; Nina Mast, EPI, June 2, 2026.</li>
+<li><b>Addie Card.</b> Lewis Hine, "Addie Card, 12 years old. Spinner in cotton mill, North Pownal, Vermont," 1910 (National Gallery of Art; Library of Congress, National Child Labor Committee collection); Elizabeth Winthrop, "Through the Mill," <em>Smithsonian</em> magazine (notebook caption, start at age 8, family); Library of Congress blog on Joe Manning's research (left school after fourth grade; Hine's work for the NCLC, 1908–1924); VTDigger, "Then Again: Finding Addie," August 18, 2024 (ages given to Hine, 1920 census, marriage at 17 in 1915, death in 1993, 1998 stamp). Accounts differ on her age at death (94 or 95), so we do not state it.</li>
+</ul>
+<p class="note">Corrections: contact@oxresearch.org.</p>
+</div>
+</article>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(()=>{
+{{HELPERS}}
+/* ---------- THEN: census ---------- */
+const CEN=[[1880,16.8,1118356],[1890,18.1,1503771],[1900,18.2,1750178],[1910,18.4,1990225],[1920,8.5,1060858],[1930,4.7,667118]];
+const MILES=[[1904,"<strong>1904 · National Child Labor Committee founded.</strong> The reform group later hires Lewis Hine to document working children."],
+ [1908,"<strong>1908 · Hine starts photographing for the NCLC.</strong> Over 16 years he takes thousands of pictures of working children."],
+ [1910,"<strong>1910 · Addie Card photographed.</strong> The census that year counts 1,990,225 working children aged 10 to 15, or 18.4%."],
+ [1916,"<strong>1916 · Keating-Owen Act.</strong> Congress bars goods made by children from interstate commerce."],
+ [1918,"<strong>1918 · Hammer v. Dagenhart.</strong> The Supreme Court strikes down the Keating-Owen Act."],
+ [1922,"<strong>1922 · Bailey v. Drexel Furniture.</strong> The Court strikes down a federal tax on companies that employ children."],
+ [1924,"<strong>1924 · Child Labor Amendment.</strong> Congress passes a constitutional amendment; not enough states ratify it."],
+ [1938,"<strong>1938 · Fair Labor Standards Act.</strong> Federal minimum ages: 16 for most jobs, 18 for hazardous work, limited hours at 14 and 15."]];
+let cy=1910;
+const cplot=document.getElementById("cplot");
+function drawThen(){
+  const W=Math.max(320,cplot.clientWidth),H=Math.round(Math.min(360,Math.max(250,W*0.38)));
+  const m={l:40,r:12,t:26,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b,X0=1875,X1=1941,max=20;
+  const x=t=>m.l+(t-X0)/(X1-X0)*iw,y=v=>m.t+ih-v/max*ih,bw=Math.max(14,iw/(X1-X0)*5.2);
+  cplot.innerHTML="";const s=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Bar chart: share of children aged 10 to 15 counted as working was 16.8% in 1880, 18.1% in 1890, 18.2% in 1900, 18.4% in 1910, 8.5% in 1920 and 4.7% in 1930."},cplot);
+  for(const t of[0,5,10,15,20]){el("line",{x1:m.l,x2:W-m.r,y1:y(t),y2:y(t),stroke:css("--grid")},s);const tx=el("text",{x:m.l-8,y:y(t)+4,"text-anchor":"end","font-size":12,fill:css("--muted")},s);tx.textContent=t+"%"}
+  for(const[my]of MILES){const on=my===cy;el("line",{x1:x(my),x2:x(my),y1:m.t-6,y2:m.t+ih,stroke:on?css("--accent"):css("--line"),"stroke-dasharray":on?"none":"2 4","stroke-width":on?2:1},s);
+    if(on){const tx=el("text",{x:Math.min(x(my),W-m.r-4),y:m.t-10,"text-anchor":x(my)>W-60?"end":"middle","font-size":12,"font-weight":700,fill:css("--accent-ink")},s);tx.textContent=my}}
+  for(const[yr,p,n]of CEN){const hi=yr===1910,x0=x(yr)-bw/2,h=y(0)-y(p);
+    const b=el("path",{d:`M${x0},${y(0)}v-${h-3}a3,3 0 0 1 3,-3h${bw-6}a3,3 0 0 1 3,3v${h-3}z`,fill:hi?css("--hi"):css("--bar")},s);
+    const v=el("text",{x:x(yr),y:y(p)-6,"text-anchor":"middle","font-size":12.5,"font-weight":hi?700:500,fill:css("--ink"),stroke:css("--bg"),"stroke-width":4,"paint-order":"stroke"},s);v.textContent=fmt(p)+"%";
+    const l=el("text",{x:x(yr),y:H-8,"text-anchor":"middle","font-size":12,fill:css("--muted")},s);l.textContent=yr;
+    b.addEventListener("pointermove",ev=>{const R=s.getBoundingClientRect();showTip(cplot,`<b>${yr}</b><br>${fmt(p)}% of children 10–15<br><span class="k">Counted working:</span> <b>${n.toLocaleString("en-US")}</b>`,ev.clientX-R.left,ev.clientY-R.top)});
+    b.addEventListener("pointerleave",hideTip);}
+  const t38=el("text",{x:x(1938),y:H-8,"text-anchor":"middle","font-size":12,fill:css("--muted")},s);t38.textContent=W<480?"’38":"1938";
+  const ev=MILES.find(e=>e[0]===cy);document.getElementById("cy").textContent=cy;
+  const near=[...CEN].reverse().find(c=>c[0]<=cy)||CEN[0];
+  document.getElementById("cv").innerHTML=`Census ${near[0]}: <b>${fmt(near[1])}%</b> of children 10–15, <b>${near[2].toLocaleString("en-US")}</b> children`;
+  document.getElementById("ce").innerHTML=ev?ev[1]:"";
+  document.querySelectorAll("#miles button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.y===cy));
+}
+const miles=document.getElementById("miles");
+for(const[my]of MILES){const b=document.createElement("button");b.type="button";b.dataset.y=my;b.textContent=my;b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>{cy=my;drawThen()});miles.appendChild(b)}
+table("ctable",["Census year","Children 10–15 counted as working","Share of all children 10–15"],CEN.map(c=>[c[0],c[2].toLocaleString("en-US"),fmt(c[1])+"%"]));
+
+/* ---------- NOW: WHD enforcement ---------- */
+const FY=[[2013,704,1393,520,1977597],[2014,591,1163,462,1500684],[2015,542,1012,355,1391821],[2016,633,1756,486,1901176],[2017,748,1609,491,1963499],[2018,853,2299,596,2690650],[2019,858,3073,544,3183584],[2020,851,3395,633,3578081],[2021,747,2819,545,3262796],[2022,835,3876,688,4386205],[2023,955,5792,502,8039728],[2024,736,4030,365,15164150],[2025,976,5272,773,37215327]];
+const M={minors:{i:2,sub:"Minors employed in violation, by federal fiscal year (October to September)",lab:"minors employed in violation",f:v=>v.toLocaleString("en-US"),ax:v=>v>=1000?(v/1000)+"k":v},
+ haz:{i:3,sub:"Minors employed in violation of hazardous-occupation rules, by fiscal year",lab:"minors in hazardous-occupation violations",f:v=>v.toLocaleString("en-US"),ax:v=>v},
+ pen:{i:4,sub:"Child labor civil money penalties, current dollars, by fiscal year",lab:"in child labor penalties",f:v=>"$"+fmt(v/1e6,1)+" million",ax:v=>"$"+(v/1e6)+"M"}};
+const NOTE={2013:"The series begins. Investigators find 1,393 minors employed illegally in 704 cases.",
+ 2015:"<strong>The low point.</strong> 1,012 minors in 542 cases, about 2 children per case.",
+ 2018:"Minors found per case reach 3; the count passes 2,000.",
+ 2019:"The count passes 3,000, triple the 2015 level.",
+ 2022:"3,876 minors, then the highest in the series. Penalties pass $4 million.",
+ 2023:"<strong>The peak.</strong> 5,792 minors. The year includes the Packers Sanitation Services case: at least 102 children aged 13 to 17 cleaning meat plants overnight. Citations for minors on meat processing machines jump from 99 to 809.",
+ 2024:"The count falls to 4,030, still about four times the 2015 level. Penalties pass $15 million.",
+ 2025:"<strong>5,272 minors</strong>, 5.2 times the 2015 count, in 976 cases. Penalties reach $37.2 million, the most in the series."};
+let mode="minors",ny=2025,ntimer=null;
+const nplot=document.getElementById("nplot");
+function drawNow(){
+  const W=Math.max(320,nplot.clientWidth),H=Math.round(Math.min(400,Math.max(260,W*0.42)));
+  const m={l:W<480?40:52,r:10,t:26,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b,mm=M[mode];
+  const vals=FY.map(d=>d[mm.i]),max=nice(Math.max(...vals)*1.08),y=v=>m.t+ih-v/max*ih,bw=iw/FY.length,gap=Math.max(4,bw*.24);
+  nplot.innerHTML="";const s=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Bar chart of "+mm.sub+": "+FY.map(d=>d[0]+" "+mm.f(d[mm.i])).join(", ")},nplot);
+  for(const t of ticks(max,4)){el("line",{x1:m.l,x2:W-m.r,y1:y(t),y2:y(t),stroke:css("--grid")},s);const tx=el("text",{x:m.l-8,y:y(t)+4,"text-anchor":"end","font-size":12,fill:css("--muted")},s);tx.textContent=mm.ax(t)}
+  FY.forEach((d,i)=>{const v=d[mm.i],x0=m.l+i*bw+gap/2,w=bw-gap,shown=d[0]<=ny,cur=d[0]===ny,h=shown?Math.max(1,y(0)-y(v)):0;
+    if(h>0){const b=el("path",{d:`M${x0},${y(0)}v-${Math.max(0,h-3)}a3,3 0 0 1 3,-3h${Math.max(0,w-6)}a3,3 0 0 1 3,3v${Math.max(0,h-3)}z`,fill:cur||d[0]===2015&&mode==="minors"?css("--hi"):css("--bar"),opacity:!cur&&d[0]===2015&&mode==="minors"?.5:1},s);
+      b.addEventListener("pointermove",ev=>{const R=s.getBoundingClientRect();showTip(nplot,`<b>FY ${d[0]}</b><br>Minors in violation: <b>${d[2].toLocaleString("en-US")}</b><br>Hazardous-job minors: <b>${d[3].toLocaleString("en-US")}</b><br>Cases: <b>${d[1]}</b><br>Penalties: <b>$${fmt(d[4]/1e6,2)}M</b>`,ev.clientX-R.left,ev.clientY-R.top)});
+      b.addEventListener("pointerleave",hideTip);b.addEventListener("click",()=>{stopN();ny=d[0];drawNow()});}
+    if(shown&&(cur||W>=640||d[0]===2015||d[0]===2023)){const tx=el("text",{x:x0+w/2,y:y(v)-6,"text-anchor":"middle","font-size":W<480?10.5:12,"font-weight":cur?700:500,fill:css("--ink")},s);tx.textContent=mode==="pen"?"$"+fmt(v/1e6,v<1e7?1:0)+"M":v.toLocaleString("en-US")}
+    if(W>=520||i%2===0){const l=el("text",{x:x0+w/2,y:H-8,"text-anchor":"middle","font-size":12,fill:css("--muted")},s);l.textContent=W<640?"’"+String(d[0]).slice(2):d[0]}});
+  const d=FY.find(r=>r[0]===ny);document.getElementById("ny").textContent="FY "+ny;
+  document.getElementById("nv").innerHTML=`<b>${mm.f(d[mm.i])}</b> ${mm.lab}`;
+  let note=null;for(const k in NOTE)if(+k<=ny)note=NOTE[k];document.getElementById("ne").innerHTML=note||"";
+  document.getElementById("nsub").textContent=mm.sub;
+}
+document.querySelectorAll("#now .seg button").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.m;document.querySelectorAll("#now .seg button").forEach(q=>q.setAttribute("aria-pressed",q===b));drawNow()}));
+function stopN(){if(ntimer){clearTimeout(ntimer);ntimer=null;const b=document.getElementById("nplay");b.textContent="▶ Play";b.setAttribute("aria-label","Play the years")}}
+document.getElementById("nplay").addEventListener("click",()=>{if(ntimer){stopN();return}
+  const b=document.getElementById("nplay");b.textContent="❚❚ Pause";b.setAttribute("aria-label","Pause");
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;ny=2012;
+  const tick=()=>{if(!ntimer)return;ny+=1;if(ny>2025){ny=2025;stopN();drawNow();return}drawNow();ntimer=setTimeout(tick,reduce?10:(NOTE[ny]?1700:700))};ntimer=setTimeout(tick,0)});
+table("ntable",["Fiscal year","Cases with violations","Minors in violation","Minors in hazardous-occupation violations","Penalties"],FY.map(d=>[d[0],d[1].toLocaleString("en-US"),d[2].toLocaleString("en-US"),d[3].toLocaleString("en-US"),"$"+d[4].toLocaleString("en-US")]));
+
+/* ---------- Industries ---------- */
+const IND=[["Accommodation and food services",62,true],["Arts, entertainment and recreation",9],["Retail trade",9],["All other industries",20]];
+document.getElementById("hbars").innerHTML=IND.map(r=>`<div class="lab">${r[0]}</div><div class="track"><div class="fill${r[2]?" hi":""}" style="width:${r[1]}%"></div><span class="val">${r[1]}%</span></div>`).join("");
+
+function drawAll(){drawThen();drawNow()}
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(drawAll,120)});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",drawAll);
+document.fonts&&document.fonts.ready.then(drawAll);drawAll();
+})();
+</script>
+</body>
+</html>
