@@ -207,6 +207,20 @@ f"""<section class="section"><div class="wrap grid2" style="align-items:start">
 <p class="muted">We also conduct research on request. We design methods to fit your question, your goals and the nature of what you're asking, then report what we find. We don't make recommendations. The decisions stay with you, made with a fuller understanding of working conditions and people.</p>
 <p class="muted">Write to <a href="mailto:{EMAIL}?subject=Research%20inquiry">{EMAIL}</a>.</p></div></div></section>""", "/contact/")
 
+# Stories in review on a story/<slug> branch. Built to /research/<slug>/ for the preview but not listed
+# anywhere on the site. On publish, the desk run moves the entry into STORIES.
+DRAFTS = [
+  {"slug": "heat-deaths", "title": "Working in the heat",
+   "dek": "Recorded deaths from heat on the job have risen since the 1990s, faster than the workforce has grown. In 2024, half of them were construction workers.",
+   "tags": "Work safety · Climate", "date": "January 2027", "cta": "Read the brief",
+   "alt": "Column chart of U.S. workers who died from environmental heat on the job, 1992 to 2024, with construction highlighted",
+   "facts": [("45 a year", "U.S. workers recorded as dying from heat on the job, 2017–2024, vs. 26 in 1992–1999"),
+             ("~40%", "higher heat-death rate per million employed, 2017–2024 vs. 1992–1999"),
+             ("24 of 48", "2024 workplace heat deaths were in construction, the most for the industry in any year with a published count")],
+   # Sources for the three facts (not rendered): EPA fig. 1 / BLS CFOI; BLS CPS table 1 (Ox Research calc.); BLS CFOI table A-9 2024
+   "fact_sources": ["https://www.bls.gov/iif/fatal-injuries-tables/fatal-occupational-injuries-table-a-9-2024.htm", "https://www.bls.gov/cps/data/aa2024/cpsaat01.htm", "https://www.bls.gov/iif/fatal-injuries-tables/fatal-occupational-injuries-table-a-9-2024.htm"]},
+]
+
 # ---------- REDIRECT STUBS for old URLs ----------
 OLD = {"work/index.html": "/contact/", "services.html": "/contact/", "products.html": "/contact/", "courses.html": "/", "research.html": "/research/",
        "surveys.html": "/tools/", "about.html": "/about/", "contact.html": "/contact/"}
@@ -215,7 +229,7 @@ for old, new in OLD.items():
     (ROOT / old).write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{new}"><meta http-equiv="refresh" content="0; url={new}"></head><body><a href="{new}">This page has moved.</a></body></html>\n')
 
 # ---------- STORIES: apply the shared masthead, reader desk and share tags ----------
-for st in STORIES:
+for st in STORIES + DRAFTS:
     src = ROOT / "_build" / "stories" / f"{st['slug']}.html"
     if not src.exists():
         continue

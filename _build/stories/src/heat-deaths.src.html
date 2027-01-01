@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working in the heat · Ox Research</title>
+<meta name="description" content="Recorded deaths from heat on the job in the U.S. have risen since the 1990s, faster than the workforce. In 2024, half were construction workers.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+{{CSS}}
+.legend i.sq{width:12px;height:12px;border-radius:2px}
+.fig{--emph:#161759}@media (prefers-color-scheme:dark){.fig{--emph:#8e90d8}}
+.badge{display:inline-block;font:600 12px/1 Inter,sans-serif;letter-spacing:.3px;text-transform:uppercase;padding:4px 7px;border-radius:4px;background:var(--tint);color:var(--muted);margin-right:6px;vertical-align:1px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wide">
+    <div class="kicker">Brief · Work safety · Climate</div>
+    <h1>Working in the heat</h1>
+    <p class="dek">Recorded deaths from heat on the job have risen since the 1990s, faster than the workforce has grown. In 2024, half of them were construction workers.</p>
+    <p class="by">Ox Research · January 2027</p>
+  </div>
+</header>
+
+<div class="wide">
+  <div class="findings" role="list">
+    <div class="finding" role="listitem"><b>45 a year</b><span>U.S. workers recorded as dying from environmental heat on the job, 2017–2024 average. In 1992–1999 the average was 26.</span></div>
+    <div class="finding" role="listitem"><b>About 40% higher</b><span>Heat deaths per million employed people, 2017–2024 vs. 1992–1999, after allowing for a larger workforce.</span></div>
+    <div class="finding" role="listitem"><b>24 of 48</b><span>2024 heat deaths were in construction, the most for that industry in any year with a published count since national counts began in 1992.</span></div>
+  </div>
+</div>
+
+<article>
+<div class="col">
+<p class="lede">From 1992 through 2024, the federal Census of Fatal Occupational Injuries recorded 1,144 workers who died from exposure to environmental heat. In the 1990s the toll averaged about 26 a year. From 2017 through 2024 it averaged 45, with 55 deaths in 2023 and 48 in 2024, the latest year published.</p>
+<p>Some of that rise reflects a larger workforce. Dividing each year's deaths by the number of employed people, we find about 0.20 deaths per million workers in 1992–1999 and 0.29 in 2017–2024, roughly 40 percent higher. Single years swing widely, from 11 deaths in 1992 to 61 in 2011, so we compare eight-year averages.</p>
+</div>
+
+<div class="wide fig" id="heat">
+  <p class="t">Workers who died from environmental heat on the job, 1992–2024</p>
+  <p class="s" id="hsub">Deaths per year. Highlighted: construction. The two dashed lines mark the 1992–1999 and 2017–2024 averages.</p>
+  <div class="ctrls">
+    <div class="seg" role="group" aria-label="Measure">
+      <button type="button" data-m="n" aria-pressed="true">Deaths</button>
+      <button type="button" data-m="r" aria-pressed="false">Per million employed</button>
+    </div>
+  </div>
+  <div class="legend" id="hleg"><span><i class="sq" style="background:var(--hi)"></i>Construction</span><span><i class="sq" style="background:var(--bar)"></i>All other industries</span><span><i class="sq" style="background:repeating-linear-gradient(45deg,var(--bar) 0 3px,transparent 3px 6px)"></i>Industry split not published</span></div>
+  <div class="plot" id="hplot"></div>
+  <p class="src">Sources: U.S. Bureau of Labor Statistics, Census of Fatal Occupational Injuries (CFOI): 1992–2010 as compiled in U.S. EPA, "A Closer Look: Heat-Related Workplace Deaths," figure 1 (June 2024); 2011–2021 from BLS, <em>The Economics Daily</em>, June 5, 2023; 2022–2024 from CFOI table A-9; construction for 2020 and 2023 from CPWR, <em>Heat Injuries and Illnesses among Construction Workers</em> (August 2025). Employment: BLS Current Population Survey, annual averages (table 1). Per-million figures are Ox Research calculations. Coding rules changed in 2011 (dotted line).</p>
+  <details class="data"><summary>View the data table</summary><div class="tw"><table id="htable"></table></div></details>
+</div>
+
+<div class="col">
+<p>Construction carries a large share of the toll. Construction workers are about 7 percent of the workforce, but the industry accounted for 18 of the 55 heat deaths in 2023 and 24 of the 48 in 2024, according to the BLS and the construction research group CPWR. In CPWR's mapped sample of construction heat deaths from 2011 to 2023, 71 percent occurred in June, July or August.</p>
+<p>These are counts of recorded deaths, and they are likely too low. The census counts a death as heat-related only when heat is named in a death certificate, autopsy or other official record, and medical examiners do not use a standard test for heat as a cause. The federal tally for 2025 was due December 16, 2026; the BLS postponed it after a key data source was delayed.</p>
+</div>
+
+<div class="col methods">
+<h2>Methods and sources</h2>
+<ul>
+<li><span class="badge">Administrative record</span><b>Deaths, 1992–2010.</b> CFOI counts with "heat, environmental" as the primary source of injury (OIICS 1.0 code 9362), from EPA's <a href="https://19january2025snapshot.epa.gov/climate-indicators/closer-look-heat-related-workplace-deaths">heat-related workplace deaths indicator</a> and its <a href="https://19january2025snapshot.epa.gov/system/files/other-files/2024-06/workplace-heat-deaths-fig-1.csv">figure data</a>, web update June 2024. EPA reports 986 deaths for 1992–2022 excluding 2020, which BLS did not publish in the table EPA used.</li>
+<li><span class="badge">Administrative record</span><b>Deaths, 2011–2024.</b> CFOI event "exposure to environmental heat" (OIICS 2.01 code 531): 2011–2021 from <a href="https://www.bls.gov/opub/ted/2023/36-work-related-deaths-due-to-environmental-heat-exposure-in-2021.htm">BLS, June 5, 2023</a>; 2022 from <a href="https://www.bls.gov/iif/fatal-injuries-tables/archive/fatal-occupational-injuries-table-a-9-2022.htm">table A-9, 2022</a>; 2023 and 2024 from table A-9 for <a href="https://www.bls.gov/iif/fatal-injuries-tables/fatal-occupational-injuries-table-a-9-2023.htm">2023</a> and <a href="https://www.bls.gov/iif/fatal-injuries-tables/fatal-occupational-injuries-table-a-9-2024.htm">2024</a>. EPA's <a href="https://19january2025snapshot.epa.gov/system/files/documents/2024-06/heat-related-workplace-deaths_documentation.pdf">technical documentation</a> describes the 2011 coding change as a one-to-one match and the event and primary-source measures as nearly identical; where both exist they differ by at most one death a year (2013: 34 by event, 35 by primary source). <b>Support: corroborated</b> for annual counts, which BLS and EPA publish from the same census.</li>
+<li><span class="badge">Administrative record</span><b>Construction.</b> EPA figure data for 1992–2019 and 2021–2022 (2019 not published); CPWR for <a href="https://stacks.cdc.gov/view/cdc/260013">2020 (21) and 2023 (18)</a>; BLS table A-9 for 2022 (17) and 2024 (24, private construction). "Most since 1992" compares 24 with the highest earlier published counts: 18 (2010, 2011, 2023) and 21 (2020). About 7 percent of the workforce and the June–August share (71.4 percent of 126 deaths, 2011–2023, in CPWR's fatality map, which covers about 70 percent of construction deaths at work) are from CPWR. <b>Support: limited</b>: BLS withholds small industry counts, so 2019 is missing and industry is unknown or suppressed for more than one in four deaths in some years.</li>
+<li><span class="badge">Calculation</span><b>Rates and averages.</b> Ox Research divided deaths by employed people aged 16 and older from the <a href="https://www.bls.gov/cps/data/aa2024/cpsaat01.htm">Current Population Survey</a> (annual averages). CFOI also counts some workers CPS does not, such as military personnel (15 of the 359 heat deaths in 2000–2010, per Gubernot and colleagues), and CPS population controls change over time, so the rates are approximate; we did not use hours worked. 1992–1999 averages 25.9 deaths and 0.204 per million; 2017–2024, 45.3 and 0.290 (ratio 1.42). EPA's documentation reports trend lines fitted to 1992–2022 counts and found small but statistically significant increases, while cautioning that year-to-year variation and underreporting make trends hard to judge. <b>Support: limited</b> for the size of the rise.</li>
+<li><span class="badge">Limits</span><b>Undercounting.</b> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4657558">Gubernot, Anderson and Hunting (2015)</a>, analyzing CFOI for 2000–2010, note that heat deaths are likely underreported because CFOI relies on heat being documented as the cause and medical examiners lack standardized criteria. EPA adds that undocumented and short-term workers are likely undercounted. The size of the gap is <b>unknown</b>. The 2025 release notice: <a href="https://www.bls.gov/iif/notices/2026/cfoi-postponement.htm">BLS, November 2026</a>.</li>
+<li><b>Data.</b> The series used here, with sources by year, is in <code>_data/heat-deaths/series.csv</code> in this site's repository. Retrieved January 1, 2027.</li>
+</ul>
+<p class="note">Corrections: contact@oxresearch.org.</p>
+</div>
+</article>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(()=>{
+{{HELPERS}}
+// year, all heat deaths, construction (null = not published), employed (thousands, CPS)
+const D=[[1992,11,7,118492],[1993,23,12,120259],[1994,28,10,123060],[1995,35,9,124900],[1996,18,9,126708],[1997,22,6,129558],[1998,34,9,131463],[1999,36,9,133488],[2000,21,5,136891],[2001,24,11,136933],[2002,40,16,136485],[2003,27,8,137736],[2004,18,8,139252],[2005,47,12,141730],[2006,44,16,144427],[2007,32,16,146047],[2008,27,9,145362],[2009,35,11,139877],[2010,40,18,139064],[2011,61,18,139869],[2012,31,14,142469],[2013,34,12,143929],[2014,18,9,146305],[2015,37,17,148834],[2016,39,11,151436],[2017,32,12,153337],[2018,49,11,155761],[2019,43,null,157538],[2020,56,21,147795],[2021,36,12,152581],[2022,43,17,158291],[2023,55,18,161037],[2024,48,24,161346]];
+const rate=d=>d[1]/d[3]*1000;
+const avg=(a,b,f)=>{const v=D.filter(d=>d[0]>=a&&d[0]<=b).map(f);return v.reduce((s,x)=>s+x,0)/v.length};
+let m="n";const host=document.getElementById("hplot");
+function draw(){
+  const W=Math.max(320,host.clientWidth),narrow=W<640,H=narrow?300:380,mg={l:narrow?34:44,r:narrow?8:12,t:28,b:28};
+  const iw=W-mg.l-mg.r,ih=H-mg.t-mg.b,n=D.length,bw=iw/n,gap=Math.max(1,bw*.18);
+  const val=d=>m==="n"?d[1]:rate(d),max=m==="n"?70:0.45,y=v=>mg.t+ih-v/max*ih;
+  host.innerHTML="";const s=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":(m==="n"?"Column chart of workplace heat deaths per year, 1992 to 2024, rising from an average of 26 a year in 1992–1999 to 45 a year in 2017–2024":"Column chart of workplace heat deaths per million employed people, 1992 to 2024, rising from 0.20 to 0.29 on average")},host);
+  const defs=el("defs",{},s),pat=el("pattern",{id:"hatch",width:6,height:6,patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},defs);
+  el("rect",{width:3,height:6,fill:css("--bar")},pat);
+  for(const t of(m==="n"?[0,10,20,30,40,50,60,70]:[0,.1,.2,.3,.4])){
+    if(narrow&&m==="n"&&t%20)continue;
+    el("line",{x1:mg.l,x2:W-mg.r,y1:y(t),y2:y(t),stroke:css("--grid")},s);
+    const tl=el("text",{x:mg.l-6,y:y(t)+4,"text-anchor":"end","font-size":12,fill:css("--muted")},s);tl.textContent=m==="n"?t:t.toFixed(1)}
+  const x0=i=>mg.l+i*bw+gap/2,w=bw-gap;
+  // 2011 coding change
+  const xi=D.findIndex(d=>d[0]===2011),cx=mg.l+xi*bw;
+  el("line",{x1:cx,x2:cx,y1:mg.t-6,y2:mg.t+ih,stroke:css("--faint"),"stroke-dasharray":"1 3"},s);
+  const ct=el("text",{x:cx+4,y:mg.t-10,"font-size":11,fill:css("--faint")},s);ct.textContent=narrow?"New codes":"Coding change";
+  D.forEach((d,i)=>{const v=val(d),top=y(v),x=x0(i);
+    if(m==="n"){
+      if(d[2]===null){el("rect",{x,y:top,width:w,height:mg.t+ih-top,fill:"url(#hatch)",stroke:css("--bar"),"stroke-width":1},s)}
+      else{el("rect",{x,y:top,width:w,height:y(d[2])-top,fill:css("--bar")},s);el("rect",{x,y:y(d[2]),width:w,height:mg.t+ih-y(d[2]),fill:css("--hi")},s)}
+    }else{const on=d[0]>=2017||d[0]<=1999;el("rect",{x,y:top,width:w,height:mg.t+ih-top,fill:on?getComputedStyle(host).getPropertyValue("--emph").trim():css("--bar"),"fill-opacity":on?.72:1},s)}
+    if(d[0]%4===0||d[0]===1992||d[0]===2024){if(!(narrow&&d[0]%8!==0&&d[0]!==1992&&d[0]!==2024)){const t=el("text",{x:x+w/2,y:H-8,"text-anchor":"middle","font-size":12,fill:css("--muted")},s);t.textContent=d[0]}}
+    const hit=el("rect",{x:mg.l+i*bw,y:mg.t,width:bw,height:ih,fill:"transparent"},s);
+    hit.addEventListener("pointermove",ev=>{const R=s.getBoundingClientRect();
+      const c=d[2]===null?"not published":d[2]+(d[0]===2024?" (private)":"");
+      showTip(host,`<b>${d[0]}</b><br>${d[1]} <span class="k">heat deaths</span><br>${c} <span class="k">in construction</span><br>${fmt(rate(d),2)} <span class="k">per million employed</span>`,ev.clientX-R.left,ev.clientY-R.top)});
+    hit.addEventListener("pointerleave",hideTip)});
+  // period averages
+  for(const[a,b]of[[1992,1999],[2017,2024]]){const v=avg(a,b,val),ia=D.findIndex(d=>d[0]===a),ib=D.findIndex(d=>d[0]===b);
+    const xa=mg.l+ia*bw,xb=mg.l+(ib+1)*bw;el("line",{x1:xa,x2:xb,y1:y(v),y2:y(v),stroke:css("--ink"),"stroke-width":2,"stroke-dasharray":"5 3"},s);
+    const lab=el("text",{x:a<2000?xa:xb,y:y(v)-7,"text-anchor":a<2000?"start":"end","font-size":narrow?11:12.5,"font-weight":700,fill:css("--ink"),stroke:css("--bg"),"stroke-width":4,"paint-order":"stroke","stroke-linejoin":"round"},s);
+    lab.textContent=m==="n"?`${fmt(v,0)} a year, ${a}–${String(b).slice(2)}`:`${fmt(v,2)}, ${a}–${String(b).slice(2)}`}
+}
+function setM(k){m=k;document.querySelectorAll("[data-m]").forEach(o=>o.setAttribute("aria-pressed",o.dataset.m===k));
+  document.getElementById("hsub").textContent=k==="n"?"Deaths per year. Highlighted: construction. The two dashed lines mark the 1992–1999 and 2017–2024 averages.":"Heat deaths per million employed people (Ox Research calculation). Colored columns are the two periods compared; dashed lines mark their averages.";
+  document.getElementById("hleg").style.display=k==="n"?"":"none";draw()}
+document.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>setM(b.dataset.m)));
+table("htable",["Year","Heat deaths","Construction","Employed (millions)","Per million employed"],D.map(d=>[d[0],d[1],d[2]===null?"Not published":d[2],fmt(d[3]/1000,1),fmt(rate(d),2)]));
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,120)});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+document.fonts&&document.fonts.ready.then(draw);draw();
+})();
+</script>
+</body>
+</html>

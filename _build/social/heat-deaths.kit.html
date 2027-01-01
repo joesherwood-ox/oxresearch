@@ -1,0 +1,84 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter&family=Source+Serif+4" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;overflow:hidden;font-family:Inter,sans-serif;color:#14152b;background:#fff}
+body.v{height:1920px}
+.f{position:absolute;inset:0;display:flex;flex-direction:column;padding:90px 84px 70px}
+.navy{background:#161759;color:#fff}
+.k{font:600 30px Inter;color:#a8620c;letter-spacing:.3px;margin-bottom:28px}
+.navy .k{color:#f0a43a}
+h1{font:700 88px/1.06 "Source Serif 4";letter-spacing:-1px;margin-bottom:34px}
+h2{font:600 60px/1.12 "Source Serif 4";margin-bottom:26px}
+.big{font:700 230px/0.95 "Source Serif 4";color:#b86e0c;letter-spacing:-4px;margin:10px 0 30px}
+.navy .big{color:#f0a43a}
+p{font:400 40px/1.38 Inter;color:#3a3c55}
+.navy p{color:#e6e6f2}
+p b{color:#14152b}.navy p b{color:#fff}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font:500 24px/1.35 Inter;color:#8a8ca0;gap:30px}
+.navy .foot{color:#b9bad6}
+.brand{font:700 30px "Source Serif 4";color:#161759;white-space:nowrap}
+.navy .brand{color:#fff}
+.bar{position:absolute;left:0;right:0;top:0;height:14px;background:#f0a43a}
+svg text{font-family:Inter}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin:40px 0 50px}.two div{border-top:8px solid #c9cad8;padding-top:22px;font:400 32px/1.35 Inter;color:#3a3c55}.two div.on{border-color:#f0a43a}.two b{display:block;font:700 150px/1 "Source Serif 4";color:#14152b;margin-bottom:14px}.two .on b{color:#b86e0c}
+.navy .two div{color:#e6e6f2}.navy .two b{color:#fff}.navy .two .on b{color:#f0a43a}
+.cap{position:absolute;left:70px;right:70px;font:600 52px/1.3 Inter;color:#14152b}
+.key{display:flex;gap:34px;font:500 26px Inter;color:#555872;margin-top:6px}.key i{display:inline-block;width:24px;height:24px;border-radius:4px;vertical-align:-4px;margin-right:10px}
+</style></head><body><div id="root"></div>
+<script>
+// year, heat deaths, construction (null = not published). Sources in _data/heat-deaths/series.csv
+const D=[[1992,11,7],[1993,23,12],[1994,28,10],[1995,35,9],[1996,18,9],[1997,22,6],[1998,34,9],[1999,36,9],[2000,21,5],[2001,24,11],[2002,40,16],[2003,27,8],[2004,18,8],[2005,47,12],[2006,44,16],[2007,32,16],[2008,27,9],[2009,35,11],[2010,40,18],[2011,61,18],[2012,31,14],[2013,34,12],[2014,18,9],[2015,37,17],[2016,39,11],[2017,32,12],[2018,49,11],[2019,43,null],[2020,56,21],[2021,36,12],[2022,43,17],[2023,55,18],[2024,48,24]];
+const SRC="Source: U.S. Bureau of Labor Statistics, Census of Fatal Occupational Injuries, via BLS, EPA and CPWR. Recorded deaths; likely an undercount.";
+const foot=(s,n)=>`<div class="foot"><div>${s}</div><div class="brand">Ox Research${n?` · ${n}`:""}</div></div>`;
+const AMB="#b86e0c",GR="#c9cad8";
+// stacked columns; prog 0..1 reveals years left to right; con: show construction split; avg: draw period averages
+function cols({w,h,prog=1,con=false,avg=false,hiYear=null,fs=24}){
+  const m={l:56,r:40,t:60,b:50},iw=w-m.l-m.r,ih=h-m.t-m.b,n=D.length,bw=iw/n,g=bw*.2,max=70,y=v=>m.t+ih-v/max*ih;
+  let s=`<svg width="${w}" height="${h}"><defs><pattern id="ht" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="10" fill="${GR}"/></pattern></defs>`;
+  for(const t of[0,20,40,60]){s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="#eef0f6" stroke-width="2"/><text x="${m.l-12}" y="${y(t)+8}" text-anchor="end" font-size="${fs}" fill="#8a8ca0">${t}</text>`}
+  D.forEach((d,i)=>{const p=Math.max(0,Math.min(1,prog*n-i));if(p<=0)return;const x=m.l+i*bw+g/2,bwid=bw-g,v=d[1]*p;
+    const fade=hiYear&&d[0]!==hiYear?0.35:1;
+    if(con&&d[2]===null)s+=`<rect x="${x}" y="${y(v)}" width="${bwid}" height="${m.t+ih-y(v)}" fill="url(#ht)" opacity="${fade}"/>`;
+    else{s+=`<rect x="${x}" y="${y(v)}" width="${bwid}" height="${m.t+ih-y(v)}" rx="3" fill="${GR}" opacity="${fade}"/>`;
+      if(con){const c=d[2]*p;s+=`<rect x="${x}" y="${y(c)}" width="${bwid}" height="${m.t+ih-y(c)}" rx="3" fill="${AMB}" opacity="${fade}"/>`}}
+    if(hiYear===d[0])s+=`<text x="${x+bwid+6}" y="${y(v)-16}" text-anchor="end" font-size="${fs+8}" font-weight="700" fill="#14152b">${d[2]} of ${d[1]}</text>`;
+    if([1992,2000,2008,2016,2024].includes(d[0]))s+=`<text x="${x+bwid/2}" y="${h-12}" text-anchor="middle" font-size="${fs}" fill="#555872">${d[0]}</text>`});
+  if(avg){for(const[a,b,v,lab]of[[1992,1999,25.9,"26 a year"],[2017,2024,45.25,"45 a year"]]){const ia=a-1992,ib=b-1992,xa=m.l+ia*bw,xb=m.l+(ib+1)*bw,al=typeof avg==="number"?avg:1;
+    if(a>1999&&typeof avg==="number"&&avg<1)continue;
+    s+=`<line x1="${xa}" x2="${xb}" y1="${y(v)}" y2="${y(v)}" stroke="#14152b" stroke-width="5" stroke-dasharray="14 8" opacity="${al}"/><text x="${a<2000?xa:xb}" y="${y(v)-16}" text-anchor="${a<2000?"start":"end"}" font-size="${fs+6}" font-weight="700" fill="#14152b" stroke="#fff" stroke-width="8" paint-order="stroke" opacity="${al}">${lab}</text>`}}
+  return s+"</svg>"}
+const S={
+c1:()=>`<div class="f navy"><div class="k">WORKING IN THE HEAT</div><div class="big">1,144</div><h1 style="font-size:76px">U.S. workers were recorded as dying from heat on the job from 1992 through 2024.</h1><p>The yearly toll is higher now than in the 1990s.</p>${foot("Swipe for the data →","1/7")}</div>`,
+c2:()=>`<div class="f"><div class="k">THE RECORD</div><h2>Workers who died from environmental heat on the job, by year</h2>${cols({w:912,h:760,avg:true})}${foot(SRC,"2/7")}</div>`,
+c3:()=>`<div class="f navy"><div class="k">THEN AND NOW</div><h2>Average recorded heat deaths per year</h2><div class="two"><div><b>26</b>1992–1999</div><div class="on"><b>45</b>2017–2024</div></div><p>Single years swing widely, from 11 deaths in 1992 to 61 in 2011, so we compare eight-year averages.</p>${foot("Source: U.S. Bureau of Labor Statistics, Census of Fatal Occupational Injuries; EPA.","3/7")}</div>`,
+c4:()=>`<div class="f"><div class="k">NOT JUST MORE WORKERS</div><h2>Per million employed people, heat deaths rose about 40%.</h2><div class="two"><div><b>0.20</b>1992–1999</div><div class="on"><b>0.29</b>2017–2024</div></div><p>The workforce grew too, so we divided deaths by the number of people employed each year. The rates are approximate.</p>${foot("Sources: BLS Census of Fatal Occupational Injuries; BLS Current Population Survey. Ox Research calculation.","4/7")}</div>`,
+c5:()=>`<div class="f"><div class="k">CONSTRUCTION</div><h2>In 2024, 24 of the 48 workers who died from heat were in construction.</h2><div class="key"><span><i style="background:${AMB}"></i>Construction</span><span><i style="background:${GR}"></i>Other industries</span></div>${cols({w:912,h:640,con:true,hiYear:2024})}${foot("Source: BLS CFOI; EPA; CPWR. 2019 industry split not published.","5/7")}</div>`,
+c6:()=>`<div class="f navy"><div class="k">WHEN IT HAPPENS</div><div class="big">71%</div><h2>of mapped construction heat deaths from 2011 to 2023 happened in June, July or August.</h2><p>Construction is about 7% of the workforce but had 18 of 55 heat deaths in 2023 and 24 of 48 in 2024.</p>${foot("Source: CPWR, Heat Injuries and Illnesses among Construction Workers (2025); BLS.","6/7")}</div>`,
+c7:()=>`<div class="f"><div class="bar"></div><div class="k">WHAT THE COUNT MISSES</div><h2>These are recorded deaths, and they are likely too low.</h2><p>A death counts only when heat is named in an official record, and medical examiners lack a standard test for heat as a cause.</p><p style="margin-top:50px">Read the story at <b>oxresearch.org</b></p>${foot("Sources: Gubernot et al., American Journal of Industrial Medicine (2015); EPA.","7/7")}</div>`,
+s1:()=>`<div class="f"><div class="bar"></div><div class="k">HEAT ON THE JOB</div><div class="big">45</div><h2>U.S. workers a year were recorded as dying from heat on the job in 2017–2024, up from 26 a year in 1992–1999.</h2>${foot("Source: U.S. Bureau of Labor Statistics, Census of Fatal Occupational Injuries; EPA.<br>oxresearch.org")}</div>`,
+s2:()=>`<div class="f navy"><div class="k">HEAT AND CONSTRUCTION</div><div class="big">24 of 48</div><h2>workplace heat deaths in 2024 were in construction, the most for that industry in any year with a published count since 1992.</h2>${foot("Sources: BLS Census of Fatal Occupational Injuries; EPA; CPWR. 2019 industry count not published.<br>oxresearch.org")}</div>`,
+s3:()=>`<div class="f"><div class="bar"></div><div class="k">HEAT ON THE JOB</div><div class="big">+40%</div><h2>Workplace heat deaths per million employed people, 2017–2024 vs. 1992–1999.</h2><p>About 0.20 then, 0.29 now. More workers alone does not explain the rise in recorded deaths.</p>${foot("Sources: BLS Census of Fatal Occupational Injuries and Current Population Survey; Ox Research calculation.<br>oxresearch.org")}</div>`,
+};
+function ease(t){return t<0?0:t>1?1:1-Math.pow(1-t,3)}
+function frame(t){ // vertical video, seconds (0–42)
+  document.body.className="v";const r=document.getElementById("root");let h="";
+  const capt=(txt,top,a=1)=>`<div class="cap" style="top:${top}px;opacity:${a}">${txt}</div>`;
+  const fade=(a,b)=>Math.max(0,Math.min(1,(t-a)/0.5,(b-t)/0.5));
+  if(t<5){h=`<div class="f navy" style="justify-content:center"><div class="k" style="opacity:${fade(0.2,5)}">OX RESEARCH · BRIEF</div><h1 style="font-size:124px;opacity:${fade(0.5,5)}">Working in the heat</h1><p style="opacity:${fade(1.5,5)}">What three decades of U.S. records show about workers who died from heat on the job.</p></div>`}
+  else if(t<22){const p=ease((t-5.3)/6);
+    h=`<div class="f" style="padding-top:150px"><div class="k">WORKERS WHO DIED FROM ENVIRONMENTAL HEAT ON THE JOB, U.S.</div>${cols({w:912,h:860,prog:p,avg:t>12?Math.min(1,(t-12)/1):false,fs:26})}
+    ${capt("Every column is one year of recorded deaths, 1992 to 2024.",1200,fade(5,11.5))}
+    ${capt("1992–1999: about <span style='color:#b86e0c'>26 a year</span>.",1200,fade(11.5,15.5))}
+    ${capt("2017–2024: about <span style='color:#b86e0c'>45 a year</span>. Per worker, about 40% higher.",1200,fade(15.5,22))}
+    <div class="foot" style="font-size:26px">${SRC}</div></div>`}
+  else if(t<35){const a=Math.min(1,Math.max(0,(t-22.3)/1.5));
+    h=`<div class="f" style="padding-top:150px"><div class="k">CONSTRUCTION WORKERS ARE HIGHLIGHTED</div><div class="key"><span><i style="background:${AMB}"></i>Construction</span><span><i style="background:${GR}"></i>Other industries</span></div>${cols({w:912,h:820,con:true,hiYear:t>27.5?2024:null,fs:26})}
+    ${capt("Construction is about 7% of the workforce.",1200,fade(22,27.5))}
+    ${capt("In 2024 it had <span style='color:#b86e0c'>24 of the 48</span> heat deaths: the most for construction in any year on record since 1992.",1200,fade(27.5,35))}
+    <div class="foot" style="font-size:26px">Source: BLS CFOI; EPA; CPWR. Recorded deaths; likely an undercount.</div></div>`}
+  else{h=`<div class="f navy" style="justify-content:center"><h1 style="font-size:96px;opacity:${fade(35.2,50)}">Read the story</h1><p style="font-size:52px;opacity:${fade(35.6,50)}"><b>oxresearch.org</b></p><p style="margin-top:40px;opacity:${fade(36.2,50)}">Sources: U.S. Bureau of Labor Statistics; U.S. EPA; CPWR.</p><div class="brand" style="position:absolute;right:84px;bottom:80px">Ox Research</div></div>`}
+  r.innerHTML=h}
+window.S=S;window.frame=frame;
+const q=location.hash.slice(1);if(S[q])document.getElementById("root").innerHTML=S[q]();
+</script></body></html>

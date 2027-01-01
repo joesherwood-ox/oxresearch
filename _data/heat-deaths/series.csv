@@ -1,0 +1,34 @@
+year,heat_deaths,construction_heat_deaths,cps_employed_thousands,deaths_per_million_employed,source
+1992,11,7,118492,0.093,"EPA fig.1 (BLS CFOI, primary source 'heat, environmental')"
+1993,23,12,120259,0.191,"EPA fig.1 (BLS CFOI, primary source 'heat, environmental')"
+1994,28,10,123060,0.228,"EPA fig.1 (BLS CFOI, primary source 'heat, environmental')"
+1995,35,9,124900,0.28,"EPA fig.1 (BLS CFOI, primary source 'heat, environmental')"
+1996,18,9,126708,0.142,"EPA fig.1 (BLS CFOI, primary source 'heat, environmental')"
+1997,22,6,129558,0.17,"EPA fig.1 (BLS CFOI, primary source 'heat, environmental')"
+1998,34,9,131463,0.259,"EPA fig.1 (BLS CFOI, primary source 'heat, environmental')"
+1999,36,9,133488,0.27,"EPA fig.1 (BLS CFOI, primary source 'heat, environmental')"
+2000,21,5,136891,0.153,"EPA fig.1 (BLS CFOI, primary source 'heat, environmental')"
+2001,24,11,136933,0.175,"EPA fig.1 (BLS CFOI, primary source 'heat, environmental')"
+2002,40,16,136485,0.293,"EPA fig.1 (BLS CFOI, primary source 'heat, environmental')"
+2003,27,8,137736,0.196,"EPA fig.1 (BLS CFOI, primary source 'heat, environmental')"
+2004,18,8,139252,0.129,"EPA fig.1 (BLS CFOI, primary source 'heat, environmental')"
+2005,47,12,141730,0.332,"EPA fig.1 (BLS CFOI, primary source 'heat, environmental')"
+2006,44,16,144427,0.305,"EPA fig.1 (BLS CFOI, primary source 'heat, environmental')"
+2007,32,16,146047,0.219,"EPA fig.1 (BLS CFOI, primary source 'heat, environmental')"
+2008,27,9,145362,0.186,"EPA fig.1 (BLS CFOI, primary source 'heat, environmental')"
+2009,35,11,139877,0.25,"EPA fig.1 (BLS CFOI, primary source 'heat, environmental')"
+2010,40,18,139064,0.288,"EPA fig.1 (BLS CFOI, primary source 'heat, environmental')"
+2011,61,18,139869,0.436,BLS CFOI (event 'exposure to environmental heat')
+2012,31,14,142469,0.218,BLS CFOI (event 'exposure to environmental heat')
+2013,34,12,143929,0.236,BLS CFOI (event 'exposure to environmental heat')
+2014,18,9,146305,0.123,BLS CFOI (event 'exposure to environmental heat')
+2015,37,17,148834,0.249,BLS CFOI (event 'exposure to environmental heat')
+2016,39,11,151436,0.258,BLS CFOI (event 'exposure to environmental heat')
+2017,32,12,153337,0.209,BLS CFOI (event 'exposure to environmental heat')
+2018,49,11,155761,0.315,BLS CFOI (event 'exposure to environmental heat')
+2019,43,,157538,0.273,BLS CFOI (event 'exposure to environmental heat')
+2020,56,21,147795,0.379,BLS CFOI (event 'exposure to environmental heat')
+2021,36,12,152581,0.236,BLS CFOI (event 'exposure to environmental heat')
+2022,43,17,158291,0.272,BLS CFOI (event 'exposure to environmental heat')
+2023,55,18,161037,0.342,BLS CFOI (event 'exposure to environmental heat')
+2024,48,24,161346,0.297,BLS CFOI (event 'exposure to environmental heat')

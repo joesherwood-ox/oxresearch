@@ -1,0 +1,86 @@
+Brief · Work safety · Climate
+Working in the heat
+Recorded deaths from heat on the job have risen since the 1990s, faster than the workforce has grown. In 2024, half of them were construction workers.
+Ox Research · January 2027
+45 a year
+U.S. workers recorded as dying from environmental heat on the job, 2017–2024 average. In 1992–1999 the average was 26.
+About 40% higher
+Heat deaths per million employed people, 2017–2024 vs. 1992–1999, after allowing for a larger workforce.
+24 of 48
+2024 heat deaths were in construction, the most for that industry in any year with a published count since national counts began in 1992.
+From 1992 through 2024, the federal Census of Fatal Occupational Injuries recorded 1,144 workers who died from exposure to environmental heat. In the 1990s the toll averaged about 26 a year. From 2017 through 2024 it averaged 45, with 55 deaths in 2023 and 48 in 2024, the latest year published.
+Some of that rise reflects a larger workforce. Dividing each year's deaths by the number of employed people, we find about 0.20 deaths per million workers in 1992–1999 and 0.29 in 2017–2024, roughly 40 percent higher. Single years swing widely, from 11 deaths in 1992 to 61 in 2011, so we compare eight-year averages.
+Workers who died from environmental heat on the job, 1992–2024
+Deaths per year. Highlighted: construction. The two dashed lines mark the 1992–1999 and 2017–2024 averages.
+Construction
+All other industries
+Industry split not published
+Sources: U.S. Bureau of Labor Statistics, Census of Fatal Occupational Injuries (CFOI): 1992–2010 as compiled in U.S. EPA, "A Closer Look: Heat-Related Workplace Deaths," figure 1 (June 2024); 2011–2021 from BLS,
+The Economics Daily
+, June 5, 2023; 2022–2024 from CFOI table A-9; construction for 2020 and 2023 from CPWR,
+Heat Injuries and Illnesses among Construction Workers
+(August 2025). Employment: BLS Current Population Survey, annual averages (table 1). Per-million figures are Ox Research calculations. Coding rules changed in 2011 (dotted line).
+View the data table
+Construction carries a large share of the toll. Construction workers are about 7 percent of the workforce, but the industry accounted for 18 of the 55 heat deaths in 2023 and 24 of the 48 in 2024, according to the BLS and the construction research group CPWR. In CPWR's mapped sample of construction heat deaths from 2011 to 2023, 71 percent occurred in June, July or August.
+These are counts of recorded deaths, and they are likely too low. The census counts a death as heat-related only when heat is named in a death certificate, autopsy or other official record, and medical examiners do not use a standard test for heat as a cause. The federal tally for 2025 was due December 16, 2026; the BLS postponed it after a key data source was delayed.
+Methods and sources
+Administrative record
+Deaths, 1992–2010.
+CFOI counts with "heat, environmental" as the primary source of injury (OIICS 1.0 code 9362), from EPA's
+heat-related workplace deaths indicator
+and its
+figure data
+, web update June 2024. EPA reports 986 deaths for 1992–2022 excluding 2020, which BLS did not publish in the table EPA used.
+Administrative record
+Deaths, 2011–2024.
+CFOI event "exposure to environmental heat" (OIICS 2.01 code 531): 2011–2021 from
+BLS, June 5, 2023
+; 2022 from
+table A-9, 2022
+; 2023 and 2024 from table A-9 for
+2023
+2024
+. EPA's
+technical documentation
+describes the 2011 coding change as a one-to-one match and the event and primary-source measures as nearly identical; where both exist they differ by at most one death a year (2013: 34 by event, 35 by primary source).
+Support: corroborated
+for annual counts, which BLS and EPA publish from the same census.
+Administrative record
+Construction.
+EPA figure data for 1992–2019 and 2021–2022 (2019 not published); CPWR for
+2020 (21) and 2023 (18)
+; BLS table A-9 for 2022 (17) and 2024 (24, private construction). "Most since 1992" compares 24 with the highest earlier published counts: 18 (2010, 2011, 2023) and 21 (2020). About 7 percent of the workforce and the June–August share (71.4 percent of 126 deaths, 2011–2023, in CPWR's fatality map, which covers about 70 percent of construction deaths at work) are from CPWR.
+Support: limited
+: BLS withholds small industry counts, so 2019 is missing and industry is unknown or suppressed for more than one in four deaths in some years.
+Calculation
+Rates and averages.
+Ox Research divided deaths by employed people aged 16 and older from the
+Current Population Survey
+(annual averages). CFOI also counts some workers CPS does not, such as military personnel (15 of the 359 heat deaths in 2000–2010, per Gubernot and colleagues), and CPS population controls change over time, so the rates are approximate; we did not use hours worked. 1992–1999 averages 25.9 deaths and 0.204 per million; 2017–2024, 45.3 and 0.290 (ratio 1.42). EPA's documentation reports trend lines fitted to 1992–2022 counts and found small but statistically significant increases, while cautioning that year-to-year variation and underreporting make trends hard to judge.
+Support: limited
+for the size of the rise.
+Limits
+Undercounting.
+Gubernot, Anderson and Hunting (2015)
+, analyzing CFOI for 2000–2010, note that heat deaths are likely underreported because CFOI relies on heat being documented as the cause and medical examiners lack standardized criteria. EPA adds that undocumented and short-term workers are likely undercounted. The size of the gap is
+unknown
+. The 2025 release notice:
+BLS, November 2026
+Data.
+The series used here, with sources by year, is in
+_data/heat-deaths/series.csv
+in this site's repository. Retrieved January 1, 2027.
+Corrections: contact@oxresearch.org.
+
+Links
+https://19january2025snapshot.epa.gov/climate-indicators/closer-look-heat-related-workplace-deaths
+https://19january2025snapshot.epa.gov/system/files/other-files/2024-06/workplace-heat-deaths-fig-1.csv
+https://www.bls.gov/opub/ted/2023/36-work-related-deaths-due-to-environmental-heat-exposure-in-2021.htm
+https://www.bls.gov/iif/fatal-injuries-tables/archive/fatal-occupational-injuries-table-a-9-2022.htm
+https://www.bls.gov/iif/fatal-injuries-tables/fatal-occupational-injuries-table-a-9-2023.htm
+https://www.bls.gov/iif/fatal-injuries-tables/fatal-occupational-injuries-table-a-9-2024.htm
+https://19january2025snapshot.epa.gov/system/files/documents/2024-06/heat-related-workplace-deaths_documentation.pdf
+https://stacks.cdc.gov/view/cdc/260013
+https://www.bls.gov/cps/data/aa2024/cpsaat01.htm
+https://pmc.ncbi.nlm.nih.gov/articles/PMC4657558
+https://www.bls.gov/iif/notices/2026/cfoi-postponement.htm

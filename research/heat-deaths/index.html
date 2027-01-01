@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/brand/icon-64.png?v=4">
+<link rel="apple-touch-icon" href="/assets/brand/icon-180.png?v=4">
+<link rel="manifest" href="/site.webmanifest?v=4">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="apple-mobile-web-app-title" content="Ox Research">
+<meta property="og:title" content="Working in the heat · Ox Research">
+<meta property="og:description" content="Recorded deaths from heat on the job have risen since the 1990s, faster than the workforce has grown. In 2024, half of them were construction workers.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://oxresearch.org/research/heat-deaths/">
+<meta property="og:image" content="https://oxresearch.org/research/heat-deaths/thumb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Working in the heat · Ox Research</title>
+<meta name="description" content="Recorded deaths from heat on the job in the U.S. have risen since the 1990s, faster than the workforce. In 2024, half were construction workers.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light;
+  --bg:#ffffff;--ink:#14152b;--muted:#555872;--faint:#8a8ca0;--line:#e3e4ee;--grid:#eef0f6;--tint:#f4f5fb;
+  --brand:#161759;--accent:#f0a43a;--accent-ink:#a8620c;
+  --hi:#b86e0c;--hi-soft:rgba(184,110,12,.14);--base:#8a8ca0;--s1:#257de0;--s2:#f47230;--bar:#c9cad8}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;
+  --bg:#0f1120;--ink:#eceaf6;--muted:#a9abc4;--faint:#7c7f99;--line:#262a45;--grid:#1c2038;--tint:#161a30;
+  --accent-ink:#f0a43a;--hi:#f0a43a;--hi-soft:rgba(240,164,58,.16);--base:#7c7f99;--s1:#338ced;--s2:#e76624;--bar:#3a3f63}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:18px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:650;line-height:1.12;margin:0 0 .45em}
+h1{font-size:clamp(38px,6vw,62px);letter-spacing:-.5px}
+h2{font-size:clamp(27px,3.4vw,36px);margin-top:1.6em}
+h3{font-size:20px}
+p{margin:0 0 1.05em}
+a{color:inherit}
+.col{max-width:700px;margin:0 auto;padding:0 20px}
+.wide{max-width:1060px;margin:0 auto;padding:0 20px}
+.kicker{font-size:14px;font-weight:600;color:var(--accent-ink);letter-spacing:.2px;margin-bottom:10px}
+.hero{background:var(--brand);color:#fff;padding:64px 0 54px}
+.hero .kicker{color:var(--accent)}
+.hero .dek{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(20px,2.4vw,24px);line-height:1.45;opacity:.92;max-width:760px}
+.hero .by{font-size:14px;opacity:.75;margin-top:18px}
+.findings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:-30px auto 0;position:relative}
+.finding{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:18px 20px;box-shadow:0 10px 30px rgba(10,12,40,.10)}
+.finding b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:38px;line-height:1.05;font-variant-numeric:tabular-nums;margin-bottom:6px}
+.finding span{font-size:15px;color:var(--muted);line-height:1.45;display:block}
+@media(max-width:820px){.findings{grid-template-columns:1fr;margin-top:24px}}
+article{padding:40px 0 20px}
+.lede::first-letter{font-family:"Source Serif 4",Georgia,serif;float:left;font-size:64px;line-height:.9;padding:6px 8px 0 0;color:var(--accent-ink)}
+.pull{font-family:"Source Serif 4",Georgia,serif;font-size:24px;line-height:1.4;border-left:4px solid var(--accent);padding:4px 0 4px 18px;margin:28px 0}
+.fig{margin:34px auto 38px}
+.fig .t{font-family:"Source Serif 4",Georgia,serif;font-size:22px;font-weight:650;margin:0 0 4px}
+.fig .s{font-size:15px;color:var(--muted);margin:0 0 12px}
+.fig .src{font-size:13px;color:var(--faint);margin-top:8px;line-height:1.5}
+.plot{position:relative;width:100%}
+.plot svg{display:block;width:100%;height:auto;overflow:visible}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);padding:8px 14px;cursor:pointer;min-height:40px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--brand);color:#fff}
+@media (prefers-color-scheme:dark){.seg button[aria-pressed=true]{background:#2b2e7a}}
+.play{font:inherit;font-size:14px;font-weight:600;min-height:40px;min-width:92px;border-radius:8px;border:0;background:var(--accent);color:#1b1205;cursor:pointer;padding:0 14px}
+input[type=range]{flex:1 1 260px;accent-color:var(--accent);min-height:40px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.yearbox{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:baseline;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:12px;min-height:96px;background:var(--tint)}
+.yearbox .y{font-family:"Source Serif 4",Georgia,serif;font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.yearbox .v{font-size:15px;color:var(--muted)}
+.yearbox .v b{color:var(--ink);font-size:20px}
+.yearbox .e{grid-column:1/-1;font-size:15px;line-height:1.5}
+.yearbox .e strong{color:var(--accent-ink)}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;box-shadow:0 8px 24px rgba(10,12,40,.18);opacity:0;transition:opacity .1s;z-index:5;max-width:250px}
+.tip b{font-variant-numeric:tabular-nums}
+.tip .k{color:var(--muted)}
+details.data{margin-top:10px;font-size:14px}
+details.data summary{cursor:pointer;color:var(--muted)}
+details.data .tw{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:8px}
+details.data table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+details.data th,details.data td{padding:5px 10px;border-bottom:1px solid var(--line);text-align:right}
+details.data th:first-child,details.data td:first-child{text-align:left}
+details.data th{position:sticky;top:0;background:var(--tint)}
+.story-box{background:var(--tint);border-radius:14px;padding:30px 34px;margin:40px auto}
+.story-box .kicker{margin-bottom:4px}
+.stat-row{display:flex;flex-wrap:wrap;gap:12px 28px;margin:18px 0 6px}
+.stat-row div{min-width:140px}
+.stat-row b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:32px;line-height:1.1}
+.stat-row span{font-size:14px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin-bottom:8px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.methods{font-size:15.5px;color:var(--muted)}
+.methods h2{color:var(--ink)}
+.methods li{margin-bottom:.5em}
+.note{font-size:14px;color:var(--faint)}
+svg text{font-family:"Inter",system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:600px){body{font-size:17px}.story-box{padding:22px 20px}}
+
+.legend i.sq{width:12px;height:12px;border-radius:2px}
+.fig{--emph:#161759}@media (prefers-color-scheme:dark){.fig{--emph:#8e90d8}}
+.badge{display:inline-block;font:600 12px/1 Inter,sans-serif;letter-spacing:.3px;text-transform:uppercase;padding:4px 7px;border-radius:4px;background:var(--tint);color:var(--muted);margin-right:6px;vertical-align:1px}
+</style>
+<link rel="canonical" href="https://oxresearch.org/research/heat-deaths/">
+<link rel="stylesheet" href="/assets/edition.css?v=5"><link rel="stylesheet" href="/assets/article.css?v=4">
+</head>
+<body id="top" data-edition="report"><div class="oxr-mast" role="banner"><div class="oxr-shell">
+<a class="oxr-logo" href="/" aria-label="Ox Research home"><img class="oxr-bull" src="/assets/brand/stride.svg" alt="" width="480" height="270"><img class="oxr-type" src="/assets/brand/research.svg?v=4" alt="Ox Research" width="850" height="224"></a>
+<div class="oxr-menu" role="navigation" aria-label="Publication"><a href="/research/">Research</a><a href="/about/">About</a><a href="/tools/">Tools</a><a href="/contact/">Ask a question</a></div></div></div>
+
+
+<header class="hero">
+  <div class="wide">
+    <div class="kicker">Brief · Work safety · Climate</div>
+    <h1>Working in the heat</h1>
+    <p class="dek">Recorded deaths from heat on the job have risen since the 1990s, faster than the workforce has grown. In 2024, half of them were construction workers.</p>
+    <p class="by">Ox Research · January 2027</p>
+  </div>
+</header>
+
+<div class="wide">
+  <div class="findings" role="list">
+    <div class="finding" role="listitem"><b>45 a year</b><span>U.S. workers recorded as dying from environmental heat on the job, 2017–2024 average. In 1992–1999 the average was 26.</span></div>
+    <div class="finding" role="listitem"><b>About 40% higher</b><span>Heat deaths per million employed people, 2017–2024 vs. 1992–1999, after allowing for a larger workforce.</span></div>
+    <div class="finding" role="listitem"><b>24 of 48</b><span>2024 heat deaths were in construction, the most for that industry in any year with a published count since national counts began in 1992.</span></div>
+  </div>
+</div>
+
+<article>
+<div class="col">
+<p class="lede">From 1992 through 2024, the federal Census of Fatal Occupational Injuries recorded 1,144 workers who died from exposure to environmental heat. In the 1990s the toll averaged about 26 a year. From 2017 through 2024 it averaged 45, with 55 deaths in 2023 and 48 in 2024, the latest year published.</p>
+<p>Some of that rise reflects a larger workforce. Dividing each year's deaths by the number of employed people, we find about 0.20 deaths per million workers in 1992–1999 and 0.29 in 2017–2024, roughly 40 percent higher. Single years swing widely, from 11 deaths in 1992 to 61 in 2011, so we compare eight-year averages.</p>
+</div>
+
+<div class="wide fig" id="heat">
+  <p class="t">Workers who died from environmental heat on the job, 1992–2024</p>
+  <p class="s" id="hsub">Deaths per year. Highlighted: construction. The two dashed lines mark the 1992–1999 and 2017–2024 averages.</p>
+  <div class="ctrls">
+    <div class="seg" role="group" aria-label="Measure">
+      <button type="button" data-m="n" aria-pressed="true">Deaths</button>
+      <button type="button" data-m="r" aria-pressed="false">Per million employed</button>
+    </div>
+  </div>
+  <div class="legend" id="hleg"><span><i class="sq" style="background:var(--hi)"></i>Construction</span><span><i class="sq" style="background:var(--bar)"></i>All other industries</span><span><i class="sq" style="background:repeating-linear-gradient(45deg,var(--bar) 0 3px,transparent 3px 6px)"></i>Industry split not published</span></div>
+  <div class="plot" id="hplot"></div>
+  <p class="src">Sources: U.S. Bureau of Labor Statistics, Census of Fatal Occupational Injuries (CFOI): 1992–2010 as compiled in U.S. EPA, "A Closer Look: Heat-Related Workplace Deaths," figure 1 (June 2024); 2011–2021 from BLS, <em>The Economics Daily</em>, June 5, 2023; 2022–2024 from CFOI table A-9; construction for 2020 and 2023 from CPWR, <em>Heat Injuries and Illnesses among Construction Workers</em> (August 2025). Employment: BLS Current Population Survey, annual averages (table 1). Per-million figures are Ox Research calculations. Coding rules changed in 2011 (dotted line).</p>
+  <details class="data"><summary>View the data table</summary><div class="tw"><table id="htable"></table></div></details>
+</div>
+
+<div class="col">
+<p>Construction carries a large share of the toll. Construction workers are about 7 percent of the workforce, but the industry accounted for 18 of the 55 heat deaths in 2023 and 24 of the 48 in 2024, according to the BLS and the construction research group CPWR. In CPWR's mapped sample of construction heat deaths from 2011 to 2023, 71 percent occurred in June, July or August.</p>
+<p>These are counts of recorded deaths, and they are likely too low. The census counts a death as heat-related only when heat is named in a death certificate, autopsy or other official record, and medical examiners do not use a standard test for heat as a cause. The federal tally for 2025 was due December 16, 2026; the BLS postponed it after a key data source was delayed.</p>
+</div>
+
+<div class="col methods">
+<h2>Methods and sources</h2>
+<ul>
+<li><span class="badge">Administrative record</span><b>Deaths, 1992–2010.</b> CFOI counts with "heat, environmental" as the primary source of injury (OIICS 1.0 code 9362), from EPA's <a href="https://19january2025snapshot.epa.gov/climate-indicators/closer-look-heat-related-workplace-deaths">heat-related workplace deaths indicator</a> and its <a href="https://19january2025snapshot.epa.gov/system/files/other-files/2024-06/workplace-heat-deaths-fig-1.csv">figure data</a>, web update June 2024. EPA reports 986 deaths for 1992–2022 excluding 2020, which BLS did not publish in the table EPA used.</li>
+<li><span class="badge">Administrative record</span><b>Deaths, 2011–2024.</b> CFOI event "exposure to environmental heat" (OIICS 2.01 code 531): 2011–2021 from <a href="https://www.bls.gov/opub/ted/2023/36-work-related-deaths-due-to-environmental-heat-exposure-in-2021.htm">BLS, June 5, 2023</a>; 2022 from <a href="https://www.bls.gov/iif/fatal-injuries-tables/archive/fatal-occupational-injuries-table-a-9-2022.htm">table A-9, 2022</a>; 2023 and 2024 from table A-9 for <a href="https://www.bls.gov/iif/fatal-injuries-tables/fatal-occupational-injuries-table-a-9-2023.htm">2023</a> and <a href="https://www.bls.gov/iif/fatal-injuries-tables/fatal-occupational-injuries-table-a-9-2024.htm">2024</a>. EPA's <a href="https://19january2025snapshot.epa.gov/system/files/documents/2024-06/heat-related-workplace-deaths_documentation.pdf">technical documentation</a> describes the 2011 coding change as a one-to-one match and the event and primary-source measures as nearly identical; where both exist they differ by at most one death a year (2013: 34 by event, 35 by primary source). <b>Support: corroborated</b> for annual counts, which BLS and EPA publish from the same census.</li>
+<li><span class="badge">Administrative record</span><b>Construction.</b> EPA figure data for 1992–2019 and 2021–2022 (2019 not published); CPWR for <a href="https://stacks.cdc.gov/view/cdc/260013">2020 (21) and 2023 (18)</a>; BLS table A-9 for 2022 (17) and 2024 (24, private construction). "Most since 1992" compares 24 with the highest earlier published counts: 18 (2010, 2011, 2023) and 21 (2020). About 7 percent of the workforce and the June–August share (71.4 percent of 126 deaths, 2011–2023, in CPWR's fatality map, which covers about 70 percent of construction deaths at work) are from CPWR. <b>Support: limited</b>: BLS withholds small industry counts, so 2019 is missing and industry is unknown or suppressed for more than one in four deaths in some years.</li>
+<li><span class="badge">Calculation</span><b>Rates and averages.</b> Ox Research divided deaths by employed people aged 16 and older from the <a href="https://www.bls.gov/cps/data/aa2024/cpsaat01.htm">Current Population Survey</a> (annual averages). CFOI also counts some workers CPS does not, such as military personnel (15 of the 359 heat deaths in 2000–2010, per Gubernot and colleagues), and CPS population controls change over time, so the rates are approximate; we did not use hours worked. 1992–1999 averages 25.9 deaths and 0.204 per million; 2017–2024, 45.3 and 0.290 (ratio 1.42). EPA's documentation reports trend lines fitted to 1992–2022 counts and found small but statistically significant increases, while cautioning that year-to-year variation and underreporting make trends hard to judge. <b>Support: limited</b> for the size of the rise.</li>
+<li><span class="badge">Limits</span><b>Undercounting.</b> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4657558">Gubernot, Anderson and Hunting (2015)</a>, analyzing CFOI for 2000–2010, note that heat deaths are likely underreported because CFOI relies on heat being documented as the cause and medical examiners lack standardized criteria. EPA adds that undocumented and short-term workers are likely undercounted. The size of the gap is <b>unknown</b>. The 2025 release notice: <a href="https://www.bls.gov/iif/notices/2026/cfoi-postponement.htm">BLS, November 2026</a>.</li>
+<li><b>Data.</b> The series used here, with sources by year, is in <code>_data/heat-deaths/series.csv</code> in this site's repository. Retrieved January 1, 2027.</li>
+</ul>
+
+</div>
+</article>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(()=>{
+const NS="http://www.w3.org/2000/svg";
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const fmt=(v,d=1)=>v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const tip=document.getElementById("tip");
+function showTip(host,html,x,y){tip.innerHTML=html;tip.style.opacity=1;const r=host.getBoundingClientRect();let L=r.left+window.scrollX+x+14,T=r.top+window.scrollY+y-10;const w=tip.offsetWidth;if(L+w>window.scrollX+document.documentElement.clientWidth-8)L=r.left+window.scrollX+x-w-14;tip.style.left=L+"px";tip.style.top=T+"px"}
+function hideTip(){tip.style.opacity=0}
+function nice(max){const p=Math.pow(10,Math.floor(Math.log10(max)));for(const m of[1,1.2,1.5,2,2.5,3,4,5,6,8,10])if(m*p>=max-1e-9)return m*p;return 10*p}
+function ticks(max,n=5){const step=nice(max/n);const out=[];for(let v=0;v<=max+1e-9;v+=step)out.push(+v.toFixed(6));return out}
+function table(id,head,rows){const t=document.getElementById(id);t.innerHTML="<thead><tr>"+head.map(h=>`<th scope="col">${h}</th>`).join("")+"</tr></thead><tbody>"+rows.map(r=>"<tr>"+r.map(c=>`<td>${c}</td>`).join("")+"</tr>").join("")+"</tbody>"}
+
+
+// year, all heat deaths, construction (null = not published), employed (thousands, CPS)
+const D=[[1992,11,7,118492],[1993,23,12,120259],[1994,28,10,123060],[1995,35,9,124900],[1996,18,9,126708],[1997,22,6,129558],[1998,34,9,131463],[1999,36,9,133488],[2000,21,5,136891],[2001,24,11,136933],[2002,40,16,136485],[2003,27,8,137736],[2004,18,8,139252],[2005,47,12,141730],[2006,44,16,144427],[2007,32,16,146047],[2008,27,9,145362],[2009,35,11,139877],[2010,40,18,139064],[2011,61,18,139869],[2012,31,14,142469],[2013,34,12,143929],[2014,18,9,146305],[2015,37,17,148834],[2016,39,11,151436],[2017,32,12,153337],[2018,49,11,155761],[2019,43,null,157538],[2020,56,21,147795],[2021,36,12,152581],[2022,43,17,158291],[2023,55,18,161037],[2024,48,24,161346]];
+const rate=d=>d[1]/d[3]*1000;
+const avg=(a,b,f)=>{const v=D.filter(d=>d[0]>=a&&d[0]<=b).map(f);return v.reduce((s,x)=>s+x,0)/v.length};
+let m="n";const host=document.getElementById("hplot");
+function draw(){
+  const W=Math.max(320,host.clientWidth),narrow=W<640,H=narrow?300:380,mg={l:narrow?34:44,r:narrow?8:12,t:28,b:28};
+  const iw=W-mg.l-mg.r,ih=H-mg.t-mg.b,n=D.length,bw=iw/n,gap=Math.max(1,bw*.18);
+  const val=d=>m==="n"?d[1]:rate(d),max=m==="n"?70:0.45,y=v=>mg.t+ih-v/max*ih;
+  host.innerHTML="";const s=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":(m==="n"?"Column chart of workplace heat deaths per year, 1992 to 2024, rising from an average of 26 a year in 1992–1999 to 45 a year in 2017–2024":"Column chart of workplace heat deaths per million employed people, 1992 to 2024, rising from 0.20 to 0.29 on average")},host);
+  const defs=el("defs",{},s),pat=el("pattern",{id:"hatch",width:6,height:6,patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},defs);
+  el("rect",{width:3,height:6,fill:css("--bar")},pat);
+  for(const t of(m==="n"?[0,10,20,30,40,50,60,70]:[0,.1,.2,.3,.4])){
+    if(narrow&&m==="n"&&t%20)continue;
+    el("line",{x1:mg.l,x2:W-mg.r,y1:y(t),y2:y(t),stroke:css("--grid")},s);
+    const tl=el("text",{x:mg.l-6,y:y(t)+4,"text-anchor":"end","font-size":12,fill:css("--muted")},s);tl.textContent=m==="n"?t:t.toFixed(1)}
+  const x0=i=>mg.l+i*bw+gap/2,w=bw-gap;
+  // 2011 coding change
+  const xi=D.findIndex(d=>d[0]===2011),cx=mg.l+xi*bw;
+  el("line",{x1:cx,x2:cx,y1:mg.t-6,y2:mg.t+ih,stroke:css("--faint"),"stroke-dasharray":"1 3"},s);
+  const ct=el("text",{x:cx+4,y:mg.t-10,"font-size":11,fill:css("--faint")},s);ct.textContent=narrow?"New codes":"Coding change";
+  D.forEach((d,i)=>{const v=val(d),top=y(v),x=x0(i);
+    if(m==="n"){
+      if(d[2]===null){el("rect",{x,y:top,width:w,height:mg.t+ih-top,fill:"url(#hatch)",stroke:css("--bar"),"stroke-width":1},s)}
+      else{el("rect",{x,y:top,width:w,height:y(d[2])-top,fill:css("--bar")},s);el("rect",{x,y:y(d[2]),width:w,height:mg.t+ih-y(d[2]),fill:css("--hi")},s)}
+    }else{const on=d[0]>=2017||d[0]<=1999;el("rect",{x,y:top,width:w,height:mg.t+ih-top,fill:on?getComputedStyle(host).getPropertyValue("--emph").trim():css("--bar"),"fill-opacity":on?.72:1},s)}
+    if(d[0]%4===0||d[0]===1992||d[0]===2024){if(!(narrow&&d[0]%8!==0&&d[0]!==1992&&d[0]!==2024)){const t=el("text",{x:x+w/2,y:H-8,"text-anchor":"middle","font-size":12,fill:css("--muted")},s);t.textContent=d[0]}}
+    const hit=el("rect",{x:mg.l+i*bw,y:mg.t,width:bw,height:ih,fill:"transparent"},s);
+    hit.addEventListener("pointermove",ev=>{const R=s.getBoundingClientRect();
+      const c=d[2]===null?"not published":d[2]+(d[0]===2024?" (private)":"");
+      showTip(host,`<b>${d[0]}</b><br>${d[1]} <span class="k">heat deaths</span><br>${c} <span class="k">in construction</span><br>${fmt(rate(d),2)} <span class="k">per million employed</span>`,ev.clientX-R.left,ev.clientY-R.top)});
+    hit.addEventListener("pointerleave",hideTip)});
+  // period averages
+  for(const[a,b]of[[1992,1999],[2017,2024]]){const v=avg(a,b,val),ia=D.findIndex(d=>d[0]===a),ib=D.findIndex(d=>d[0]===b);
+    const xa=mg.l+ia*bw,xb=mg.l+(ib+1)*bw;el("line",{x1:xa,x2:xb,y1:y(v),y2:y(v),stroke:css("--ink"),"stroke-width":2,"stroke-dasharray":"5 3"},s);
+    const lab=el("text",{x:a<2000?xa:xb,y:y(v)-7,"text-anchor":a<2000?"start":"end","font-size":narrow?11:12.5,"font-weight":700,fill:css("--ink"),stroke:css("--bg"),"stroke-width":4,"paint-order":"stroke","stroke-linejoin":"round"},s);
+    lab.textContent=m==="n"?`${fmt(v,0)} a year, ${a}–${String(b).slice(2)}`:`${fmt(v,2)}, ${a}–${String(b).slice(2)}`}
+}
+function setM(k){m=k;document.querySelectorAll("[data-m]").forEach(o=>o.setAttribute("aria-pressed",o.dataset.m===k));
+  document.getElementById("hsub").textContent=k==="n"?"Deaths per year. Highlighted: construction. The two dashed lines mark the 1992–1999 and 2017–2024 averages.":"Heat deaths per million employed people (Ox Research calculation). Colored columns are the two periods compared; dashed lines mark their averages.";
+  document.getElementById("hleg").style.display=k==="n"?"":"none";draw()}
+document.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>setM(b.dataset.m)));
+table("htable",["Year","Heat deaths","Construction","Employed (millions)","Per million employed"],D.map(d=>[d[0],d[1],d[2]===null?"Not published":d[2],fmt(d[3]/1000,1),fmt(rate(d),2)]));
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,120)});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+document.fonts&&document.fonts.ready.then(draw);draw();
+})();
+</script>
+<section class="oxr-desk" id="corrections" data-ox-corrections="heat-deaths" aria-labelledby="oxr-desk-title">
+<div class="oxr-shell">
+<section id="oxr-updates" hidden aria-labelledby="oxr-log-title"><h2 id="oxr-log-title">Corrections to this story</h2><div id="oxr-entries"></div></section>
+<div class="oxr-formgrid">
+<div class="oxr-intro"><p class="oxr-meta">Corrections</p><h2 id="oxr-desk-title">Did we get something wrong?</h2>
+<p>Point us to a specific passage, figure or map entry. A fact-checking agent reviews public reports daily and compares them with independent sources.</p>
+<p>Verified changes appear here with a date and supporting evidence. Disputed claims go to an editor.</p>
+<a href="/about/#standards">How we check a claim ↗</a></div>
+<div><form id="oxr-form" action="https://formspree.io/f/mrbaeekj" method="post">
+<input type="hidden" name="article" value="https://oxresearch.org/research/heat-deaths/">
+<input type="hidden" name="_subject" value="Ox Research correction · heat-deaths">
+<input type="hidden" name="type" value="correction">
+<label>Passage or figure<textarea name="passage" id="oxr-claim" required minlength="4" maxlength="420" rows="2" placeholder="Quote the text or identify the chart, date or place."></textarea></label>
+<label>What should change?<textarea name="proposed" id="oxr-proposal" required minlength="8" maxlength="700" rows="3" placeholder="Describe the error and what the evidence shows."></textarea></label>
+<label>Source<input name="evidence" id="oxr-source" required minlength="5" maxlength="440" placeholder="Public URL, report title, table or archive reference"></label>
+<fieldset id="oxr-channel" hidden><legend>Where should it go?</legend>
+<label><input type="radio" name="channel" value="public" checked>Public fact check</label>
+<label><input type="radio" name="channel" value="private">Private to editors</label></fieldset>
+<p id="oxr-public" class="oxr-help" hidden>This opens a draft on GitHub. Sign in and select <b>Create</b> there to submit. The report and your GitHub username will be public. Leave out personal information and private links.</p>
+<p id="oxr-private" class="oxr-help">Sent to the editorial inbox through Formspree. Only public reports enter the automated review. Please leave out sensitive information.</p>
+<div id="oxr-long" hidden><label>Copy this report into the GitHub description<textarea readonly id="oxr-copy" rows="6"></textarea></label><button type="button" id="oxr-copy-btn">Copy report</button></div>
+<button type="submit" id="oxr-send">Send privately</button>
+<p id="oxr-status" role="status"></p></form>
+<noscript>For a public fact check, <a href="https://github.com/joesherwood-ox/oxresearch/issues/new?title=%5BCorrection%5D%20heat-deaths" rel="noopener noreferrer">open a GitHub report</a> and include the passage, proposed correction and a source. Your report and username will be public.</noscript></div>
+</div></div></section>
+<script defer src="/assets/submit.js?v=1"></script><script defer src="/assets/record.js?v=1"></script><div class="oxr-end" role="contentinfo"><div class="oxr-shell"><div class="oxr-imprint"><a class="oxr-logo" href="/" aria-label="Ox Research home"><img class="oxr-bull" src="/assets/brand/stride.svg" width="480" height="270" alt=""> © 2026 Ox Research</a></div>
+<div class="oxr-menu"><a href="/research/">All stories</a><a href="/about/#standards">Standards</a><a href="/contact/">Contact</a><a href="#top">Back to top ↑</a></div></div></div></body>
+</html>
